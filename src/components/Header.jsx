@@ -38,6 +38,9 @@ export default function Header() {
     };
   }, [isMobileMenuOpen]);
 
+  // The log in page is for every Scaleezy app, so it stands on its own
+  if (location.pathname === '/login') return null;
+
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-[var(--color-warm-white)]/92 backdrop-blur-md border-b border-black/8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 h-18 sm:h-20 flex items-center justify-between">

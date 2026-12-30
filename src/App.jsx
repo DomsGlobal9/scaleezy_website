@@ -11,6 +11,7 @@ const About = lazy(pages.About = () => import('./components/About'));
 const HowItWorks = lazy(pages.HowItWorks = () => import('./components/HowItWorks'));
 const ModulesPage = lazy(pages.ModulesPage = () => import('./components/ModulesPage'));
 const ModuleDetailPage = lazy(pages.ModuleDetailPage = () => import('./components/ModuleDetailPage'));
+const LoginFrame = lazy(pages.LoginFrame = () => import('./components/login/LoginFrame'));
 const LoginPage = lazy(pages.LoginPage = () => import('./components/LoginPage'));
 const SolutionsPage = lazy(pages.SolutionsPage = () => import('./components/SolutionsPage'));
 const DemoPage = lazy(pages.DemoPage = () => import('./components/DemoPage'));
@@ -50,7 +51,9 @@ function App() {
             <Route path="/how-it-works" element={<HowItWorks />} />
             <Route path="/modules" element={<ModulesPage />} />
             <Route path="/modules/:slug" element={<ModuleDetailPage />} />
-            <Route path="/login" element={<LoginPage />} />
+            <Route element={<LoginFrame />}>
+              <Route path="/login" element={<LoginPage />} />
+            </Route>
             <Route path="/solutions" element={<SolutionsPage />} />
             <Route path="/blogs" element={<BlogsPage />} />
             <Route path="/blog/:slug" element={<BlogPost />} />

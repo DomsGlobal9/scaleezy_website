@@ -27,28 +27,29 @@ export async function cookieIsBlocked() {
 
 export const appSignInPage = `${APP}/login`;
 
-/** Resolves to { shops } when the email is used in more than one shop, otherwise moves on to the apps. */
-export async function signIn({ email, password, clientId }) {
-  let res;
-  let reply;
+const UNREACHABLE = 'We could not reach ScaleEzy just now. Check your internet connection and try again.';
+async function post(path, body) {
   try {
-    res = await fetch(`${server()}/auth/login`, {
+    const res = await fetch(`${server()}${path}`, {
       method: 'POST',
       credentials: 'include',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email, password, clientId }),
+      body: JSON.stringify(body),
       signal: AbortSignal.timeout(20000)
     });
-    reply = await res.json();
+    return { res, reply: await res.json() };
   } catch {
-    throw new Error('We could not reach ScaleEzy just now. Check your internet connection and try again.');
+    throw new Error(UNREACHABLE);
   }
+}
+/** Below 500 the server's sentence is written for people. */
+const refusal = ({ res, reply }, otherwise) => new Error((res.status < 500 && reply.message) || otherwise);
 
-  if (reply.requiresWorkspaceSelection) return { shops: reply.workspaces };
-  if (!res.ok || !reply.success) {
-    // Below 500 the server's sentence is written for people
-    throw new Error((res.status < 500 && reply.message) || 'We could not log you in just now. Please try again in a minute.');
-  }
+/** Resolves to { shops } when the email is used in more than one shop, otherwise moves on to the apps. */
+export async function signIn({ email, password, clientId }) {
+  const answer = await post('/auth/login', { email, password, clientId });
+  if (answer.reply.requiresWorkspaceSelection) return { shops: answer.reply.workspaces };
+  if (!answer.res.ok || !answer.reply.success) throw refusal(answer, 'We could not log you in just now. Please try again in a minute.');
   window.location.assign(`${APP}/apps`);
   return {};
 }
