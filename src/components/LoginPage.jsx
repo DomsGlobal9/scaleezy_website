@@ -6,9 +6,9 @@ import usePageMeta from './usePageMeta';
 
 export default function LoginPage() {
   const asked = askedBy(useLocation().search);
-  const isForCrm = asked?.app === 'CRM';
+  const isForCrm = !!asked?.challenge;
   const next = asked?.next;
-  usePageMeta(asked ? `Log in to Scaleezy ${asked.app}` : 'Log in to Scaleezy', 'Log in to Scaleezy with your email and password.');
+  usePageMeta('Log in to Scaleezy', 'Log in to Scaleezy with your email and password.');
   useScene('shop');
   const { setIsLeaving } = useOutletContext();
 
@@ -19,7 +19,7 @@ export default function LoginPage() {
   const [isBusy, setIsBusy] = useState(false);
   const form = useRef(null);
 
-  // A private window that blocks our cookie can only log in on the app's own page. CRM needs no cookie from here.
+  // A browser that keeps no cookie at all can only log in on the app's own page, which says what to allow. CRM needs no cookie from here.
   useEffect(() => {
     if (isForCrm) return undefined;
     let isHere = true;
@@ -76,12 +76,12 @@ export default function LoginPage() {
 
   return (
     <div className="login-in">
-      <Title more={asked ? `Log in to ${asked.app}.` : 'Log in to your shop.'}>Welcome back</Title>
+      <Title more="Log in to Scaleezy.">Welcome back</Title>
       <form ref={form} onSubmit={handleSubmit} noValidate className="grid gap-5">
         <EmailField value={email} isWrong={problem.field === 'email'} onChange={(v) => { setEmail(v); setProblem({}); }} />
         <PasswordField value={password} isWrong={problem.field === 'password'} onChange={(v) => { setPassword(v); setProblem({}); }} />
         <Problem>{problem.message}</Problem>
-        {problem.isRefused && !asked && <BoutiqueLogin />}
+        {problem.isRefused && !isForCrm && <BoutiqueLogin />}
         <Submit isBusy={isBusy}>{isBusy ? 'Logging in…' : 'Log in'}</Submit>
       </form>
       <p className="mt-6 login-tags">

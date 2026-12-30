@@ -3,26 +3,34 @@
 const APP = import.meta.env.VITE_APP_URL || 'https://inventory.scaleezy.com';
 const API = import.meta.env.VITE_SIGN_IN_API || 'https://inventory-api.domsglobal.co/api/v1';
 
-// Safari, every iPhone browser and Brave refuse cookies from another site, so there the call goes through
-// the app's own scaleezy.com address. The app picks its way by the same rule, and so finds the same cookie.
-const usesAppAddress = () => /^Apple/i.test(navigator.vendor || '') || 'brave' in navigator;
-const server = () => (usesAppAddress() ? `${APP}/api/v1` : API);
+// Safari, every iPhone browser, Brave and most private windows refuse cookies from another site. There the calls go through
+// the app's own scaleezy.com address: the same site as this page, so the cookie is kept, and the app finds it there.
+const OWN = `${APP}/api/v1`;
+let way = /^Apple/i.test(navigator.vendor || '') || 'brave' in navigator ? OWN : API;
 
-/**
- * A private window can block the cookie without saying so. Asked when the page opens: the server sets a test
- * cookie and is asked whether it came back. True only when it is certain; a server out of reach says nothing.
- */
-export async function cookieIsBlocked() {
-  if (usesAppAddress()) return false;
-  const kept = async () => {
-    const res = await fetch(`${API}/auth/cookie-check`, { credentials: 'include', cache: 'no-store', signal: AbortSignal.timeout(6000) });
+/** Whether the browser keeps the sign-in cookie: the server sets a test cookie and is asked whether it came back. null: not known. */
+async function keepsCookie(at) {
+  const ask = async () => {
+    const res = await fetch(`${at}/auth/cookie-check`, { credentials: 'include', cache: 'no-store', signal: AbortSignal.timeout(6000) });
     return res.ok ? (await res.json()).kept === true : null;
   };
   try {
-    return !(await kept()) && (await kept()) === false;
+    return (await ask()) || (await ask());
   } catch {
-    return false;
+    return null;
   }
+}
+
+/** Asked when the page opens, because a browser refuses without saying so. True only when no way is left. */
+let asking = null;
+export function cookieIsBlocked() {
+  asking ??= (async () => {
+    if (way === OWN || (await keepsCookie(API)) !== false) return false;
+    if (!(await keepsCookie(OWN))) return true;
+    way = OWN;
+    return false;
+  })();
+  return asking;
 }
 
 /**
@@ -33,7 +41,7 @@ const inApp = (page, next) => `${APP}${page}?${new URLSearchParams({ from: 'webs
 export const appSignInPage = (next) => inApp('/login', next);
 
 const UNREACHABLE = 'We could not reach ScaleEzy just now. Check your internet connection and try again.';
-async function post(path, body, { at = server(), credentials = 'include' } = {}) {
+async function post(path, body, { at = way, credentials = 'include' } = {}) {
   try {
     const res = await fetch(`${at}${path}`, {
       method: 'POST',
@@ -53,6 +61,7 @@ const NOT_NOW = 'We could not log you in just now. Please try again in a minute.
 
 /** Resolves to { shops } when the email is used in more than one shop, otherwise moves on to the apps, or to the page asked for. */
 export async function signIn({ email, password, clientId, next }) {
+  await cookieIsBlocked(); // a quick hand: the way must be known before the password goes
   const answer = await post('/auth/login', { email, password, clientId });
   if (answer.reply.requiresWorkspaceSelection) return { shops: answer.reply.workspaces };
   if (!answer.res.ok || !answer.reply.success) throw refusal(answer, NOT_NOW);
@@ -70,17 +79,20 @@ export const CRM_APP = import.meta.env.VITE_CRM_URL || 'https://crm.scaleezy.com
 const CRM_API = import.meta.env.VITE_CRM_API || 'https://crm-api.domsglobal.co/api/v1';
 const CODE = /^[\w-]{43}$/;
 
-// A page inside Inventory: one slash and a path, never another website's address
-const PAGE = /^\/(?![/\\])[^\s\\]{0,999}$/;
+// A page inside Inventory, by its own rule (ownPath): never another website's address, and never a door again
+const PAGE = /^\/(?![/\\])(?!(open|connect|login)([/?#]|$))[^\s\\]{0,498}$/;
 
-/** Which app sent the person here and what it sent along, or null when they came by themselves. search keeps it on our other pages. */
+/**
+ * What the app that sent the person here sent along, or null when they came by themselves. Only for the way back: it is one
+ * login for all of Scaleezy, so the page is the same for everybody. search keeps it on our other pages.
+ */
 export function askedBy(search) {
   const asked = new URLSearchParams(search);
   const challenge = asked.get('c') ?? '';
-  if (asked.get('app') === 'crm' && CODE.test(challenge)) return { app: 'CRM', challenge, search: `?app=crm&c=${challenge}` };
+  if (asked.get('app') === 'crm' && CODE.test(challenge)) return { challenge, search: `?app=crm&c=${challenge}` };
   if (asked.get('app') !== 'inventory') return null;
   const next = PAGE.test(asked.get('next') ?? '') ? asked.get('next') : undefined;
-  return { app: 'Inventory', next, search: `?${new URLSearchParams({ app: 'inventory', ...(next && { next }) })}` };
+  return { next, search: `?${new URLSearchParams({ app: 'inventory', ...(next && { next }) })}` };
 }
 
 /** As signIn, for somebody CRM sent here: then back to CRM. */

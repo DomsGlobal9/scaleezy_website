@@ -50,7 +50,7 @@ export default function ForgotPasswordPage() {
         <Problem>{problem}</Problem>
         <Submit isBusy={isBusy}>{isBusy ? 'Sending…' : 'Send me a link'}</Submit>
       </form>
-      <OtherPasswords isForCrm={asked?.app === 'CRM'} />
+      <OtherPasswords isForCrm={!!asked?.challenge} />
       <p className="mt-4 login-tags"><Tag to={login}>Back to log in</Tag></p>
     </div>
   );
