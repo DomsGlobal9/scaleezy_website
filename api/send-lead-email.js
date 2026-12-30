@@ -27,7 +27,7 @@ export default async function handler(req, res) {
       brandName: clean(body.brandName, 'Not provided', 120),
       email: clean(body.email, 'Not provided', 254),
       phone: clean(body.phone, 'Not provided', 40),
-      interestedModule: clean(body.interestedModule, 'Complete Platform', 80),
+      interestedModule: clean(body.interestedModule, 'Complete Platform', 120),
       notes: clean(body.notes || body.specificRequirements, '', 2000),
       source: clean(body.source, 'request_access', 40)
     };
