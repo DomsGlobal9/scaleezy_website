@@ -252,10 +252,10 @@ export const MODULES_DATA = [
     fullName: 'Scaleezy POS',
     externalUrl: null,
     isLive: false,
-    tagline: 'In-Store Billing & Counter Checkout',
+    tagline: 'The Till at Your Shop Counter',
     badge: 'Module 04',
-    heroHeadline: 'Lightning-fast retail checkout made for apparel stores.',
-    heroDescription: 'The modern counter point-of-sale engineered for apparel retail. Handle barcode billing, split payments, offline sales, and staff commissions in seconds.',
+    heroHeadline: 'The till for your shop counter.',
+    heroDescription: 'For customers standing in your shop. Scan the tag, take cash, UPI or card, and hand over the bill in seconds. If the internet drops, the sale stays safe on the till and is sent when it returns.',
     img: '/smart-pos.jpg',
     stats: [
       { value: '15s', label: 'Average billing time' },
@@ -307,10 +307,13 @@ export const MODULES_DATA = [
     },
     synergy: [
       { module: 'Inventory', text: 'Instantly deducts stock and prevents overselling.' },
-      { module: 'CRM', text: 'Enriches client profile with purchase and size history.' },
-      { module: 'Billing Desk', text: 'Feeds counter sales into GST invoicing and daily totals.' }
+      { module: 'CRM', text: 'Enriches client profile with purchase and size history.' }
     ],
     faqs: [
+      {
+        q: 'Is POS the same as Billing Desk?',
+        a: 'No. POS is the till for customers paying at your shop counter. Billing Desk is for quotations, proformas and GST invoices you send to business buyers. You can use either one without the other.'
+      },
       {
         q: 'Can Scaleezy POS print on standard thermal printers?',
         a: 'Yes, it supports all standard 2-inch and 3-inch USB/Bluetooth thermal receipt printers, as well as A4/A5 laser printers.'
@@ -556,10 +559,10 @@ export const MODULES_DATA = [
     fullName: 'Scaleezy Billing Desk',
     externalUrl: 'https://billingdesk.scaleezy.com/',
     isLive: true,
-    tagline: 'Quotations, Proformas & GST Tax Invoices',
+    tagline: 'Quotations & Invoices for Business Buyers',
     badge: 'Module 08',
-    heroHeadline: 'From quotation to GST tax invoice in minutes, not evenings.',
-    heroDescription: 'Create branded quotations, convert them to proforma invoices and GST tax invoices in one click, and track every document from draft to paid — with paise-accurate totals your accountant will trust.',
+    heroHeadline: 'Quotations and GST invoices for business buyers.',
+    heroDescription: 'For orders agreed before they are paid, such as wholesale and bulk orders. Send a quotation, turn it into a proforma or GST tax invoice without retyping, and see what is still unpaid.',
     img: '/finance-dashboard.jpg',
     stats: [
       { value: '1-Click', label: 'Quotation to tax invoice conversion' },
@@ -609,12 +612,11 @@ export const MODULES_DATA = [
         { step: '03', title: 'Send & Track Payment', desc: 'Dispatch the invoice and mark documents sent, paid, or cancelled as money moves.' }
       ]
     },
-    synergy: [
-      { module: 'POS', text: 'Counter sales flow into GST invoicing and daily totals.' },
-      { module: 'Boutique', text: 'Raises quotations and invoices for bespoke tailoring orders.' },
-      { module: 'Analytics', text: 'Feeds billed revenue into executive reports.' }
-    ],
     faqs: [
+      {
+        q: 'Is Billing Desk the same as POS?',
+        a: 'No. Billing Desk is for quotations, proformas and GST invoices you send to business buyers. For customers paying at your shop counter, use Scaleezy POS. You can use either one without the other.'
+      },
       {
         q: 'Does Billing Desk handle CGST/SGST versus IGST automatically?',
         a: 'Yes. Based on the place of supply, the correct CGST/SGST or IGST breakup is applied automatically with paise-accurate rounding.'
@@ -715,3 +717,21 @@ export const SIMPLE_MODULE_NAMES = [
   'Logistics'
 ];
 
+
+// POS and Billing Desk both make GST bills, so people mix them up. Both of their pages show this.
+export const POS_OR_BILLING_DESK = [
+  {
+    slug: 'pos',
+    name: 'POS',
+    place: 'At the shop counter',
+    line: 'The customer is in front of you, buys now and pays now.',
+    uses: ['Scan the tag and print the bill', 'Take cash, UPI or card, or split the payment', 'Handle returns and exchanges']
+  },
+  {
+    slug: 'billing-desk',
+    name: 'Billing Desk',
+    place: 'At your office desk',
+    line: 'A business buyer asks for a price first and pays later.',
+    uses: ['Send a quotation or proforma', 'Turn it into a GST tax invoice', 'See which invoices are still unpaid']
+  }
+];

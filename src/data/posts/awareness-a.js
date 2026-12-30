@@ -140,7 +140,7 @@ Starting out and want the systems right from day one? [Request access](/request-
     excerpt: 'GST on apparel changed in September 2025. A plain-language guide to current rates, HSN codes for garments and sarees, registration thresholds, composition scheme and how to invoice correctly without a tax degree.',
     keywords: ['GST on clothing India', 'GST rate on garments 2026', 'HSN code for clothes', 'GST on sarees', 'GST invoice for boutique', 'GST registration for clothing business'],
     funnelStage: 'awareness',
-    module: 'billing-desk',
+    module: 'pos',
     quickAnswer: 'Since the GST changes effective 22 September 2025, readymade garments and apparel priced up to ₹2,500 per piece attract 5 percent GST and pieces above ₹2,500 attract 18 percent. Most fabrics, including sarees sold as fabric, are at 5 percent. Knitted apparel falls under HSN chapter 61 and non-knitted under chapter 62. GST registration is mandatory above ₹40 lakh turnover for goods in most states, or for any inter-state sale. Always confirm current rates with your CA, as notifications change.',
     takeaways: [
       'The rate depends on the price per piece. Your billing software should apply it automatically from the item price.',
@@ -252,9 +252,9 @@ If your billing software exports a clean rate-wise summary, your CA's work is an
 
 ### How Scaleezy fits
 
-Scaleezy's Billing Desk applies the correct GST rate from the item price, stores HSN per product, numbers invoices sequentially, splits CGST, SGST and IGST by customer state and exports rate-wise summaries your CA can file from. Rate changes are updated in the software, not left to staff memory.
+At the shop counter, Scaleezy POS applies the correct GST rate from the item price, stores HSN per product and numbers every bill in order. For business buyers, Billing Desk makes GST tax invoices and splits CGST, SGST and IGST by customer state. You get rate-wise summaries your CA can file from. Rate changes are updated in the software, not left to staff memory.
 
-Want GST handled at the counter without thinking about it? [Request access](/request-access?module=billing).`
+Want GST handled at the counter without thinking about it? [Request access](/request-access?module=pos).`
   },
 
   {

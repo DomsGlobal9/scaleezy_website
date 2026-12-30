@@ -61,8 +61,8 @@ const modules = [
     isLive: false,
     externalUrl: null,
     title: 'Scaleezy POS',
-    subtitle: 'Counter Checkout & Billing',
-    desc: 'Lightning-fast barcode checkout with split payments, staff commissions, and offline billing mode.',
+    subtitle: 'The Till at Your Shop Counter',
+    desc: 'For customers standing in your shop: scan the tag, take the payment and hand over the bill. For quotations and invoices to business buyers, see Billing Desk.',
     capabilities: ['Fast checkout', 'Barcode scanning', 'Inventory sync', 'Customer profiles at checkout', 'Multi-store support', 'Offline billing'],
     comingSoon: ['AI-powered upselling', 'Mobile POS integration', 'Advanced loyalty point tracking'],
     img: '/smart-pos.jpg',
@@ -122,8 +122,8 @@ const modules = [
     isLive: true,
     externalUrl: 'https://billingdesk.scaleezy.com/',
     title: 'Scaleezy Billing Desk',
-    subtitle: 'Quotations, Proformas & GST Invoices',
-    desc: 'Raise quotations, convert them to proformas and GST tax invoices, and track every document to paid.',
+    subtitle: 'Quotations & Invoices for Business Buyers',
+    desc: 'For orders agreed before they are paid: send a quotation, turn it into a proforma or GST tax invoice, and see what is unpaid. For customers at your shop counter, see POS.',
     capabilities: ['Quotation builder', 'Proforma conversion', 'GST tax invoices', 'CGST/SGST/IGST breakup', 'Branded PDFs', 'Payment tracking'],
     img: '/finance-dashboard.jpg',
     bg: 'bg-[var(--color-primary)]',
@@ -385,12 +385,12 @@ export default function ModulesPage() {
               </div>
               <div className="text-lg sm:text-xl font-bold tracking-tight">Recommendations</div>
             </Link>
-            <Link to="/modules/billing-desk" className="px-4 py-6 sm:px-5 sm:py-8 rounded-3xl bg-white/5 border border-white/15 shadow-xl hover:border-white/30 hover:bg-white/10 transition-all flex flex-col items-center justify-center group">
+            <Link to="/modules/pos" className="px-4 py-6 sm:px-5 sm:py-8 rounded-3xl bg-white/5 border border-white/15 shadow-xl hover:border-white/30 hover:bg-white/10 transition-all flex flex-col items-center justify-center group">
               <div className="text-[var(--color-accent)] font-mono font-bold mb-2 uppercase text-xs tracking-widest flex items-center gap-1">
-                <span>Billing Desk informs</span>
+                <span>POS informs</span>
                 <span className="opacity-60 group-hover:opacity-100">→</span>
               </div>
-              <div className="text-lg sm:text-xl font-bold tracking-tight">Analytics</div>
+              <div className="text-lg sm:text-xl font-bold tracking-tight">CRM</div>
             </Link>
           </div>
         </div>

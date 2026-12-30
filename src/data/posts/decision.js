@@ -13,7 +13,7 @@ export const decisionPosts = [
     excerpt: 'Plain billing software is not enough for a boutique anymore. Here is what good boutique billing software should do in 2026: GST invoices, size-wise stock, customer records, exchanges and WhatsApp receipts.',
     keywords: ['boutique billing software', 'billing software for clothing store', 'GST billing software boutique', 'POS for boutique India', 'retail billing app'],
     funnelStage: 'decision',
-    module: 'billing-desk',
+    module: 'pos',
     quickAnswer: 'Good boutique billing software in 2026 should do five things: create GST-compliant invoices in seconds, reduce stock at size and colour level with every bill, save the customer against the sale, handle exchanges and store credit cleanly, and send the receipt on WhatsApp. If a tool only prints bills, it is a calculator with a printer.',
     takeaways: [
       'A boutique bill is not just a receipt. It should update stock, record the customer and feed your reports in one step.',
@@ -120,9 +120,9 @@ If a tool passes this test and fits your budget, it will serve you for years.
 
 ### How Scaleezy fits
 
-Scaleezy's Billing Desk and POS are built for apparel: barcode billing, size and colour stock updates, GST invoices, exchanges, split payments and WhatsApp receipts, with every bill linked to a customer in the CRM. Pricing starts at ₹2,499 a month for a single boutique, and the first 14 days are free.
+Scaleezy POS is built for the apparel shop counter: barcode billing, size and colour stock updates, GST invoices, exchanges, split payments and WhatsApp receipts, with every bill linked to a customer in the CRM. Quotations and invoices for business buyers have their own app, Billing Desk. Pricing starts at ₹2,499 a month for a single boutique, and the first 14 days are free.
 
-Want to run the 30-minute test on your own stock? [Request access](/request-access?module=billing) and we will set it up with your products.`
+Want to run the 30-minute test on your own stock? [Request access](/request-access?module=pos) and we will set it up with your products.`
   },
 
   {
@@ -245,7 +245,7 @@ Want to run the one-hour test with your own stock? [Request access](/request-acc
     excerpt: 'Most boutiques run Tally for accounts and struggle to run the store on it. Here is what Tally does well, where it falls short for fashion retail and how to make the two work together.',
     keywords: ['Tally for boutique', 'Tally vs retail software', 'boutique accounting software', 'Tally integration retail billing', 'clothing store accounting'],
     funnelStage: 'decision',
-    module: 'billing-desk',
+    module: 'pos',
     quickAnswer: 'Tally is excellent accounting software, but it was not designed to run a boutique counter. It does not manage size and colour stock, customer preferences or barcode billing well. Most boutiques do best with retail software at the counter that exports clean summaries to Tally for accounting and GST filing. You usually need both, but each should do its own job.',
     takeaways: [
       'Tally is for your accountant. Retail software is for your counter. Forcing one to do the other job creates daily friction.',
@@ -333,7 +333,7 @@ If you have under 150 SKUs including variants, one counter and you personally kn
 
 Scaleezy runs the counter desk: barcode billing, size and colour stock, exchanges, customer profiles and daily reports, with GST-ready exports built for your accountant. Tally keeps doing the books. Your CA gets clean data instead of a shoebox.
 
-Want to see the export working with your ledgers? [Request access](/request-access?module=billing) and bring your CA to the call.`
+Want to see the export working with your ledgers? [Request access](/request-access?module=pos) and bring your CA to the call.`
   },
 
   {

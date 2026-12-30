@@ -468,11 +468,11 @@ export default function About() {
               <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/50 to-transparent" />
               
               <div className="relative z-10 border-t border-white/20 pt-4">
-                <div className="text-gray-300 font-bold mb-1 uppercase text-xs tracking-widest">Billing Desk</div>
+                <div className="text-gray-300 font-bold mb-1 uppercase text-xs tracking-widest">POS</div>
                 <div className="text-[var(--color-accent)] text-2xl font-bold mb-1 group-hover:translate-x-1.5 transition-transform inline-block">→</div>
                 <div className="text-xl sm:text-2xl font-bold text-white tracking-tight">Analytics</div>
                 <div className="text-xs text-gray-200 mt-2 font-normal leading-relaxed">
-                  Billed revenue from quotations and GST invoices feeds straight into executive reports.
+                  Every sale at the shop counter adds to your daily totals and sales reports.
                 </div>
               </div>
             </motion.div>

@@ -19,6 +19,13 @@ const MODULES_LIST = [
   'Logistics'
 ];
 
+// What the buttons say. The team still receives the plain name from the list above
+const CHIP_WORDS = {
+  [FULL_PLATFORM]: 'Everything',
+  POS: 'POS (shop counter)',
+  'Billing Desk': 'Billing Desk (quotes, invoices)'
+};
+
 // Digits only, without a repeated country code or leading zero: "+91 098765 43210" becomes "9876543210"
 const localNumber = (phone, countryCode) => {
   let digits = phone.replace(/\D/g, '');
@@ -434,7 +441,7 @@ export default function BookingFormCard({
                 onChange={() => toggleModule(mod)}
                 className="absolute inset-0 opacity-0 cursor-pointer"
               />
-              {mod === FULL_PLATFORM ? 'Everything' : mod}
+              {CHIP_WORDS[mod] || mod}
             </label>
           ))}
         </div>

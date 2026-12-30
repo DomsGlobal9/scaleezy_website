@@ -127,7 +127,7 @@ export default function Footer() {
                 <span className="text-xs text-white/50 group-hover:text-white">↗</span>
               </a>
               <a href="https://boutique.scaleezy.com/" target="_blank" rel="noopener noreferrer" className="text-white/85 hover:text-white transition-colors text-sm font-medium flex items-center justify-between group max-w-[200px]">
-                <span>Boutique POS</span>
+                <span>Boutique</span>
                 <span className="text-xs text-white/50 group-hover:text-white">↗</span>
               </a>
               <a href="https://www.tryon2buy.com/" target="_blank" rel="noopener noreferrer" className="text-white/85 hover:text-white transition-colors text-sm font-medium flex items-center justify-between group max-w-[200px]">

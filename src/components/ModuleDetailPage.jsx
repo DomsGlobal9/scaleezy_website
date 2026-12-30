@@ -2,7 +2,7 @@ import React, { useMemo } from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight, CheckCircle2, ChevronRight, HelpCircle, ArrowUpRight } from 'lucide-react';
-import { MODULES_DATA } from '../data/modulesData';
+import { MODULES_DATA, POS_OR_BILLING_DESK } from '../data/modulesData';
 import BookingFormCard from './BookingFormCard';
 import Footer from './Footer';
 import usePageMeta from './usePageMeta';
@@ -221,6 +221,33 @@ export default function ModuleDetailPage() {
         </div>
       </section>
 
+      {/* POS and Billing Desk sound alike: say which one is for what */}
+      {POS_OR_BILLING_DESK.some(m => m.slug === moduleData.slug) && (
+        <section className="pt-12 sm:pt-16 px-4 sm:px-6 max-w-5xl mx-auto">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-[var(--color-primary)] text-center mb-6 sm:mb-8">
+            POS or Billing Desk?
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+            {POS_OR_BILLING_DESK.map(m => {
+              const here = m.slug === moduleData.slug;
+              return (
+                <div key={m.slug} className={`rounded-3xl p-6 sm:p-8 flex flex-col ${here ? 'bg-[var(--color-primary)] text-white' : 'bg-white text-[var(--color-charcoal)]'}`}>
+                  <h3 className="text-xl sm:text-2xl font-bold tracking-tight">{m.name}</h3>
+                  <p className={`font-semibold mt-1 ${here ? 'text-[var(--color-accent)]' : 'text-[var(--color-primary)]'}`}>{m.place}</p>
+                  <p className="mt-4 text-base leading-relaxed">{m.line}</p>
+                  <ul className="mt-4 mb-5 space-y-2 list-disc pl-5 text-sm sm:text-base leading-relaxed">
+                    {m.uses.map(use => <li key={use}>{use}</li>)}
+                  </ul>
+                  {here
+                    ? <p className="mt-auto py-2.5 text-sm font-semibold text-white/80">You are on this page</p>
+                    : <Link to={`/modules/${m.slug}`} className="mt-auto self-start py-2.5 text-sm font-semibold text-[var(--color-primary)] underline underline-offset-4">See {m.name}</Link>}
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
       {/* 03 - SIMPLE CAPABILITIES & FEATURES */}
       <section className="py-12 sm:py-16 px-4 sm:px-6 max-w-7xl mx-auto">
         <div className="text-center max-w-3xl mx-auto mb-10">
@@ -295,7 +322,7 @@ export default function ModuleDetailPage() {
       )}
 
       {/* 05 - HOW IT CONNECTS WITH OTHER SCALEZY MODULES */}
-      <section className="py-12 sm:py-16 px-4 sm:px-6 max-w-6xl mx-auto">
+      {moduleData.synergy && <section className="py-12 sm:py-16 px-4 sm:px-6 max-w-6xl mx-auto">
         <div className="bg-[var(--color-primary)] text-white rounded-3xl p-8 sm:p-12 md:p-16">
           <div className="max-w-3xl mb-10">
             <span className="text-xs font-mono font-semibold uppercase tracking-widest text-[var(--color-accent)] mb-2 block">
@@ -309,7 +336,7 @@ export default function ModuleDetailPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
+          <div className={`grid grid-cols-1 gap-4 sm:gap-6 ${moduleData.synergy.length === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-3'}`}>
             {moduleData.synergy.map((syn, idx) => (
               <div key={idx} className="bg-white/10 border border-white/15 p-6 rounded-2xl">
                 <div className="text-xs font-mono font-bold text-[var(--color-accent)] uppercase tracking-wider mb-2">
@@ -335,7 +362,7 @@ export default function ModuleDetailPage() {
             </Link>
           </div>
         </div>
-      </section>
+      </section>}
 
       {/* 06 - FREQUENTLY ASKED QUESTIONS */}
       {moduleData.faqs && moduleData.faqs.length > 0 && (

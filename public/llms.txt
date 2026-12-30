@@ -6,7 +6,7 @@ Scaleezy publishes practical, plain-language guides for boutique owners on inven
 
 ## Product
 
-- [Modules overview](https://scaleezy.com/modules): Inventory, CRM, Boutique storefront, POS, Tryon2buy virtual try-on, Marketing, Analytics, Billing Desk, Logistics
+- [Modules overview](https://scaleezy.com/modules): Inventory, CRM, Boutique storefront, POS (the till at the shop counter), Tryon2buy virtual try-on, Marketing, Analytics, Billing Desk (quotations, proformas and GST invoices for business buyers), Logistics
 - [How it works](https://scaleezy.com/how-it-works)
 - [Solutions by business type](https://scaleezy.com/solutions)
 - [Pricing](https://scaleezy.com/#pricing): single boutique from ₹2,499/month, multi-store growth plan ₹5,999/month, enterprise custom; 14-day free trial
