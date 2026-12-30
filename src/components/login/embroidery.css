@@ -1,9 +1,16 @@
 /* The hoop on the log in pages, the card that holds the form, and the way those pages come and go.
    The greens are the ones of the Scaleezy logo, as in Inventory. */
-.login-page { --color-primary: #164B1E; --color-accent: #A6D92B; --color-soft-cream: #F1F6E4; }
+.login-page { --color-primary: #164B1E; --color-accent: #A6D92B; --color-soft-cream: #fff; }
 
-.login-card { width: 100%; max-width: 27rem; margin: 0 auto; padding: 1.75rem 1.5rem 1.25rem; border-radius: 24px; background: #fff; }
-@media (min-width: 40rem) { .login-card { padding: 2.75rem 2.5rem 2rem; } }
+/* The same cloth as in the hoop */
+.login-card {
+  position: relative; width: 100%; max-width: 28rem; margin: 0 auto; padding: 2rem 1.5rem 1.25rem; border-radius: 24px;
+  background: repeating-linear-gradient(0deg, rgb(120 100 60 / .05) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgb(120 100 60 / .05) 0 1px, transparent 1px 3px), #FBF7EA;
+}
+.login-flowers { position: absolute; top: 0; right: 0; width: 8.5rem; height: 8.5rem; pointer-events: none; }
+/* Headings keep clear of the flowers */
+.login-card h1 { max-width: calc(100% - 7rem); }
+@media (min-width: 40rem) { .login-card { padding: 3rem 2.75rem 2rem; } .login-flowers { width: 11rem; height: 11rem; } .login-card h1 { max-width: calc(100% - 7.5rem); } }
 
 .hoop-scene { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
 .hoop { position: relative; width: min(100%, 15.5rem, 30dvh); aspect-ratio: 1; }

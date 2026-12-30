@@ -1,6 +1,21 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, Outlet } from 'react-router-dom';
 import Embroidery from './Embroidery';
+import { corner } from './stitches';
+import { fitCloth, sew } from './thread';
+
+/** Flowers sewn into the corner of the card. They are simply there: only the hoop is being worked on. */
+function Flowers() {
+  const cloth = useRef(null);
+  useEffect(() => {
+    const canvas = cloth.current;
+    const ctx = canvas.getContext('2d');
+    const watch = new ResizeObserver(() => { if (fitCloth(canvas, ctx, 300)) corner().forEach((stitch, i) => sew(ctx, stitch, i)); });
+    watch.observe(canvas);
+    return () => watch.disconnect();
+  }, []);
+  return <canvas ref={cloth} className="login-flowers" aria-hidden="true" />;
+}
 
 /** The hoop beside every log in page. It stays in place while the pages change; each page says what is sewn in it. */
 export default function LoginFrame() {
@@ -17,6 +32,7 @@ export default function LoginFrame() {
       </section>
       <section className="grid content-start lg:content-center px-4 pb-10 sm:px-10 lg:pl-0 lg:pr-[max(3rem,6vw)]">
         <div className="login-card">
+          <Flowers />
           <Outlet context={{ setScene, setIsLeaving }} />
         </div>
       </section>

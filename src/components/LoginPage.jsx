@@ -67,7 +67,7 @@ export default function LoginPage() {
             type="button"
             disabled={isBusy}
             onClick={() => logIn(shop.clientId)}
-            className="min-h-14 px-4 rounded-xl bg-[var(--color-soft-cream)] text-left font-semibold text-[var(--color-primary)] cursor-pointer transition-colors hover:bg-[#E3EBD8] disabled:opacity-60"
+            className="min-h-14 px-4 rounded-xl bg-[var(--color-soft-cream)] text-left font-semibold text-[var(--color-primary)] cursor-pointer transition-colors ring-1 ring-inset ring-[#D9D2B8] hover:bg-[#F1F6E4] disabled:opacity-60"
           >
             {shop.businessName || 'Your shop'}
           </button>
@@ -79,7 +79,7 @@ export default function LoginPage() {
 
   return (
     <div className="login-in">
-      <Title>Log in</Title>
+      <Title more="Log in to your shop.">Welcome back</Title>
       <form ref={form} onSubmit={handleSubmit} noValidate className="grid gap-5">
         <EmailField value={email} isWrong={problem.field === 'email'} onChange={(v) => { setEmail(v); setProblem({}); }} />
         <PasswordField value={password} isWrong={problem.field === 'password'} onChange={(v) => { setPassword(v); setProblem({}); }} />
