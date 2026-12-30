@@ -1,9 +1,14 @@
+import { randomUUID } from 'node:crypto';
+import { REQUEST_LIMITS, tooLong } from '../src/lib/requestLimits.js';
+import { leadsKey, saveInLeads } from './_inventory-leads.js';
 import sendLeadEmail from './_lead-email.js';
 
-// The Boutique server keeps every access request: it shows them in the console and emails the requester
+// The Boutique server keeps the requests for Boutique: it shows them in its console and emails the requester
 const BOUTIQUE_REQUEST_URL = process.env.BOUTIQUE_REQUEST_URL || 'https://scaleezy-boutique.domsglobal.co/demo-request/';
 
-export const config = { maxDuration: 30 };
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
+export const config = { maxDuration: 45 };
 
 async function saveInBoutique(lead) {
   try {
@@ -32,24 +37,48 @@ async function saveInBoutique(lead) {
   }
 }
 
+/** Every request goes to Inventory's Leads. One that names Boutique also goes to the Boutique app, as before. */
+async function toLeads(req, res, lead) {
+  const { saved, errors } = await saveInLeads(lead, { ip: req.headers['x-real-ip'] || null, userAgent: req.headers['user-agent'] || null });
+  if (errors) return res.status(400).json({ errors });
+
+  const notes = saved ? [] : ['NOT in Leads. Please add this request by hand.'];
+  const isForBoutique = lead.interestedModule.split(', ').includes('Boutique');
+  const isInBoutique = isForBoutique && (await saveInBoutique(lead)).saved;
+  if (isForBoutique && !isInBoutique) notes.push('The Boutique app did not take it (perhaps it knows this email already).');
+
+  const isEmailed = await sendLeadEmail(lead, notes.join(' '));
+  // Kept in one place is enough for the person
+  if (saved || isInBoutique || isEmailed) return res.status(200).json({ success: true });
+  return res.status(502).json({ error: 'The request could not be delivered.' });
+}
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method Not Allowed' });
 
   const body = req.body || {};
-  const text = (value, max) => (typeof value === 'string' ? value.trim().slice(0, max) : '');
+  // One character more than allowed is kept, so that too long is noticed below and never cut in silence
+  const text = (value, max) => (typeof value === 'string' ? value.trim().slice(0, max + 1) : '');
   const lead = {
-    fullName: text(body.fullName, 100),
-    brandName: text(body.brandName, 100),
-    email: text(body.email, 254).toLowerCase(),
-    phone: text(body.phone, 40),
-    address: text(body.address, 500),
+    fullName: text(body.fullName, REQUEST_LIMITS.fullName),
+    brandName: text(body.brandName, REQUEST_LIMITS.brandName),
+    email: text(body.email, REQUEST_LIMITS.email).toLowerCase(),
+    phone: text(body.phone, REQUEST_LIMITS.phone),
+    address: text(body.address, REQUEST_LIMITS.address),
     interestedModule: text(body.interestedModule, 120) || 'Complete Scaleezy Platform',
-    notes: text(body.notes, 1500),
-    source: text(body.source, 40) || 'request_access'
+    notes: text(body.notes, REQUEST_LIMITS.notes),
+    source: text(body.source, 40) || 'request_access',
+    // One number for each filled form, so that a form sent twice is one request
+    requestId: UUID.test(body.requestId) ? body.requestId : randomUUID()
   };
   if (!lead.fullName || !lead.brandName || !lead.phone || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email)) {
     return res.status(400).json({ error: 'Some required details are missing.' });
   }
+  const { fullName, ...long } = tooLong(lead);
+  if (fullName) long.firstName = fullName;
+  if (Object.keys(long).length) return res.status(400).json({ errors: long });
+
+  if (leadsKey()) return toLeads(req, res, lead);
 
   const { saved, errors } = await saveInBoutique(lead);
   if (saved) {

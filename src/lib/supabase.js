@@ -11,7 +11,7 @@ const defaultHeaders = {
 
 /**
  * Sends an access request through our own server (api/request-access.js), which saves it
- * in the Boutique console and emails the team. A thrown error may carry `fields`:
+ * and emails the team. A thrown error may carry `fields`:
  * messages to show next to the matching boxes.
  */
 export async function submitDemoRequest(formData, source = 'request_access') {
@@ -26,6 +26,7 @@ export async function submitDemoRequest(formData, source = 'request_access') {
       address: formData.address,
       interestedModule: formData.interestedModule,
       notes: formData.notes,
+      requestId: formData.requestId,
       source
     })
   });

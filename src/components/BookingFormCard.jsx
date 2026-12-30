@@ -2,6 +2,7 @@ import React, { useState, useEffect, useId, useRef } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { ChevronDown } from 'lucide-react';
 import { COUNTRY_CODES, normalizeSearch } from '../data/countryCodes';
+import { tooLong } from '../lib/requestLimits';
 import { submitDemoRequest } from '../lib/supabase';
 
 const FULL_PLATFORM = 'Complete Scaleezy Platform';
@@ -87,6 +88,9 @@ export default function BookingFormCard({
   const fullName = `${formData.firstName.trim()} ${formData.lastName.trim()}`.trim();
   // Stored and emailed as one line, e.g. "Inventory, Boutique"
   const interestedModule = formData.interestedModules.join(', ');
+
+  // One number for each filled form: sent again after a lost answer, it is still one request
+  const requestId = useRef(null);
 
   const [touched, setTouched] = useState({});
   const [errors, setErrors] = useState({});
@@ -215,7 +219,9 @@ export default function BookingFormCard({
       }
     }
     if (formData.interestedModules.length === 0) newErrors.interestedModule = 'Select at least one module';
-    return newErrors;
+    const { fullName: longName, ...long } = tooLong({ ...formData, fullName, phone: '' });
+    if (longName) long.firstName = longName;
+    return { ...long, ...newErrors };
   };
 
   const handleChange = (e) => {
@@ -254,13 +260,14 @@ export default function BookingFormCard({
       lastName: true,
       email: true,
       phone: true,
-      interestedModule: true
+      interestedModule: true,
+      notes: true
     });
 
     const validationErrors = validate();
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
-      const firstInvalid = ['brandName', 'address', 'firstName', 'lastName', 'email', 'phone', 'interestedModule'].find(name => validationErrors[name]);
+      const firstInvalid = ['brandName', 'address', 'firstName', 'lastName', 'email', 'phone', 'interestedModule', 'notes'].find(name => validationErrors[name]);
       e.currentTarget.querySelector(`[name="${firstInvalid}"]`)?.focus();
       return;
     }
@@ -270,7 +277,8 @@ export default function BookingFormCard({
 
     try {
       const phone = localNumber(formData.phone, formData.countryCode);
-      await submitDemoRequest({ ...formData, phone, fullName, interestedModule }, source);
+      requestId.current ??= crypto.randomUUID?.();
+      await submitDemoRequest({ ...formData, phone, fullName, interestedModule, requestId: requestId.current }, source);
       setIsSubmitted(true);
     } catch (err) {
       console.error('Access request not sent:', err);
@@ -281,6 +289,7 @@ export default function BookingFormCard({
   };
 
   const handleReset = () => {
+    requestId.current = null;
     setFormData({
       brandName: '',
       address: '',
@@ -450,14 +459,17 @@ export default function BookingFormCard({
         <div className="mt-5">
           {labelFor('notes', <>Anything we should know? <span className="font-normal text-gray-600">Optional</span></>)}
           <textarea rows={2} {...setBox('notes')} className={`${BOX} h-auto min-h-20 py-3 resize-y`} />
+          {errorOf('notes')}
         </div>
       </fieldset>
 
       {errors.general && <p role="alert" className="mt-5 text-sm font-medium text-red-700">{errors.general}</p>}
 
+      {/* The box being typed in keeps its place while this is pressed: its message would push the button away from the finger */}
       <button
         type="submit"
         disabled={isSubmitting}
+        onMouseDown={(e) => e.preventDefault()}
         className="mt-6 w-full h-13 rounded-xl bg-[var(--color-primary)] text-base font-bold text-white cursor-pointer transition-colors hover:bg-black disabled:opacity-70 disabled:cursor-default"
       >
         {isSubmitting ? 'Sending…' : 'Request access'}
