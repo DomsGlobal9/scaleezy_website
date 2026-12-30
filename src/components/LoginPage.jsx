@@ -1,13 +1,14 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useLocation, useOutletContext } from 'react-router-dom';
-import { appSignInPage, askedByCrm, cookieIsBlocked, signIn, signInToCrm } from '../lib/signIn';
+import { appSignInPage, askedBy, cookieIsBlocked, signIn, signInToCrm } from '../lib/signIn';
 import { BoutiqueLogin, Choice, EmailField, PasswordField, Problem, Submit, Tag, Title, emailProblem, useScene } from './login/parts';
 import usePageMeta from './usePageMeta';
 
 export default function LoginPage() {
-  const crm = askedByCrm(useLocation().search);
-  const isForCrm = !!crm;
-  usePageMeta(isForCrm ? 'Log in to Scaleezy CRM' : 'Log in to Scaleezy', 'Log in to Scaleezy with your email and password.');
+  const asked = askedBy(useLocation().search);
+  const isForCrm = asked?.app === 'CRM';
+  const next = asked?.next;
+  usePageMeta(asked ? `Log in to Scaleezy ${asked.app}` : 'Log in to Scaleezy', 'Log in to Scaleezy with your email and password.');
   useScene('shop');
   const { setIsLeaving } = useOutletContext();
 
@@ -22,9 +23,9 @@ export default function LoginPage() {
   useEffect(() => {
     if (isForCrm) return undefined;
     let isHere = true;
-    cookieIsBlocked().then(blocked => { if (blocked && isHere) window.location.replace(appSignInPage); });
+    cookieIsBlocked().then(blocked => { if (blocked && isHere) window.location.replace(appSignInPage(next)); });
     return () => { isHere = false; };
-  }, [isForCrm]);
+  }, [isForCrm, next]);
 
   // Back from the app shows this page as it was left, so the button must work again
   useEffect(() => {
@@ -44,7 +45,7 @@ export default function LoginPage() {
     setIsBusy(true);
     try {
       const typed = { email: email.trim(), password, clientId };
-      const { shops: found } = await (crm ? signInToCrm({ ...typed, challenge: crm.challenge }) : signIn(typed));
+      const { shops: found } = await (isForCrm ? signInToCrm({ ...typed, challenge: asked.challenge }) : signIn({ ...typed, next }));
       if (!found) { setIsLeaving(true); return; } // on the way to the app: the button stays busy
       setShops(found);
     } catch (err) {
@@ -75,16 +76,16 @@ export default function LoginPage() {
 
   return (
     <div className="login-in">
-      <Title more={isForCrm ? 'Log in to CRM.' : 'Log in to your shop.'}>Welcome back</Title>
+      <Title more={asked ? `Log in to ${asked.app}.` : 'Log in to your shop.'}>Welcome back</Title>
       <form ref={form} onSubmit={handleSubmit} noValidate className="grid gap-5">
         <EmailField value={email} isWrong={problem.field === 'email'} onChange={(v) => { setEmail(v); setProblem({}); }} />
         <PasswordField value={password} isWrong={problem.field === 'password'} onChange={(v) => { setPassword(v); setProblem({}); }} />
         <Problem>{problem.message}</Problem>
-        {problem.isRefused && !isForCrm && <BoutiqueLogin />}
+        {problem.isRefused && !asked && <BoutiqueLogin />}
         <Submit isBusy={isBusy}>{isBusy ? 'Logging in…' : 'Log in'}</Submit>
       </form>
       <p className="mt-6 login-tags">
-        <Tag to={`/forgot-password${crm?.search ?? ''}`}>Forgot password?</Tag>
+        <Tag to={`/forgot-password${asked?.search ?? ''}`}>Forgot password?</Tag>
         <Tag to="/request-access">Request access</Tag>
       </p>
     </div>

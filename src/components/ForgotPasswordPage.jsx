@@ -1,13 +1,13 @@
 import React, { useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { askedByCrm, askForReset } from '../lib/signIn';
+import { askedBy, askForReset } from '../lib/signIn';
 import { EmailField, OtherPasswords, Problem, Submit, Tag, Title, emailProblem, useScene } from './login/parts';
 import usePageMeta from './usePageMeta';
 
 export default function ForgotPasswordPage() {
   usePageMeta('Forgot your password', 'Get a link by email to choose a new Scaleezy password.');
-  const crm = askedByCrm(useLocation().search);
-  const login = `/login${crm?.search ?? ''}`; // back to where the person came from
+  const asked = askedBy(useLocation().search);
+  const login = `/login${asked?.search ?? ''}`; // back to where the person came from
   const [email, setEmail] = useState('');
   const [problem, setProblem] = useState('');
   const [isBusy, setIsBusy] = useState(false);
@@ -50,7 +50,7 @@ export default function ForgotPasswordPage() {
         <Problem>{problem}</Problem>
         <Submit isBusy={isBusy}>{isBusy ? 'Sending…' : 'Send me a link'}</Submit>
       </form>
-      <OtherPasswords isForCrm={!!crm} />
+      <OtherPasswords isForCrm={asked?.app === 'CRM'} />
       <p className="mt-4 login-tags"><Tag to={login}>Back to log in</Tag></p>
     </div>
   );

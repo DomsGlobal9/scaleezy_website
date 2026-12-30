@@ -25,7 +25,12 @@ export async function cookieIsBlocked() {
   }
 }
 
-export const appSignInPage = `${APP}/login`;
+/**
+ * A page of the app, for somebody who comes from here. from=website tells the app never to send them back to this page:
+ * it sends people here to log in, so without it they could go round and round. next is the page they wanted.
+ */
+const inApp = (page, next) => `${APP}${page}?${new URLSearchParams({ from: 'website', ...(next && { next }) })}`;
+export const appSignInPage = (next) => inApp('/login', next);
 
 const UNREACHABLE = 'We could not reach ScaleEzy just now. Check your internet connection and try again.';
 async function post(path, body, { at = server(), credentials = 'include' } = {}) {
@@ -46,12 +51,13 @@ async function post(path, body, { at = server(), credentials = 'include' } = {})
 const refusal = ({ res, reply }, otherwise) => Object.assign(new Error((res.status < 500 && reply.message) || otherwise), { status: res.status });
 const NOT_NOW = 'We could not log you in just now. Please try again in a minute.';
 
-/** Resolves to { shops } when the email is used in more than one shop, otherwise moves on to the apps. */
-export async function signIn({ email, password, clientId }) {
+/** Resolves to { shops } when the email is used in more than one shop, otherwise moves on to the apps, or to the page asked for. */
+export async function signIn({ email, password, clientId, next }) {
   const answer = await post('/auth/login', { email, password, clientId });
   if (answer.reply.requiresWorkspaceSelection) return { shops: answer.reply.workspaces };
   if (!answer.res.ok || !answer.reply.success) throw refusal(answer, NOT_NOW);
-  window.location.assign(`${APP}/apps`);
+  // In place of this page: Back must not bring the next person at a shared counter to a used log in
+  window.location.replace(inApp('/apps', next));
   return {};
 }
 
@@ -64,11 +70,17 @@ export const CRM_APP = import.meta.env.VITE_CRM_URL || 'https://crm.scaleezy.com
 const CRM_API = import.meta.env.VITE_CRM_API || 'https://crm-api.domsglobal.co/api/v1';
 const CODE = /^[\w-]{43}$/;
 
-/** What CRM sent along in the page's address, or null when the person did not come from CRM. */
-export function askedByCrm(search) {
+// A page inside Inventory: one slash and a path, never another website's address
+const PAGE = /^\/(?![/\\])[^\s\\]{0,999}$/;
+
+/** Which app sent the person here and what it sent along, or null when they came by themselves. search keeps it on our other pages. */
+export function askedBy(search) {
   const asked = new URLSearchParams(search);
   const challenge = asked.get('c') ?? '';
-  return asked.get('app') === 'crm' && CODE.test(challenge) ? { challenge, search: `?app=crm&c=${challenge}` } : null;
+  if (asked.get('app') === 'crm' && CODE.test(challenge)) return { app: 'CRM', challenge, search: `?app=crm&c=${challenge}` };
+  if (asked.get('app') !== 'inventory') return null;
+  const next = PAGE.test(asked.get('next') ?? '') ? asked.get('next') : undefined;
+  return { app: 'Inventory', next, search: `?${new URLSearchParams({ app: 'inventory', ...(next && { next }) })}` };
 }
 
 /** As signIn, for somebody CRM sent here: then back to CRM. */
@@ -76,7 +88,6 @@ export async function signInToCrm({ email, password, clientId, challenge }) {
   const answer = await post('/auth/login', { email, password, clientId, handover: challenge }, { at: CRM_API, credentials: 'omit' });
   if (answer.reply.requiresWorkspaceSelection) return { shops: answer.reply.workspaces.map(({ clientId: id, name }) => ({ clientId: id, businessName: name })) };
   if (!answer.res.ok || !CODE.test(answer.reply.handover ?? '')) throw refusal(answer, NOT_NOW);
-  // In place of this page: Back must not bring the next person at a shared counter to a used log in
   window.location.replace(`${CRM_APP}/open#h=${answer.reply.handover}`);
   return {};
 }
