@@ -34,7 +34,7 @@ export async function submitDemoRequest(formData, source = 'request_access') {
     notes: userNotes
       ? `[Module: ${selectedModule}] ${userNotes}`.trim()
       : `[Module: ${selectedModule}]`,
-    address: '',
+    address: (formData.address || '').trim(),
     status: 'pending',
     source: sourceTag,
     approved_by: '',

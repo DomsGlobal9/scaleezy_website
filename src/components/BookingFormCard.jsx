@@ -47,7 +47,9 @@ export default function BookingFormCard({
 
   const [formData, setFormData] = useState({
     brandName: '',
-    fullName: '',
+    address: '',
+    firstName: '',
+    lastName: '',
     email: '',
     countryCode: '+91',
     phone: '',
@@ -61,6 +63,9 @@ export default function BookingFormCard({
       setFormData(prev => ({ ...prev, interestedModule: resolveModuleName(param) }));
     }
   }, [searchParams]);
+
+  // Stored and emailed as one name, as before
+  const fullName = `${formData.firstName.trim()} ${formData.lastName.trim()}`.trim();
 
   const [touched, setTouched] = useState({});
   const [errors, setErrors] = useState({});
@@ -95,7 +100,9 @@ export default function BookingFormCard({
   const validate = () => {
     const newErrors = {};
     if (!formData.brandName.trim()) newErrors.brandName = 'Company name is required';
-    if (!formData.fullName.trim()) newErrors.fullName = 'Your name is required';
+    if (!formData.address.trim()) newErrors.address = 'Company address is required';
+    if (!formData.firstName.trim()) newErrors.firstName = 'First name is required';
+    if (!formData.lastName.trim()) newErrors.lastName = 'Last name is required';
     if (!formData.email.trim()) {
       newErrors.email = 'Email address is required';
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
@@ -127,7 +134,9 @@ export default function BookingFormCard({
     e.preventDefault();
     setTouched({
       brandName: true,
-      fullName: true,
+      address: true,
+      firstName: true,
+      lastName: true,
       email: true,
       phone: true
     });
@@ -135,7 +144,7 @@ export default function BookingFormCard({
     const validationErrors = validate();
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
-      const firstInvalid = ['brandName', 'fullName', 'email', 'phone'].find(name => validationErrors[name]);
+      const firstInvalid = ['brandName', 'address', 'firstName', 'lastName', 'email', 'phone'].find(name => validationErrors[name]);
       e.currentTarget.elements.namedItem(firstInvalid)?.focus();
       return;
     }
@@ -144,7 +153,7 @@ export default function BookingFormCard({
     setErrors({});
 
     try {
-      await submitDemoRequest(formData, source);
+      await submitDemoRequest({ ...formData, fullName }, source);
       setIsSubmitted(true);
     } catch (err) {
       console.error('Access request not sent:', err);
@@ -157,7 +166,9 @@ export default function BookingFormCard({
   const handleReset = () => {
     setFormData({
       brandName: '',
-      fullName: '',
+      address: '',
+      firstName: '',
+      lastName: '',
       email: '',
       countryCode: '+91',
       phone: '',
@@ -209,7 +220,7 @@ export default function BookingFormCard({
             </h3>
 
             <p className="text-sm sm:text-base text-gray-700 leading-relaxed font-normal max-w-md mx-auto mb-8">
-              Thank you, <span className="font-semibold text-[#14263D]">{formData.fullName}</span>. Our team will contact you at <span className="font-semibold text-[#14263D]">{formData.email}</span> to set up your workspace access.
+              Thank you, <span className="font-semibold text-[#14263D]">{fullName}</span>. Our team will contact you at <span className="font-semibold text-[#14263D]">{formData.email}</span> to set up your workspace access.
             </p>
 
             <div className="bg-gray-50 border border-gray-200 rounded-2xl p-5 mb-8 text-left text-xs sm:text-sm space-y-2.5 max-w-md mx-auto">
@@ -217,9 +228,13 @@ export default function BookingFormCard({
                 <span className="text-gray-600">Company:</span>
                 <span className="font-semibold text-[#14263D]">{formData.brandName}</span>
               </div>
+              <div className="flex justify-between gap-4">
+                <span className="text-gray-600">Address:</span>
+                <span className="font-semibold text-[#14263D] text-right break-words min-w-0">{formData.address}</span>
+              </div>
               <div className="flex justify-between">
                 <span className="text-gray-600">Name:</span>
-                <span className="font-semibold text-[#14263D]">{formData.fullName}</span>
+                <span className="font-semibold text-[#14263D]">{fullName}</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-gray-600">Email:</span>
@@ -261,7 +276,7 @@ export default function BookingFormCard({
               </div>
             )}
 
-            {/* Row 1: Company Name & Your Name */}
+            {/* Row 1: Company Name & Company Address */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
               <div className="space-y-1.5">
                 <label htmlFor={`${uid}-brandName`} className="text-xs font-semibold text-[#14263D] uppercase tracking-wider flex items-center justify-between">
@@ -275,7 +290,7 @@ export default function BookingFormCard({
                   onChange={handleChange}
                   onBlur={handleBlur}
                   placeholder="Your boutique or brand name"
-                  className={`w-full h-11 px-3.5 text-sm rounded-xl border bg-white transition-all outline-none ${
+                  className={`w-full h-11 px-3.5 text-sm text-[#14263D] rounded-xl border bg-white transition-all outline-none ${
                     touched.brandName && errors.brandName
                       ? 'border-red-500 focus:ring-2 focus:ring-red-100'
                       : 'border-gray-200 focus:border-[#1C421D] focus:ring-2 focus:ring-[#1C421D]/10'
@@ -287,31 +302,83 @@ export default function BookingFormCard({
               </div>
 
               <div className="space-y-1.5">
-                <label htmlFor={`${uid}-fullName`} className="text-xs font-semibold text-[#14263D] uppercase tracking-wider flex items-center justify-between">
-                  <span>Your Name <span className="text-red-500">*</span></span>
+                <label htmlFor={`${uid}-address`} className="text-xs font-semibold text-[#14263D] uppercase tracking-wider flex items-center justify-between">
+                  <span>Company Address <span className="text-red-500">*</span></span>
                 </label>
                 <input
                   type="text"
-                  {...fieldProps('fullName')}
-                  autoComplete="name"
-                  value={formData.fullName}
+                  {...fieldProps('address')}
+                  autoComplete="street-address"
+                  maxLength={500}
+                  value={formData.address}
                   onChange={handleChange}
                   onBlur={handleBlur}
-                  placeholder="Enter your name"
-                  className={`w-full h-11 px-3.5 text-sm rounded-xl border bg-white transition-all outline-none ${
-                    touched.fullName && errors.fullName
+                  placeholder="Street, area, city, PIN"
+                  className={`w-full h-11 px-3.5 text-sm text-[#14263D] rounded-xl border bg-white transition-all outline-none ${
+                    touched.address && errors.address
                       ? 'border-red-500 focus:ring-2 focus:ring-red-100'
                       : 'border-gray-200 focus:border-[#1C421D] focus:ring-2 focus:ring-[#1C421D]/10'
                   }`}
                 />
-                {touched.fullName && errors.fullName && (
-                  <p id={`${uid}-fullName-error`} className="text-xs text-red-600 font-medium">{errors.fullName}</p>
+                {touched.address && errors.address && (
+                  <p id={`${uid}-address-error`} className="text-xs text-red-600 font-medium">{errors.address}</p>
                 )}
               </div>
             </div>
 
-            {/* Row 2: Email & Mobile Number */}
+            {/* Row 2: First Name & Last Name */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+              <div className="space-y-1.5">
+                <label htmlFor={`${uid}-firstName`} className="text-xs font-semibold text-[#14263D] uppercase tracking-wider flex items-center justify-between">
+                  <span>First Name <span className="text-red-500">*</span></span>
+                </label>
+                <input
+                  type="text"
+                  {...fieldProps('firstName')}
+                  autoComplete="given-name"
+                  maxLength={49}
+                  value={formData.firstName}
+                  onChange={handleChange}
+                  onBlur={handleBlur}
+                  placeholder="Enter first name"
+                  className={`w-full h-11 px-3.5 text-sm text-[#14263D] rounded-xl border bg-white transition-all outline-none ${
+                    touched.firstName && errors.firstName
+                      ? 'border-red-500 focus:ring-2 focus:ring-red-100'
+                      : 'border-gray-200 focus:border-[#1C421D] focus:ring-2 focus:ring-[#1C421D]/10'
+                  }`}
+                />
+                {touched.firstName && errors.firstName && (
+                  <p id={`${uid}-firstName-error`} className="text-xs text-red-600 font-medium">{errors.firstName}</p>
+                )}
+              </div>
+
+              <div className="space-y-1.5">
+                <label htmlFor={`${uid}-lastName`} className="text-xs font-semibold text-[#14263D] uppercase tracking-wider flex items-center justify-between">
+                  <span>Last Name <span className="text-red-500">*</span></span>
+                </label>
+                <input
+                  type="text"
+                  {...fieldProps('lastName')}
+                  autoComplete="family-name"
+                  maxLength={50}
+                  value={formData.lastName}
+                  onChange={handleChange}
+                  onBlur={handleBlur}
+                  placeholder="Enter last name"
+                  className={`w-full h-11 px-3.5 text-sm text-[#14263D] rounded-xl border bg-white transition-all outline-none ${
+                    touched.lastName && errors.lastName
+                      ? 'border-red-500 focus:ring-2 focus:ring-red-100'
+                      : 'border-gray-200 focus:border-[#1C421D] focus:ring-2 focus:ring-[#1C421D]/10'
+                  }`}
+                />
+                {touched.lastName && errors.lastName && (
+                  <p id={`${uid}-lastName-error`} className="text-xs text-red-600 font-medium">{errors.lastName}</p>
+                )}
+              </div>
+            </div>
+
+            {/* Row 3: Email & Mobile Number */}
+            <div className="grid grid-cols-1 gap-4 sm:gap-5">
               <div className="space-y-1.5">
                 <label htmlFor={`${uid}-email`} className="text-xs font-semibold text-[#14263D] uppercase tracking-wider flex items-center justify-between">
                   <span>Email <span className="text-red-500">*</span></span>
@@ -324,7 +391,7 @@ export default function BookingFormCard({
                   onChange={handleChange}
                   onBlur={handleBlur}
                   placeholder="you@yourbusiness.com"
-                  className={`w-full h-11 px-3.5 text-sm rounded-xl border bg-white transition-all outline-none ${
+                  className={`w-full h-11 px-3.5 text-sm text-[#14263D] rounded-xl border bg-white transition-all outline-none ${
                     touched.email && errors.email
                       ? 'border-red-500 focus:ring-2 focus:ring-red-100'
                       : 'border-gray-200 focus:border-[#1C421D] focus:ring-2 focus:ring-[#1C421D]/10'
@@ -339,14 +406,14 @@ export default function BookingFormCard({
                 <label htmlFor={`${uid}-phone`} className="text-xs font-semibold text-[#14263D] uppercase tracking-wider flex items-center justify-between">
                   <span>Mobile Number <span className="text-red-500">*</span></span>
                 </label>
-                <div className="flex gap-2">
+                <div className="flex flex-col sm:flex-row gap-2">
                   <select
                     name="countryCode"
                     aria-label="Country code"
                     autoComplete="tel-country-code"
                     value={formData.countryCode}
                     onChange={handleChange}
-                    className="h-11 px-2.5 text-xs font-semibold rounded-xl border border-gray-200 bg-gray-50 focus:border-[#1C421D] outline-none cursor-pointer shrink-0"
+                    className="h-11 px-2.5 text-xs font-semibold text-[#14263D] rounded-xl border border-gray-200 bg-gray-50 focus:border-[#1C421D] outline-none cursor-pointer shrink-0"
                   >
                     {countryCodes.map(c => (
                       <option key={c.label} value={c.code}>{c.label}</option>
@@ -360,7 +427,7 @@ export default function BookingFormCard({
                     onChange={handleChange}
                     onBlur={handleBlur}
                     placeholder="98765 43210"
-                    className={`w-full h-11 px-3.5 text-sm rounded-xl border bg-white transition-all outline-none ${
+                    className={`w-full h-11 px-3.5 text-sm text-[#14263D] rounded-xl border bg-white transition-all outline-none ${
                       touched.phone && errors.phone
                         ? 'border-red-500 focus:ring-2 focus:ring-red-100'
                         : 'border-gray-200 focus:border-[#1C421D] focus:ring-2 focus:ring-[#1C421D]/10'
@@ -373,7 +440,7 @@ export default function BookingFormCard({
               </div>
             </div>
 
-            {/* Row 3: Selection of Modules */}
+            {/* Row 4: Selection of Modules */}
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
                 <label htmlFor={`${uid}-interestedModule`} className="text-xs font-semibold text-[#14263D] uppercase tracking-wider">
@@ -394,7 +461,7 @@ export default function BookingFormCard({
                 {...fieldProps('interestedModule')}
                 value={formData.interestedModule}
                 onChange={handleChange}
-                className="w-full h-11 px-3.5 text-sm rounded-xl border border-gray-200 bg-white focus:border-[#1C421D] outline-none cursor-pointer"
+                className="w-full h-11 px-3.5 text-sm text-[#14263D] rounded-xl border border-gray-200 bg-white focus:border-[#1C421D] outline-none cursor-pointer"
               >
                 {modulesList.map(mod => (
                   <option key={mod} value={mod}>{mod}</option>
@@ -402,7 +469,7 @@ export default function BookingFormCard({
               </select>
             </div>
 
-            {/* Row 4: Notes */}
+            {/* Row 5: Notes */}
             <div className="space-y-1.5">
               <label htmlFor={`${uid}-notes`} className="text-xs font-semibold text-[#14263D] uppercase tracking-wider">
                 Notes
@@ -413,7 +480,7 @@ export default function BookingFormCard({
                 onChange={handleChange}
                 rows={3}
                 placeholder="Any specific requirements, questions, or notes..."
-                className="w-full p-3.5 text-sm rounded-xl border border-gray-200 bg-white focus:border-[#1C421D] outline-none transition-all resize-none"
+                className="w-full p-3.5 text-sm text-[#14263D] rounded-xl border border-gray-200 bg-white focus:border-[#1C421D] outline-none transition-all resize-none"
               />
             </div>
 
