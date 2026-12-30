@@ -28,10 +28,9 @@ export default function ForgotPasswordPage() {
     setIsBusy(false);
   };
 
-  // The same words for every email, so nobody can find out here who has a login
   if (isSent) return (
     <div key="sent" className="login-in" role="status">
-      <Title more={<>If <b className="break-words">{email.trim()}</b> has a Scaleezy login, a link is on its way. It works once, for 30 minutes.</>}>Check your email</Title>
+      <Title more={<>We are sending a link to <b className="break-words">{email.trim()}</b>. It works once, for 30 minutes.</>}>Check your email</Title>
       <p className="mb-5 text-sm leading-relaxed text-gray-700">Nothing after a few minutes? Look in your spam folder, or ask your shop owner to set a new password for you.</p>
       <p className="login-tags">
         <Tag to="/login">Back to log in</Tag>

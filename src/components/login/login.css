@@ -43,8 +43,10 @@
 }
 .login-go i { position: absolute; right: .625rem; top: .625rem; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: rgb(255 255 255 / .2); transition: transform .2s; }
 .login-go i svg { width: 1.1rem; }
-.login-go:hover { background: #000; }
-.login-go:hover i { transform: translateX(.125rem); }
+@media (hover: hover) {
+  .login-go:hover { background: #000; }
+  .login-go:hover i { transform: translateX(.125rem); }
+}
 .login-go:active { transform: scale(.98); }
 .login-go[disabled] { cursor: default; }
 .login-go[disabled] i::before { content: ""; width: 1.2rem; height: 1.2rem; border: 2.5px solid rgb(255 255 255 / .35); border-top-color: #fff; border-radius: 50%; animation: turn .8s linear infinite; }

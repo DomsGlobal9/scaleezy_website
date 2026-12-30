@@ -54,7 +54,7 @@ export async function signIn({ email, password, clientId }) {
   return {};
 }
 
-/** Asks for a link by email. The server answers the same whether or not the email has a login. */
+/** Asks for a link by email. The server says so when the email has no login. */
 export async function askForReset(email) {
   const answer = await post('/auth/forgot-password', { email });
   if (!answer.res.ok) throw refusal(answer, 'We could not send the link just now. Please try again in a minute.');
