@@ -258,7 +258,7 @@ export default function Footer() {
           height={1215}
           loading="lazy"
           decoding="async"
-          className="w-full h-auto block opacity-10"
+          className="w-full h-16 sm:h-24 lg:h-28 object-cover object-bottom block opacity-10 [mask-image:linear-gradient(to_bottom,transparent,black_70%)]"
         />
       </div>
     </footer>
