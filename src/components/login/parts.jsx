@@ -1,7 +1,9 @@
 import React, { useLayoutEffect, useState } from 'react';
 import { Link, useOutletContext } from 'react-router-dom';
+import { CRM_APP } from '../../lib/signIn';
 
 const FIELD = 'block w-full h-13 px-4 rounded-xl bg-[var(--color-soft-cream)] text-base text-[var(--color-charcoal)] outline-none ring-1 ring-inset ring-[#C5D9A6] transition-shadow focus:ring-2 focus:ring-[var(--color-primary)] aria-invalid:ring-2 aria-invalid:ring-red-600';
+const LINK = 'font-semibold text-[var(--color-primary)] underline underline-offset-4';
 const LABEL = 'block mb-2 text-sm font-semibold text-[var(--color-primary)]';
 
 /** Which scene of the film plays beside this page: shop, key, letter or lock. */
@@ -65,8 +67,15 @@ export const Tag = ({ to, onClick, children }) => {
 };
 
 /** POS and the Boutique app keep their own passwords, so nobody waits here for a link that cannot help. */
-export const OtherPasswords = () => (
+export const OtherPasswords = ({ isForCrm }) => (
   <p className="mt-4 text-sm leading-relaxed text-gray-700">
-    This password is for Inventory and CRM. <a href="https://pos.scaleezy.com/" className="font-semibold text-[var(--color-primary)] underline underline-offset-4">POS</a> and the Boutique app have their own: reset it on their log in page.
+    {isForCrm ? 'Do you open CRM with your Boutique app login? Then reset that password on the Boutique app\u2019s log in page.' : (
+      <>This password is for Inventory and CRM. <a href="https://pos.scaleezy.com/" className={LINK}>POS</a> and the Boutique app have their own: reset it on their log in page.</>
+    )}
   </p>
+);
+
+/** After a refused password: a Boutique app login is known to CRM only. */
+export const BoutiqueLogin = () => (
+  <p className="-mt-2 text-sm leading-relaxed text-gray-700">Is this your Boutique app login? <a href={CRM_APP} className={LINK}>Log in through CRM</a></p>
 );

@@ -1,10 +1,13 @@
 import React, { useRef, useState } from 'react';
-import { askForReset } from '../lib/signIn';
+import { useLocation } from 'react-router-dom';
+import { askedByCrm, askForReset } from '../lib/signIn';
 import { EmailField, OtherPasswords, Problem, Submit, Tag, Title, emailProblem, useScene } from './login/parts';
 import usePageMeta from './usePageMeta';
 
 export default function ForgotPasswordPage() {
   usePageMeta('Forgot your password', 'Get a link by email to choose a new Scaleezy password.');
+  const crm = askedByCrm(useLocation().search);
+  const login = `/login${crm?.search ?? ''}`; // back to where the person came from
   const [email, setEmail] = useState('');
   const [problem, setProblem] = useState('');
   const [isBusy, setIsBusy] = useState(false);
@@ -33,7 +36,7 @@ export default function ForgotPasswordPage() {
       <Title more={<>We are sending a link to <b className="break-words">{email.trim()}</b>. It works once, for 30 minutes.</>}>Check your email</Title>
       <p className="mb-5 text-sm leading-relaxed text-gray-700">Nothing after a few minutes? Look in your spam folder, or ask your shop owner to set a new password for you.</p>
       <p className="login-tags">
-        <Tag to="/login">Back to log in</Tag>
+        <Tag to={login}>Back to log in</Tag>
         <Tag onClick={() => setIsSent(false)}>Use another email</Tag>
       </p>
     </div>
@@ -47,8 +50,8 @@ export default function ForgotPasswordPage() {
         <Problem>{problem}</Problem>
         <Submit isBusy={isBusy}>{isBusy ? 'Sending…' : 'Send me a link'}</Submit>
       </form>
-      <OtherPasswords />
-      <p className="mt-4 login-tags"><Tag to="/login">Back to log in</Tag></p>
+      <OtherPasswords isForCrm={!!crm} />
+      <p className="mt-4 login-tags"><Tag to={login}>Back to log in</Tag></p>
     </div>
   );
 }

@@ -28,11 +28,11 @@ export async function cookieIsBlocked() {
 export const appSignInPage = `${APP}/login`;
 
 const UNREACHABLE = 'We could not reach ScaleEzy just now. Check your internet connection and try again.';
-async function post(path, body) {
+async function post(path, body, { at = server(), credentials = 'include' } = {}) {
   try {
-    const res = await fetch(`${server()}${path}`, {
+    const res = await fetch(`${at}${path}`, {
       method: 'POST',
-      credentials: 'include',
+      credentials,
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body),
       signal: AbortSignal.timeout(20000)
@@ -43,14 +43,41 @@ async function post(path, body) {
   }
 }
 /** Below 500 the server's sentence is written for people. */
-const refusal = ({ res, reply }, otherwise) => new Error((res.status < 500 && reply.message) || otherwise);
+const refusal = ({ res, reply }, otherwise) => Object.assign(new Error((res.status < 500 && reply.message) || otherwise), { status: res.status });
+const NOT_NOW = 'We could not log you in just now. Please try again in a minute.';
 
 /** Resolves to { shops } when the email is used in more than one shop, otherwise moves on to the apps. */
 export async function signIn({ email, password, clientId }) {
   const answer = await post('/auth/login', { email, password, clientId });
   if (answer.reply.requiresWorkspaceSelection) return { shops: answer.reply.workspaces };
-  if (!answer.res.ok || !answer.reply.success) throw refusal(answer, 'We could not log you in just now. Please try again in a minute.');
+  if (!answer.res.ok || !answer.reply.success) throw refusal(answer, NOT_NOW);
   window.location.assign(`${APP}/apps`);
+  return {};
+}
+
+/*
+ * CRM sends people here with ?app=crm&c=<43 characters> and takes them back at /open. Their password goes to CRM's own server,
+ * which knows Inventory's logins and the Boutique app's. The answer is a code, good once and for a minute, and only in the tab
+ * CRM sent the person from: it kept the secret that belongs to c. So nothing here is a sign-in, and no cookie is needed.
+ */
+export const CRM_APP = import.meta.env.VITE_CRM_URL || 'https://crm.scaleezy.com';
+const CRM_API = import.meta.env.VITE_CRM_API || 'https://crm-api.domsglobal.co/api/v1';
+const CODE = /^[\w-]{43}$/;
+
+/** What CRM sent along in the page's address, or null when the person did not come from CRM. */
+export function askedByCrm(search) {
+  const asked = new URLSearchParams(search);
+  const challenge = asked.get('c') ?? '';
+  return asked.get('app') === 'crm' && CODE.test(challenge) ? { challenge, search: `?app=crm&c=${challenge}` } : null;
+}
+
+/** As signIn, for somebody CRM sent here: then back to CRM. */
+export async function signInToCrm({ email, password, clientId, challenge }) {
+  const answer = await post('/auth/login', { email, password, clientId, handover: challenge }, { at: CRM_API, credentials: 'omit' });
+  if (answer.reply.requiresWorkspaceSelection) return { shops: answer.reply.workspaces.map(({ clientId: id, name }) => ({ clientId: id, businessName: name })) };
+  if (!answer.res.ok || !CODE.test(answer.reply.handover ?? '')) throw refusal(answer, NOT_NOW);
+  // In place of this page: Back must not bring the next person at a shared counter to a used log in
+  window.location.replace(`${CRM_APP}/open#h=${answer.reply.handover}`);
   return {};
 }
 
