@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { saveNewPassword } from '../lib/signIn';
-import { GoTo, PasswordField, Problem, SCENES, Submit, TextLink, Title, useScene } from './login/parts';
+import { GoTo, OtherPasswords, PasswordField, Problem, SCENES, Submit, TextLink, Title, useScene } from './login/parts';
 import usePageMeta from './usePageMeta';
 
 /** Opened from the email. The secret is after the #, which browsers never send to a server, and leaves the address at once. */
@@ -43,8 +43,9 @@ export default function ResetPasswordPage() {
 
   if (state === 'saved') return (
     <div key="saved" className="login-in grid" role="status">
-      <Title more="Use it from now on in Inventory and CRM. Every other phone and computer has been signed out.">Your new password is saved</Title>
+      <Title more="Every other phone and computer has been signed out.">Your new password is saved</Title>
       <GoTo to="/login">Log in</GoTo>
+      <OtherPasswords />
     </div>
   );
 
@@ -58,7 +59,7 @@ export default function ResetPasswordPage() {
         <Problem>{problem}</Problem>
         <Submit isBusy={state === 'saving'}>{state === 'saving' ? 'Saving…' : 'Save password'}</Submit>
       </form>
-      <p className="mt-5 text-sm text-gray-700">This does not change your POS password.</p>
+      <OtherPasswords />
     </div>
   );
 }

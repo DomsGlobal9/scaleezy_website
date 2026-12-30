@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { askForReset } from '../lib/signIn';
-import { EmailField, Problem, SCENES, Submit, TextLink, Title, emailProblem, useScene } from './login/parts';
+import { EmailField, OtherPasswords, Problem, SCENES, Submit, TextLink, Title, emailProblem, useScene } from './login/parts';
 import usePageMeta from './usePageMeta';
 
 export default function ForgotPasswordPage() {
@@ -48,7 +48,8 @@ export default function ForgotPasswordPage() {
         <Problem>{problem}</Problem>
         <Submit isBusy={isBusy}>{isBusy ? 'Sending…' : 'Send me a link'}</Submit>
       </form>
-      <p className="mt-5 text-sm"><TextLink to="/login">Back to log in</TextLink></p>
+      <OtherPasswords />
+      <p className="mt-3 text-sm"><TextLink to="/login">Back to log in</TextLink></p>
     </div>
   );
 }

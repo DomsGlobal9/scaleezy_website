@@ -61,3 +61,10 @@ const BUTTON = 'h-13 rounded-xl bg-[var(--color-primary)] text-base font-bold te
 export const Submit = ({ isBusy, children }) => <button type="submit" disabled={isBusy} className={`${BUTTON} cursor-pointer disabled:opacity-70 disabled:cursor-default`}>{children}</button>;
 export const GoTo = ({ to, children }) => <Link to={to} className={`${BUTTON} grid place-items-center`}>{children}</Link>;
 export const TextLink = ({ to, children }) => <Link to={to} className="inline-block py-2 font-semibold text-[var(--color-primary)] underline underline-offset-4">{children}</Link>;
+
+/** POS and the Boutique app keep their own passwords, so nobody waits here for a link that cannot help. */
+export const OtherPasswords = () => (
+  <p className="mt-4 text-sm leading-relaxed text-gray-700">
+    This password is for Inventory and CRM. <a href="https://pos.scaleezy.com/" className="font-semibold text-[var(--color-primary)] underline underline-offset-4">POS</a> and the Boutique app have their own: reset it on their log in page.
+  </p>
+);

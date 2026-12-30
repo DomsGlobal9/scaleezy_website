@@ -1,27 +1,9 @@
-/* The hoop on the log in pages, the tag that holds the form, and the way those pages come and go.
+/* The hoop on the log in pages, the card that holds the form, and the way those pages come and go.
    The greens are the ones of the Scaleezy logo, as in Inventory. */
 .login-page { --color-primary: #164B1E; --color-accent: #A6D92B; --color-soft-cream: #F1F6E4; }
 
-.login-cloth {
-  position: relative; overflow: hidden;
-  background: repeating-linear-gradient(0deg, rgb(22 75 30 / .05) 0 1px, transparent 1px 4px), repeating-linear-gradient(90deg, rgb(22 75 30 / .05) 0 1px, transparent 1px 4px), #C9E77F;
-}
-.login-tag {
-  position: relative; width: 100%; max-width: 27rem; margin: 2.25rem auto 0; padding: 3.75rem 1.75rem 1.5rem;
-  border-radius: 28px; background: #fff; box-shadow: 0 22px 44px -22px rgb(22 75 30 / .55);
-}
-/* The eyelet the thread is tied through */
-.login-tag::before {
-  content: ''; position: absolute; top: 1.35rem; left: 50%; width: 1.5rem; height: 1.5rem; translate: -50%;
-  border-radius: 50%; border: 5px solid #E0A93A; background: #164B1E; box-shadow: inset 0 0 0 1px #A97618, 0 0 0 1px #A97618;
-}
-.login-cord { position: absolute; z-index: 1; right: calc(50% - 54px); top: calc(2.1rem - 236px); width: 900px; height: 260px; overflow: visible; pointer-events: none; fill: none; stroke-linecap: round; }
-.login-cord path { stroke: #164B1E; stroke-width: 5; }
-.login-cord path + path { stroke: #A6D92B; stroke-width: 3; stroke-dasharray: 7 4; }
-.login-seam { position: absolute; inset: 10px; width: calc(100% - 20px); height: calc(100% - 20px); overflow: visible; pointer-events: none; }
-.login-seam rect { fill: none; stroke: #8CBF1F; stroke-width: 2.500; stroke-dasharray: 9 7; stroke-linecap: round; }
-@media (min-width: 40rem) { .login-tag { padding: 4.25rem 2.5rem 2rem; } }
-@media (min-width: 64rem) { .login-tag { margin-top: 0; } }
+.login-card { width: 100%; max-width: 27rem; margin: 0 auto; padding: 1.75rem 1.5rem 1.25rem; border-radius: 24px; background: #fff; }
+@media (min-width: 40rem) { .login-card { padding: 2.75rem 2.5rem 2rem; } }
 
 .hoop-scene { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
 .hoop { position: relative; width: min(100%, 15.5rem, 30dvh); aspect-ratio: 1; }
