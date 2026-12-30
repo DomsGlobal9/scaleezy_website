@@ -1,11 +1,6 @@
 {
   "redirects": [
     {
-      "source": "/login",
-      "destination": "https://inventory.scaleezy.com/login",
-      "permanent": false
-    },
-    {
       "source": "/about",
       "destination": "/about-scaleezy",
       "permanent": true

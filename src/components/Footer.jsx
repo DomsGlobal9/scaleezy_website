@@ -167,7 +167,7 @@ export default function Footer() {
                   <span>Request Access</span>
                   <span className="text-[11px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-[var(--color-accent)]/20 text-[var(--color-accent)]">Onboarding</span>
                 </Link>
-                <a href="https://inventory.scaleezy.com/login" className="text-white/85 hover:text-white transition-colors text-sm font-medium block">Log in</a>
+                <Link to="/login" className="text-white/85 hover:text-white transition-colors text-sm font-medium block">Log in</Link>
               </div>
             </nav>
           </div>
