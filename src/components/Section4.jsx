@@ -97,7 +97,7 @@ const modules = [
   {
     id: 'pos',
     slug: 'pos',
-    externalUrl: null,
+    externalUrl: 'https://pos.scaleezy.com/',
     colSpan: 'col-span-1 sm:col-span-1 lg:col-span-6',
     rowSpan: 'lg:row-span-1',
     label: 'POS',

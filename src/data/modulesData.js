@@ -7,7 +7,7 @@ export const MODULE_URLS = {
   boutique: 'https://boutique.scaleezy.com/',
   tryon2buy: 'https://www.tryon2buy.com/',
   tryon: 'https://www.tryon2buy.com/',
-  pos: null, // Coming Soon
+  pos: 'https://pos.scaleezy.com/',
   marketing: 'https://marketing.scaleezy.com/',
   analytics: null, // Coming Soon
   'billing-desk': 'https://billingdesk.scaleezy.com/',
@@ -250,8 +250,8 @@ export const MODULES_DATA = [
     slug: 'pos',
     name: 'POS',
     fullName: 'Scaleezy POS',
-    externalUrl: null,
-    isLive: false,
+    externalUrl: 'https://pos.scaleezy.com/',
+    isLive: true,
     tagline: 'The Till at Your Shop Counter',
     badge: 'Module 04',
     heroHeadline: 'The till for your shop counter.',
