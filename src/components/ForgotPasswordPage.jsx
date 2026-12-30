@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { askForReset } from '../lib/signIn';
-import { EmailField, OtherPasswords, Problem, Submit, TextLink, Title, emailProblem, useScene } from './login/parts';
+import { EmailField, OtherPasswords, Problem, Submit, Tag, Title, emailProblem, useScene } from './login/parts';
 import usePageMeta from './usePageMeta';
 
 export default function ForgotPasswordPage() {
@@ -33,9 +33,9 @@ export default function ForgotPasswordPage() {
     <div key="sent" className="login-in" role="status">
       <Title more={<>If <b className="break-words">{email.trim()}</b> has a Scaleezy login, a link is on its way. It works once, for 30 minutes.</>}>Check your email</Title>
       <p className="mb-5 text-sm leading-relaxed text-gray-700">Nothing after a few minutes? Look in your spam folder, or ask your shop owner to set a new password for you.</p>
-      <p className="flex flex-wrap justify-between gap-2">
-        <TextLink to="/login">Back to log in</TextLink>
-        <button type="button" onClick={() => setIsSent(false)} className="login-small">Use another email</button>
+      <p className="login-tags">
+        <Tag to="/login">Back to log in</Tag>
+        <Tag onClick={() => setIsSent(false)}>Use another email</Tag>
       </p>
     </div>
   );
@@ -49,7 +49,7 @@ export default function ForgotPasswordPage() {
         <Submit isBusy={isBusy}>{isBusy ? 'Sending…' : 'Send me a link'}</Submit>
       </form>
       <OtherPasswords />
-      <p className="mt-4"><TextLink to="/login">Back to log in</TextLink></p>
+      <p className="mt-4 login-tags"><Tag to="/login">Back to log in</Tag></p>
     </div>
   );
 }

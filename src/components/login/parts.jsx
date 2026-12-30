@@ -1,4 +1,4 @@
-import React, { useEffect, useLayoutEffect, useState } from 'react';
+import React, { useLayoutEffect, useState } from 'react';
 import { Link, useOutletContext } from 'react-router-dom';
 
 const FIELD = 'block w-full h-13 px-4 rounded-xl bg-[var(--color-soft-cream)] text-base text-[var(--color-charcoal)] outline-none ring-1 ring-inset ring-[#C5D9A6] transition-shadow focus:ring-2 focus:ring-[var(--color-primary)] aria-invalid:ring-2 aria-invalid:ring-red-600';
@@ -43,7 +43,7 @@ export function PasswordField({ label = 'Password', autoComplete = 'current-pass
         <input id="password" name="password" type={isShown ? 'text' : 'password'} autoComplete={autoComplete} autoCapitalize="none" spellCheck={false}
           value={value} onChange={(e) => onChange(e.target.value)} className={`${FIELD} pr-18`} {...wrong(isWrong)} />
         <button type="button" aria-label={isShown ? 'Hide password' : 'Show password'} onClick={() => setIsShown(!isShown)}
-          className="absolute inset-y-1 right-1 px-3.5 rounded-lg text-sm font-semibold text-[var(--color-primary)] cursor-pointer transition-colors hover:bg-[#DDF0B8]">
+          className="absolute inset-y-1.5 right-1.5 px-3.5 rounded-lg text-sm font-semibold text-[var(--color-primary)] cursor-pointer transition-colors hover:bg-[#DDF0B8]">
           {isShown ? 'Hide' : 'Show'}
         </button>
       </div>
@@ -52,10 +52,17 @@ export function PasswordField({ label = 'Password', autoComplete = 'current-pass
   );
 }
 
-const Arrow = () => <i aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2.400" strokeLinecap="round" strokeLinejoin="round"><path d="M4 10H15.500M10.500 5L15.500 10L10.500 15" /></svg></i>;
+const Arrow = () => <i aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.900" strokeLinecap="round" strokeLinejoin="round"><path d="M4 10H15.500M10.500 5L15.500 10L10.500 15" /></svg></i>;
+/** The main button of a page: sends its form, does something, or goes to another page. */
 export const Submit = ({ isBusy, children }) => <button type="submit" disabled={isBusy} className="login-go">{children}<Arrow /></button>;
+export const Choice = ({ isBusy, onClick, children }) => <button type="button" disabled={isBusy} onClick={onClick} className="login-go">{children}<Arrow /></button>;
 export const GoTo = ({ to, children }) => <Link to={to} className="login-go">{children}<Arrow /></Link>;
-export const TextLink = ({ to, children }) => <Link to={to} className="login-small">{children}</Link>;
+
+/** What else can be done here: a tag on a thread. */
+export const Tag = ({ to, onClick, children }) => {
+  const inside = <><svg viewBox="0 0 28 30" aria-hidden="true"><path d="M23.500 27C15 25 4 21 4 11C4 4 12 2 14.500 7C17 13 15 22 23.500 27" /></svg>{children}</>;
+  return to ? <Link to={to} className="login-tag">{inside}</Link> : <button type="button" onClick={onClick} className="login-tag">{inside}</button>;
+};
 
 /** POS and the Boutique app keep their own passwords, so nobody waits here for a link that cannot help. */
 export const OtherPasswords = () => (

@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useOutletContext } from 'react-router-dom';
 import { appSignInPage, cookieIsBlocked, signIn } from '../lib/signIn';
-import { EmailField, PasswordField, Problem, Submit, TextLink, Title, emailProblem, useScene } from './login/parts';
+import { Choice, EmailField, PasswordField, Problem, Submit, Tag, Title, emailProblem, useScene } from './login/parts';
 import usePageMeta from './usePageMeta';
 
 export default function LoginPage() {
@@ -62,15 +62,7 @@ export default function LoginPage() {
       <Title more="This email is used in more than one shop.">Choose your shop</Title>
       <div className="grid gap-3">
         {shops.map(shop => (
-          <button
-            key={shop.clientId}
-            type="button"
-            disabled={isBusy}
-            onClick={() => logIn(shop.clientId)}
-            className="min-h-14 px-4 rounded-xl bg-[var(--color-soft-cream)] text-left font-semibold text-[var(--color-primary)] cursor-pointer transition-colors ring-1 ring-inset ring-[#BFDF7C] hover:bg-[#DDF0B8] disabled:opacity-60"
-          >
-            {shop.businessName || 'Your shop'}
-          </button>
+          <Choice key={shop.clientId} isBusy={isBusy} onClick={() => logIn(shop.clientId)}>{shop.businessName || 'Your shop'}</Choice>
         ))}
         <Problem>{problem.message}</Problem>
       </div>
@@ -86,9 +78,9 @@ export default function LoginPage() {
         <Problem>{problem.message}</Problem>
         <Submit isBusy={isBusy}>{isBusy ? 'Logging in…' : 'Log in'}</Submit>
       </form>
-      <p className="mt-6 flex flex-wrap justify-between gap-2">
-        <TextLink to="/forgot-password">Forgot password?</TextLink>
-        <TextLink to="/request-access">Request access</TextLink>
+      <p className="mt-6 login-tags">
+        <Tag to="/forgot-password">Forgot password?</Tag>
+        <Tag to="/request-access">Request access</Tag>
       </p>
     </div>
   );
