@@ -3,7 +3,7 @@ import { REQUEST_LIMITS, tooLong } from '../src/lib/requestLimits.js';
 import { leadsKey, saveInLeads } from './_inventory-leads.js';
 import sendLeadEmail from './_lead-email.js';
 
-// The Boutique server keeps the requests for Boutique: it shows them in its console and emails the requester
+// The Boutique server keeps the requests for Boutique alone: it shows them in its console and emails the requester
 const BOUTIQUE_REQUEST_URL = process.env.BOUTIQUE_REQUEST_URL || 'https://scaleezy-boutique.domsglobal.co/demo-request/';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -37,19 +37,14 @@ async function saveInBoutique(lead) {
   }
 }
 
-/** Every request goes to Inventory's Leads. One that names Boutique also goes to the Boutique app, as before. */
+/** Saved in one list only: ScaleEzy's Leads page shows Inventory's list and the Boutique app's together. */
 async function toLeads(req, res, lead) {
   const { saved, errors } = await saveInLeads(lead, { ip: req.headers['x-real-ip'] || null, userAgent: req.headers['user-agent'] || null });
   if (errors) return res.status(400).json({ errors });
 
-  const notes = saved ? [] : ['NOT in Leads. Please add this request by hand.'];
-  const isForBoutique = lead.interestedModule.split(', ').includes('Boutique');
-  const isInBoutique = isForBoutique && (await saveInBoutique(lead)).saved;
-  if (isForBoutique && !isInBoutique) notes.push('The Boutique app did not take it (perhaps it knows this email already).');
-
-  const isEmailed = await sendLeadEmail(lead, notes.join(' '));
-  // Kept in one place is enough for the person
-  if (saved || isInBoutique || isEmailed) return res.status(200).json({ success: true });
+  const isEmailed = await sendLeadEmail(lead, saved ? '' : 'NOT in Leads. Please add this request by hand.');
+  // Either one keeps the request, and that is enough for the person
+  if (saved || isEmailed) return res.status(200).json({ success: true });
   return res.status(502).json({ error: 'The request could not be delivered.' });
 }
 
@@ -78,7 +73,7 @@ export default async function handler(req, res) {
   if (fullName) long.firstName = fullName;
   if (Object.keys(long).length) return res.status(400).json({ errors: long });
 
-  if (leadsKey()) return toLeads(req, res, lead);
+  if (leadsKey() && lead.interestedModule !== 'Boutique') return toLeads(req, res, lead);
 
   const { saved, errors } = await saveInBoutique(lead);
   if (saved) {
