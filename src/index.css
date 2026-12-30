@@ -112,6 +112,16 @@
   }
 }
 
+/* From page to page (lib/pageFlow.jsx): the new page glides up over the old one, under a nav bar that does not move */
+.site-header { view-transition-name: site-header; }
+::view-transition { pointer-events: none; }
+::view-transition-group(site-header), ::view-transition-new(site-header) { animation: none; }
+::view-transition-old(site-header) { display: none; }
+::view-transition-old(root), ::view-transition-new(root) { animation: page-under .5s cubic-bezier(.22, .8, .2, 1) both; mix-blend-mode: normal; }
+::view-transition-new(root) { animation-name: page-over; }
+@keyframes page-under { to { transform: translateY(-12vh); } }
+@keyframes page-over { from { transform: translateY(100vh); } }
+
 /* Honour the visitor's reduce-motion setting: stop marquees, spinners, pulses and smooth scrolling */
 @media (prefers-reduced-motion: reduce) {
   html {

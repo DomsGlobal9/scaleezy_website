@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useState } from 'react';
 import { Link, useOutletContext } from 'react-router-dom';
 
 const FIELD = 'block w-full h-13 px-4 rounded-xl bg-[var(--color-soft-cream)] text-base text-[var(--color-charcoal)] outline-none ring-1 ring-inset ring-[#C5D9A6] transition-shadow focus:ring-2 focus:ring-[var(--color-primary)] aria-invalid:ring-2 aria-invalid:ring-red-600';
@@ -7,7 +7,7 @@ const LABEL = 'block mb-2 text-sm font-semibold text-[var(--color-primary)]';
 /** Which scene of the film plays beside this page: shop, key, letter or lock. */
 export function useScene(scene) {
   const { setScene } = useOutletContext();
-  useEffect(() => { setScene(scene); }, [scene, setScene]);
+  useLayoutEffect(() => { setScene(scene); }, [scene, setScene]);
 }
 
 export const emailProblem = (email) => {

@@ -38,11 +38,8 @@ export default function Header() {
     };
   }, [isMobileMenuOpen]);
 
-  // The log in pages are for every Scaleezy app, so they stand on their own
-  if (['/login', '/forgot-password', '/reset-password'].includes(location.pathname)) return null;
-
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-[var(--color-warm-white)]/92 backdrop-blur-md border-b border-black/8">
+    <header className="site-header fixed top-0 left-0 right-0 z-50 bg-[var(--color-warm-white)]/92 backdrop-blur-md border-b border-black/8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 h-18 sm:h-20 flex items-center justify-between">
         <div className="flex-shrink-0 flex items-center h-full">
           <Link to="/" className="flex items-center gap-2 group h-full py-3.5" onClick={() => setIsMobileMenuOpen(false)}>

@@ -1,10 +1,8 @@
 import { useEffect, useLayoutEffect, useRef } from 'react';
-import { useLocation, useNavigationType } from 'react-router-dom';
 
 // New page: start at the top. Back or forward: return to where the visitor was reading.
-export default function ScrollToTop() {
-  const { pathname, key } = useLocation();
-  const navigationType = useNavigationType();
+// Given the page that is on screen, which after a click is still the old one until the new one is ready.
+export default function ScrollToTop({ location: { pathname, key }, navigationType }) {
   const positions = useRef(new Map());
   const currentKey = useRef(key);
 
