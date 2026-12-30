@@ -27,7 +27,7 @@ export default function DemoPage() {
       {/* ============================================================== */}
       {/* 01 - HERO SECTION: form on the left, headline on the right      */}
       {/* ============================================================== */}
-      <section id="request-access" className="relative pt-28 sm:pt-32 md:pt-36 pb-16 sm:pb-20 md:pb-24 px-4 sm:px-6 bg-gradient-to-b from-[#06180E] via-[#1C421D] to-[#0A2619] text-white overflow-hidden">
+      <section id="request-access" className="relative pt-28 sm:pt-32 md:pt-36 lg:pt-24 pb-16 sm:pb-20 md:pb-24 lg:pb-12 px-4 sm:px-6 bg-gradient-to-b from-[#06180E] via-[#1C421D] to-[#0A2619] text-white overflow-hidden">
         
         {/* Background Visual Effects */}
         <BrandPatternAtelier mode="dark" opacity={0.08} size={360} />
@@ -39,7 +39,7 @@ export default function DemoPage() {
           style={{ background: 'radial-gradient(circle, rgba(184,212,50,0.3) 0%, rgba(10,47,29,0.2) 50%, transparent 75%)' }}
         />
 
-        <div className="max-w-7xl mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        <div className="max-w-7xl mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center lg:items-start">
 
           {/* Left column: headline and context */}
           <div className="lg:col-span-6 text-left">

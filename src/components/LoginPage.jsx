@@ -16,7 +16,7 @@ const WORKSPACES = [
   {
     name: 'Boutique',
     desc: 'Bespoke orders, measurements & fittings',
-    url: 'https://boutique.scaleezy.com/'
+    url: 'https://boutique.scaleezy.com/app'
   },
   {
     name: 'Marketing',

@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useId } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, Lock } from 'lucide-react';
+import { ArrowRight, ChevronDown, Lock } from 'lucide-react';
 import { BrandPatternAtelier } from './BrandPattern';
 import { MODULE_URLS } from '../data/modulesData';
 import { submitDemoRequest } from '../lib/supabase';
@@ -185,11 +185,11 @@ export default function BookingFormCard({
       
       {/* Dark Card Header */}
       {showHeader && (
-        <div className="bg-[#1C421D] text-white p-7 sm:p-9 text-center relative overflow-hidden">
+        <div className="bg-[#1C421D] text-white px-5 py-4 text-center relative overflow-hidden">
           <BrandPatternAtelier mode="dark" opacity={0.06} size={280} />
           
           <div className="relative z-10">
-            <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-white mb-2">
+            <h3 className="text-2xl font-bold tracking-tight text-white mb-1">
               {title}
             </h3>
             <p className="text-xs sm:text-sm text-gray-200 font-normal">
@@ -203,7 +203,7 @@ export default function BookingFormCard({
       )}
 
       {/* Form Body or Confirmation State */}
-      <div className="p-6 sm:p-9 md:p-11">
+      <div className="p-5 sm:px-6">
         {isSubmitted ? (
           /* Success Confirmation State */
           <motion.div 
@@ -267,7 +267,7 @@ export default function BookingFormCard({
           </motion.div>
         ) : (
           /* Live Booking Form */
-          <form onSubmit={handleSubmit} noValidate className="space-y-5 sm:space-y-6">
+          <form onSubmit={handleSubmit} noValidate className="space-y-3">
             
             {/* General Error Alert */}
             {errors.general && (
@@ -277,8 +277,8 @@ export default function BookingFormCard({
             )}
 
             {/* Row 1: Company Name & Company Address */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
-              <div className="space-y-1.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-x-4">
+              <div className="space-y-1">
                 <label htmlFor={`${uid}-brandName`} className="text-xs font-semibold text-[#14263D] uppercase tracking-wider flex items-center justify-between">
                   <span>Company Name <span className="text-red-500">*</span></span>
                 </label>
@@ -290,7 +290,7 @@ export default function BookingFormCard({
                   onChange={handleChange}
                   onBlur={handleBlur}
                   placeholder="Your boutique or brand name"
-                  className={`w-full h-11 px-3.5 text-sm text-[#14263D] rounded-xl border bg-white transition-all outline-none ${
+                  className={`w-full h-11 lg:h-10 px-3.5 text-sm text-[#14263D] rounded-xl border bg-white transition-all outline-none ${
                     touched.brandName && errors.brandName
                       ? 'border-red-500 focus:ring-2 focus:ring-red-100'
                       : 'border-gray-200 focus:border-[#1C421D] focus:ring-2 focus:ring-[#1C421D]/10'
@@ -301,7 +301,7 @@ export default function BookingFormCard({
                 )}
               </div>
 
-              <div className="space-y-1.5">
+              <div className="space-y-1">
                 <label htmlFor={`${uid}-address`} className="text-xs font-semibold text-[#14263D] uppercase tracking-wider flex items-center justify-between">
                   <span>Company Address <span className="text-red-500">*</span></span>
                 </label>
@@ -314,7 +314,7 @@ export default function BookingFormCard({
                   onChange={handleChange}
                   onBlur={handleBlur}
                   placeholder="Street, area, city, PIN"
-                  className={`w-full h-11 px-3.5 text-sm text-[#14263D] rounded-xl border bg-white transition-all outline-none ${
+                  className={`w-full h-11 lg:h-10 px-3.5 text-sm text-[#14263D] rounded-xl border bg-white transition-all outline-none ${
                     touched.address && errors.address
                       ? 'border-red-500 focus:ring-2 focus:ring-red-100'
                       : 'border-gray-200 focus:border-[#1C421D] focus:ring-2 focus:ring-[#1C421D]/10'
@@ -327,8 +327,8 @@ export default function BookingFormCard({
             </div>
 
             {/* Row 2: First Name & Last Name */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
-              <div className="space-y-1.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-x-4">
+              <div className="space-y-1">
                 <label htmlFor={`${uid}-firstName`} className="text-xs font-semibold text-[#14263D] uppercase tracking-wider flex items-center justify-between">
                   <span>First Name <span className="text-red-500">*</span></span>
                 </label>
@@ -341,7 +341,7 @@ export default function BookingFormCard({
                   onChange={handleChange}
                   onBlur={handleBlur}
                   placeholder="Enter first name"
-                  className={`w-full h-11 px-3.5 text-sm text-[#14263D] rounded-xl border bg-white transition-all outline-none ${
+                  className={`w-full h-11 lg:h-10 px-3.5 text-sm text-[#14263D] rounded-xl border bg-white transition-all outline-none ${
                     touched.firstName && errors.firstName
                       ? 'border-red-500 focus:ring-2 focus:ring-red-100'
                       : 'border-gray-200 focus:border-[#1C421D] focus:ring-2 focus:ring-[#1C421D]/10'
@@ -352,7 +352,7 @@ export default function BookingFormCard({
                 )}
               </div>
 
-              <div className="space-y-1.5">
+              <div className="space-y-1">
                 <label htmlFor={`${uid}-lastName`} className="text-xs font-semibold text-[#14263D] uppercase tracking-wider flex items-center justify-between">
                   <span>Last Name <span className="text-red-500">*</span></span>
                 </label>
@@ -365,7 +365,7 @@ export default function BookingFormCard({
                   onChange={handleChange}
                   onBlur={handleBlur}
                   placeholder="Enter last name"
-                  className={`w-full h-11 px-3.5 text-sm text-[#14263D] rounded-xl border bg-white transition-all outline-none ${
+                  className={`w-full h-11 lg:h-10 px-3.5 text-sm text-[#14263D] rounded-xl border bg-white transition-all outline-none ${
                     touched.lastName && errors.lastName
                       ? 'border-red-500 focus:ring-2 focus:ring-red-100'
                       : 'border-gray-200 focus:border-[#1C421D] focus:ring-2 focus:ring-[#1C421D]/10'
@@ -378,8 +378,8 @@ export default function BookingFormCard({
             </div>
 
             {/* Row 3: Email & Mobile Number */}
-            <div className="grid grid-cols-1 gap-4 sm:gap-5">
-              <div className="space-y-1.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-x-4">
+              <div className="space-y-1">
                 <label htmlFor={`${uid}-email`} className="text-xs font-semibold text-[#14263D] uppercase tracking-wider flex items-center justify-between">
                   <span>Email <span className="text-red-500">*</span></span>
                 </label>
@@ -391,7 +391,7 @@ export default function BookingFormCard({
                   onChange={handleChange}
                   onBlur={handleBlur}
                   placeholder="you@yourbusiness.com"
-                  className={`w-full h-11 px-3.5 text-sm text-[#14263D] rounded-xl border bg-white transition-all outline-none ${
+                  className={`w-full h-11 lg:h-10 px-3.5 text-sm text-[#14263D] rounded-xl border bg-white transition-all outline-none ${
                     touched.email && errors.email
                       ? 'border-red-500 focus:ring-2 focus:ring-red-100'
                       : 'border-gray-200 focus:border-[#1C421D] focus:ring-2 focus:ring-[#1C421D]/10'
@@ -402,23 +402,30 @@ export default function BookingFormCard({
                 )}
               </div>
 
-              <div className="space-y-1.5">
+              <div className="space-y-1">
                 <label htmlFor={`${uid}-phone`} className="text-xs font-semibold text-[#14263D] uppercase tracking-wider flex items-center justify-between">
                   <span>Mobile Number <span className="text-red-500">*</span></span>
                 </label>
-                <div className="flex flex-col sm:flex-row gap-2">
-                  <select
-                    name="countryCode"
-                    aria-label="Country code"
-                    autoComplete="tel-country-code"
-                    value={formData.countryCode}
-                    onChange={handleChange}
-                    className="h-11 px-2.5 text-xs font-semibold text-[#14263D] rounded-xl border border-gray-200 bg-gray-50 focus:border-[#1C421D] outline-none cursor-pointer shrink-0"
-                  >
-                    {countryCodes.map(c => (
-                      <option key={c.label} value={c.code}>{c.label}</option>
-                    ))}
-                  </select>
+                <div className="flex gap-2">
+                  {/* Closed state shows only the dial code; the open list still names each country */}
+                  <div className="relative w-17 shrink-0">
+                    <select
+                      name="countryCode"
+                      aria-label="Country code"
+                      autoComplete="tel-country-code"
+                      value={formData.countryCode}
+                      onChange={handleChange}
+                      className="w-full h-11 lg:h-10 appearance-none text-sm text-transparent rounded-xl border border-gray-200 bg-gray-50 focus:border-[#1C421D] outline-none cursor-pointer"
+                    >
+                      {countryCodes.map(c => (
+                        <option key={c.label} value={c.code} className="text-[#14263D]">{c.label}</option>
+                      ))}
+                    </select>
+                    <span aria-hidden="true" className="absolute inset-0 px-2 flex items-center justify-between text-sm font-semibold text-[#14263D] pointer-events-none">
+                      {formData.countryCode}
+                      <ChevronDown size={14} />
+                    </span>
+                  </div>
                   <input
                     type="tel"
                     {...fieldProps('phone')}
@@ -427,7 +434,7 @@ export default function BookingFormCard({
                     onChange={handleChange}
                     onBlur={handleBlur}
                     placeholder="98765 43210"
-                    className={`w-full h-11 px-3.5 text-sm text-[#14263D] rounded-xl border bg-white transition-all outline-none ${
+                    className={`w-full h-11 lg:h-10 px-2.5 sm:px-3 lg:px-2.5 text-sm text-[#14263D] rounded-xl border bg-white transition-all outline-none ${
                       touched.phone && errors.phone
                         ? 'border-red-500 focus:ring-2 focus:ring-red-100'
                         : 'border-gray-200 focus:border-[#1C421D] focus:ring-2 focus:ring-[#1C421D]/10'
@@ -440,8 +447,9 @@ export default function BookingFormCard({
               </div>
             </div>
 
-            {/* Row 4: Selection of Modules */}
-            <div className="space-y-1.5">
+            {/* Row 4: Module & Notes */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-x-4 items-end">
+            <div className="space-y-1">
               <div className="flex items-center justify-between">
                 <label htmlFor={`${uid}-interestedModule`} className="text-xs font-semibold text-[#14263D] uppercase tracking-wider">
                   Select Module <span className="text-red-500">*</span>
@@ -461,7 +469,7 @@ export default function BookingFormCard({
                 {...fieldProps('interestedModule')}
                 value={formData.interestedModule}
                 onChange={handleChange}
-                className="w-full h-11 px-3.5 text-sm text-[#14263D] rounded-xl border border-gray-200 bg-white focus:border-[#1C421D] outline-none cursor-pointer"
+                className="w-full h-11 lg:h-10 px-3.5 text-sm text-[#14263D] rounded-xl border border-gray-200 bg-white focus:border-[#1C421D] outline-none cursor-pointer"
               >
                 {modulesList.map(mod => (
                   <option key={mod} value={mod}>{mod}</option>
@@ -469,27 +477,27 @@ export default function BookingFormCard({
               </select>
             </div>
 
-            {/* Row 5: Notes */}
-            <div className="space-y-1.5">
-              <label htmlFor={`${uid}-notes`} className="text-xs font-semibold text-[#14263D] uppercase tracking-wider">
+            <div className="space-y-1">
+              <label htmlFor={`${uid}-notes`} className="block text-xs font-semibold text-[#14263D] uppercase tracking-wider">
                 Notes
               </label>
               <textarea
                 {...fieldProps('notes')}
                 value={formData.notes}
                 onChange={handleChange}
-                rows={3}
-                placeholder="Any specific requirements, questions, or notes..."
-                className="w-full p-3.5 text-sm text-[#14263D] rounded-xl border border-gray-200 bg-white focus:border-[#1C421D] outline-none transition-all resize-none"
+                rows={1}
+                placeholder="Any requirements or questions"
+                className="block w-full h-11 lg:h-10 min-h-10 px-3.5 py-2.5 lg:py-2 text-sm text-[#14263D] rounded-xl border border-gray-200 bg-white focus:border-[#1C421D] outline-none transition-all resize-y"
               />
+            </div>
             </div>
 
             {/* Submit */}
-            <div className="pt-2">
+            <div className="pt-1">
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full h-13 rounded-full bg-gradient-to-r from-[#1C421D] to-[#12422b] text-[var(--color-accent)] font-bold text-base hover:shadow-xl hover:scale-101 active:scale-98 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 shadow-md"
+                className="w-full h-11 rounded-full bg-gradient-to-r from-[#1C421D] to-[#12422b] text-[var(--color-accent)] font-bold text-base hover:shadow-xl hover:scale-101 active:scale-98 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 shadow-md"
               >
                 {isSubmitting ? (
                   <>
@@ -506,7 +514,7 @@ export default function BookingFormCard({
             </div>
 
             {/* Security Assurance */}
-            <p className="text-center text-xs text-gray-600 pt-2 flex items-center justify-center gap-1.5">
+            <p className="text-center text-xs text-gray-600 flex items-center justify-center gap-1.5">
               <Lock size={12} className="text-gray-500" />
               <span>Your data is strictly confidential. We will never share your contact details.</span>
             </p>
