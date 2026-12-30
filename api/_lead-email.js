@@ -1,9 +1,6 @@
-export default async function handler(req, res) {
-  // Only accept POST requests
-  if (req.method !== 'POST') {
-    return res.status(405).json({ error: 'Method Not Allowed' });
-  }
-
+// Emails one website lead to the team. Returns true once the mail service has accepted it.
+// The leading underscore keeps this file from becoming a public address of its own.
+export default async function sendLeadEmail(body, note = '') {
   const RESEND_API_KEY = process.env.RESEND_API_KEY || process.env.VITE_RESEND_API_KEY;
   const NOTIFY_EMAIL = process.env.NOTIFICATION_EMAIL || 'domsgloballlp@gmail.com';
   // Use verified sender domain or Resend's default onboarding sender
@@ -11,11 +8,10 @@ export default async function handler(req, res) {
 
   if (!RESEND_API_KEY) {
     console.error('RESEND_API_KEY is not configured');
-    return res.status(500).json({ error: 'RESEND_API_KEY not configured in environment' });
+    return false;
   }
 
   try {
-    const body = req.body || {};
 
     // Coerce every field to a trimmed, length-capped string before use
     const clean = (value, fallback = '', max = 500) => {
@@ -27,8 +23,9 @@ export default async function handler(req, res) {
       brandName: clean(body.brandName, 'Not provided', 120),
       email: clean(body.email, 'Not provided', 254),
       phone: clean(body.phone, 'Not provided', 40),
+      address: clean(body.address, 'Not provided', 500),
       interestedModule: clean(body.interestedModule, 'Complete Platform', 120),
-      notes: clean(body.notes || body.specificRequirements, '', 2000),
+      notes: clean([note, body.notes].filter(Boolean).join('\n'), '', 2200),
       source: clean(body.source, 'request_access', 40)
     };
     const isValidEmail = /^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/.test(raw.email);
@@ -44,6 +41,7 @@ export default async function handler(req, res) {
     const brandName = escapeHtml(raw.brandName);
     const email = escapeHtml(raw.email);
     const phone = escapeHtml(raw.phone);
+    const address = escapeHtml(raw.address);
     const interestedModule = escapeHtml(raw.interestedModule);
     const source = escapeHtml(raw.source);
     const userNotes = escapeHtml(raw.notes).replace(/\r?\n/g, '<br>');
@@ -95,6 +93,10 @@ export default async function handler(req, res) {
                 <tr style="border-bottom: 1px solid #F1F5F9;">
                   <td style="padding: 12px 0; color: #64748B; font-size: 14px;">Store / Brand</td>
                   <td style="padding: 12px 0; color: #0F172A; font-size: 14px; font-weight: 600;">${brandName}</td>
+                </tr>
+                <tr style="border-bottom: 1px solid #F1F5F9;">
+                  <td style="padding: 12px 0; color: #64748B; font-size: 14px;">Address</td>
+                  <td style="padding: 12px 0; color: #0F172A; font-size: 14px; font-weight: 600;">${address}</td>
                 </tr>
                 <tr style="border-bottom: 1px solid #F1F5F9;">
                   <td style="padding: 12px 0; color: #64748B; font-size: 14px;">Email</td>
@@ -177,20 +179,17 @@ export default async function handler(req, res) {
         reply_to: isValidEmail ? raw.email : undefined,
         subject: `🎯 New Scaleezy Lead: ${raw.brandName !== 'Not provided' ? raw.brandName : raw.fullName} (${raw.interestedModule})`.replace(/[\r\n]+/g, ' '),
         html: emailHtml
-      })
+      }),
+      signal: AbortSignal.timeout(10000)
     });
 
-    const resendData = await resendResponse.json();
-
     if (!resendResponse.ok) {
-      console.error('Resend API returned error:', resendData);
-      return res.status(resendResponse.status).json({ error: resendData });
+      console.error('Resend API returned error:', await resendResponse.text());
+      return false;
     }
-
-    return res.status(200).json({ success: true, id: resendData.id });
+    return true;
   } catch (error) {
     console.error('Failed to send lead email:', error);
-    return res.status(500).json({ error: error.message || 'Internal Server Error' });
+    return false;
   }
 }
-

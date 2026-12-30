@@ -50,7 +50,7 @@ const legacyBlogs = [
     title: 'How to Reduce Dead Stock in Your Clothing Store: 7 Practical Steps',
     category: 'Inventory Intelligence',
     date: 'Oct 12, 2024',
-    img: 'https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?w=800&q=80',
+    img: 'https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?w=800&q=80&auto=format',
     excerpt: 'Dead stock locks up cash and shelf space. Learn 7 practical ways to spot slow movers early, clear them smartly and buy better next season.',
     content: `Every clothing store has that one rack. The kurtas in a colour nobody asked for, the sarees bought in bulk during a festive rush, the sizes that never moved. That is dead stock, and it quietly drains your business long after the season ends.
 
@@ -692,7 +692,7 @@ Ready to reward your best customers? [Request access](/request-access).`
     title: 'SKU Naming Convention for Clothing Stores',
     category: 'Product Management',
     date: 'Sep 18, 2024',
-    img: 'https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=800&q=80',
+    img: 'https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=800&q=80&auto=format',
     excerpt: 'A simple SKU naming system for clothing: style, colour and size codes, examples, mistakes to avoid and how auto-SKU generation saves time.',
     content: `A SKU, or stock keeping unit, is the unique code for each product variant you sell. In fashion, one style can come in many colours and sizes, which means one saree design or one kurta can easily turn into dozens of SKUs. Without a clear naming system, stock counts go wrong, billing slows down and reports become unreliable.
 

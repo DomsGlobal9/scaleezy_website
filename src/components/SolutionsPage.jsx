@@ -15,7 +15,7 @@ const solutions = [
     title: 'Intelligent inventory and billing for high-value saree commerce.',
     desc: 'Effortlessly manage complex weaves, zari variants, matching blouses, and festive wedding rush with automated stock intake.',
     highlights: ['Zari & Silk Matrix', 'Festive Rush Forecasting', 'Dead-Stock Tracking', 'Weaver Line Sync'],
-    img: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=900&q=85',
+    img: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=900&q=85&auto=format',
     link: '/request-access'
   },
   {
@@ -26,7 +26,7 @@ const solutions = [
     title: 'Built for high-ticket bridal wear and multi-stage fittings.',
     desc: 'Empower brides to visualize custom lehengas with AI try-on, coordinate delivery dates, and automate follow-ups.',
     highlights: ['AI Virtual Try-On', 'Fitting Milestones', 'Lehenga Customizer', 'Follow-up Automation'],
-    img: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=900&q=85',
+    img: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=900&q=85&auto=format',
     link: '/request-access'
   },
   {
@@ -37,7 +37,7 @@ const solutions = [
     title: 'Stay ready for every festive demand spike and wedding season.',
     desc: 'Easily manage multi-piece kurti sets, dupattas, and seasonal surges with real-time stock and automated reordering.',
     highlights: ['Multi-Piece SKUs', 'Festive Demand Surge', 'Smart Size Breakdown', 'Catalog Broadcast'],
-    img: 'https://images.unsplash.com/photo-1605763240000-7e93b172d754?w=900&q=85',
+    img: 'https://images.unsplash.com/photo-1605763240000-7e93b172d754?w=900&q=85&auto=format',
     link: '/request-access'
   },
   {
@@ -48,7 +48,7 @@ const solutions = [
     title: 'Connect every physical store, warehouse, and online channel.',
     desc: 'Synchronize multi-location inventory in real time, provide lightning-fast POS checkout, and unify customer loyalty points.',
     highlights: ['Multi-Store POS', 'Central Inventory', 'Fast Barcode Billing', 'Loyalty & Points'],
-    img: 'https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=900&q=85',
+    img: 'https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=900&q=85&auto=format',
     link: '/request-access'
   },
   {
@@ -59,7 +59,7 @@ const solutions = [
     title: 'See which brands and designer racks actually drive your profit.',
     desc: 'Track vendor settlements, consignment stock, brand-wise margins, and automated restocking without spreadsheet chaos.',
     highlights: ['Brand Profitability', 'Consignment Ledgers', 'Automated Restocking', 'Vendor Telemetry'],
-    img: 'https://images.unsplash.com/photo-1574634534894-89d7576c8259?w=900&q=85',
+    img: 'https://images.unsplash.com/photo-1574634534894-89d7576c8259?w=900&q=85&auto=format',
     link: '/request-access'
   },
   {
@@ -70,7 +70,7 @@ const solutions = [
     title: 'Own your customer relationships and scale drop collections.',
     desc: 'Convert social traffic with behaviour-based campaigns, minimize return rates with AI sizing, and drive repeat purchases.',
     highlights: ['WhatsApp Automation', 'Return Minimisation', 'Drop Launch Telemetry', 'AI Segment Targeting'],
-    img: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=900&q=85',
+    img: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=900&q=85&auto=format',
     link: '/request-access'
   },
   {
@@ -81,7 +81,7 @@ const solutions = [
     title: 'Bring intelligent order routing to wholesale apparel trade.',
     desc: 'Manage bulk buyer catalogs, custom price tiers, mill cutting queues, credit terms, and multi-location dispatch seamlessly.',
     highlights: ['B2B Buyer Portal', 'Price Tier Matrix', 'Production Telemetry', 'Credit & Ledgers'],
-    img: 'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=900&q=85',
+    img: 'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=900&q=85&auto=format',
     link: '/request-access'
   },
   {
@@ -92,7 +92,7 @@ const solutions = [
     title: 'Relationship-driven software built for high-end fashion boutiques.',
     desc: 'High-ticket outfits, custom measurements, and loyal clientele. Track client history, styling preferences, and fittings.',
     highlights: ['VIP Client Profiles', 'Measurement History', 'Custom Alterations', 'Exclusive Previews'],
-    img: 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=900&q=85',
+    img: 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=900&q=85&auto=format',
     link: '/request-access'
   }
 ];
@@ -103,7 +103,7 @@ export default function SolutionsPage() {
     <div className="min-h-screen bg-[var(--color-warm-white)] text-[var(--color-charcoal)] pt-20">
       
       {/* HERO */}
-      <section className="relative py-16 sm:py-24 md:py-40 px-4 sm:px-6 flex flex-col justify-center text-center">
+      <section className="relative py-12 sm:py-16 md:py-20 px-4 sm:px-6 flex flex-col justify-center text-center">
         <MotifCommerceThread className="absolute inset-0 w-full h-full opacity-10 text-[var(--color-primary)] z-0" path="M 100,0 C 70,20 60,80 0,90" />
         <div className="max-w-6xl mx-auto relative z-10">
           <motion.div
@@ -139,7 +139,7 @@ export default function SolutionsPage() {
       </section>
 
       {/* BOUTIQUES FLAGSHIP SECTION */}
-      <section className="py-14 sm:py-20 md:py-32 bg-[var(--color-charcoal)] text-white px-4 sm:px-6">
+      <section className="py-10 sm:py-14 md:py-18 bg-[var(--color-charcoal)] text-white px-4 sm:px-6">
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 sm:gap-14 md:gap-16 items-center">
             <div>
@@ -165,13 +165,13 @@ export default function SolutionsPage() {
                   ))}
                 </ul>
               </div>
-              <Link to="/modules" className="inline-block border-b-2 border-[var(--color-accent)] text-[var(--color-accent)] pb-1 font-bold tracking-wide uppercase hover:text-white hover:border-white transition-colors text-xs sm:text-sm">
+              <Link to="/modules" className="inline-block pt-1.5 pb-1 border-b-2 border-[var(--color-accent)] text-[var(--color-accent)] pb-1 font-bold tracking-wide uppercase hover:text-white hover:border-white transition-colors text-xs sm:text-sm">
                 Explore For Boutiques →
               </Link>
             </div>
             
             <div className="w-full aspect-[4/5] bg-white/10 overflow-hidden relative border border-white/20 p-2 rounded-2xl shadow-2xl">
-              <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&q=80" alt="Boutique" loading="lazy" decoding="async" className="w-full h-full object-cover rounded-xl" />
+              <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&q=80&auto=format" alt="Boutique" loading="lazy" decoding="async" className="w-full h-full object-cover rounded-xl" />
               <div className="absolute inset-0 bg-black/10 mix-blend-multiply rounded-2xl pointer-events-none"></div>
             </div>
           </div>
@@ -179,10 +179,10 @@ export default function SolutionsPage() {
       </section>
 
       {/* OTHER SOLUTIONS GRID */}
-      <section className="py-14 sm:py-20 md:py-32 bg-[var(--color-soft-cream)] px-4 sm:px-6 border-t border-[var(--color-primary)]/10">
+      <section className="py-10 sm:py-14 md:py-18 bg-[var(--color-soft-cream)] px-4 sm:px-6 border-t border-[var(--color-primary)]/10">
         <div className="max-w-7xl mx-auto">
           {/* Section Header */}
-          <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+          <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-12">
             <p className="text-xs sm:text-sm font-bold tracking-widest text-[var(--color-primary)] uppercase mb-3 sm:mb-4">
               SPECIALIZED ARCHITECTURES
             </p>
@@ -200,7 +200,7 @@ export default function SolutionsPage() {
                 key={sol.id}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-80px" }}
+                viewport={{ once: true, margin: "0px 0px 120% 0px" }}
                 transition={{ delay: (index % 4) * 0.1, duration: 0.5 }}
                 className="relative rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-500 group flex flex-col justify-end min-h-[520px] sm:min-h-[580px] border border-black/10 hover:-translate-y-1.5"
               >
@@ -223,7 +223,7 @@ export default function SolutionsPage() {
                     <h3 className="text-3xl sm:text-4xl font-serif italic font-normal tracking-wide text-white leading-tight">
                       {sol.name}
                     </h3>
-                    <span className="backdrop-blur-md bg-black/40 border border-white/15 text-[var(--color-accent)] font-semibold text-xs px-3 py-1 rounded-full whitespace-nowrap mt-1">
+                    <span className=" bg-black/40 border border-white/15 text-[var(--color-accent)] font-semibold text-xs px-3 py-1 rounded-full whitespace-nowrap mt-1">
                       Scaleezy OS
                     </span>
                   </div>
@@ -238,7 +238,7 @@ export default function SolutionsPage() {
                     {sol.highlights.map(h => (
                       <span 
                         key={h} 
-                        className="backdrop-blur-md bg-black/40 hover:bg-black/60 border border-white/15 text-white/95 text-xs font-medium px-3 py-1.5 rounded-full transition-colors flex items-center gap-1.5"
+                        className=" bg-black/40 hover:bg-black/60 border border-white/15 text-white/95 text-xs font-medium px-3 py-1.5 rounded-full transition-colors flex items-center gap-1.5"
                       >
                         <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-accent)]"></span>
                         {h}
@@ -262,7 +262,7 @@ export default function SolutionsPage() {
       </section>
 
       {/* FINAL CTA */}
-      <section className="py-16 sm:py-24 md:py-40 bg-[var(--color-primary)] text-white text-center px-4 sm:px-6">
+      <section className="py-12 sm:py-16 md:py-20 bg-[var(--color-primary)] text-white text-center px-4 sm:px-6">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl leading-[1.08] tracking-tight text-balance mb-4 sm:mb-6">
             <span className="font-serif italic font-normal text-3xl sm:text-5xl md:text-6xl lg:text-7xl block mb-1 text-[var(--color-accent)]">

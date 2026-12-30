@@ -89,7 +89,7 @@ export default function SectionTestimonials() {
   };
 
   return (
-    <section className="py-16 sm:py-24 md:py-36 bg-[var(--color-warm-white)] text-[var(--color-charcoal)] relative overflow-hidden select-none">
+    <section className="py-12 sm:py-16 md:py-20 bg-[var(--color-warm-white)] text-[var(--color-charcoal)] relative overflow-hidden select-none">
       {/* Scaleezy Brand Pattern Background */}
       <BrandPatternMonogram opacity={0.03} color="var(--color-primary)" size={80} />
       <BrandWatermark className="-left-28 top-20 text-[var(--color-primary)]" opacity={0.02} size={650} />
@@ -100,7 +100,7 @@ export default function SectionTestimonials() {
         {/* ============================================================== */}
         {/* HEADER & TESTIMONIAL QUOTE BLOCK                               */}
         {/* ============================================================== */}
-        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-16 md:mb-20 flex flex-col items-center justify-center">
+        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12 md:mb-14 flex flex-col items-center justify-center">
           {/* Main Prominent Headline */}
           <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl leading-[1.08] tracking-tight text-[var(--color-charcoal)] mb-8 sm:mb-10 md:mb-12 text-balance">
             <span className="font-serif italic font-normal text-3xl sm:text-4xl md:text-5xl lg:text-6xl block mb-1 text-[var(--color-primary)]">
@@ -112,7 +112,16 @@ export default function SectionTestimonials() {
           </h2>
 
           {/* Dynamic Quote & Author Block */}
-          <div className="min-h-[160px] sm:min-h-[180px] flex flex-col items-center justify-center">
+          <div className="grid items-center">
+            {/* Unseen copies keep this block as tall as the longest quote, so the page stays still */}
+            {testimonials.map((item) => (
+              <div key={item.author} aria-hidden="true" className="invisible col-start-1 row-start-1 space-y-2.5 sm:space-y-3">
+                <p className="font-bold tracking-widest text-xs sm:text-sm md:text-base uppercase">{item.author}</p>
+                <p className="text-xs sm:text-sm font-medium">{item.role}</p>
+                <div className="h-5" />
+                <p className="text-sm sm:text-base md:text-lg leading-relaxed italic text-balance max-w-2xl px-2 sm:px-4">&ldquo;{item.quote}&rdquo;</p>
+              </div>
+            ))}
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeIdx}
@@ -120,7 +129,7 @@ export default function SectionTestimonials() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -15 }}
                 transition={{ duration: 0.4, ease: "easeOut" }}
-                className="space-y-2.5 sm:space-y-3"
+                className="col-start-1 row-start-1 space-y-2.5 sm:space-y-3"
               >
                 {/* Author Name */}
                 <h4 className="font-bold tracking-widest text-xs sm:text-sm md:text-base text-[var(--color-charcoal)] uppercase">
@@ -168,7 +177,7 @@ export default function SectionTestimonials() {
                 aria-label={`View testimonial by ${testimonials[0].author}`}
               >
                 <img 
-                  src={testimonials[0].avatar} 
+                  src={testimonials[0].avatar} loading="lazy" decoding="async" 
                   alt={testimonials[0].author} 
                   className="w-full h-full object-cover" 
                 />
@@ -198,7 +207,7 @@ export default function SectionTestimonials() {
                 aria-label={`View testimonial by ${testimonials[1].author}`}
               >
                 <img 
-                  src={testimonials[1].avatar} 
+                  src={testimonials[1].avatar} loading="lazy" decoding="async" 
                   alt={testimonials[1].author} 
                   className="w-full h-full object-cover" 
                 />
@@ -216,7 +225,7 @@ export default function SectionTestimonials() {
                   aria-label={`View testimonial by ${testimonials[6].author}`}
                 >
                   <img 
-                    src={testimonials[6].avatar} 
+                    src={testimonials[6].avatar} loading="lazy" decoding="async" 
                     alt={testimonials[6].author} 
                     className="w-full h-full object-cover" 
                   />
@@ -233,7 +242,7 @@ export default function SectionTestimonials() {
                   aria-label={`View testimonial by ${testimonials[5].author}`}
                 >
                   <img 
-                    src={testimonials[5].avatar} 
+                    src={testimonials[5].avatar} loading="lazy" decoding="async" 
                     alt={testimonials[5].author} 
                     className="w-full h-full object-cover" 
                   />
@@ -255,7 +264,7 @@ export default function SectionTestimonials() {
                 aria-label={`View testimonial by ${testimonials[2].author}`}
               >
                 <img 
-                  src={testimonials[2].avatar} 
+                  src={testimonials[2].avatar} loading="lazy" decoding="async" 
                   alt={testimonials[2].author} 
                   className="w-full h-full object-cover" 
                 />
@@ -274,7 +283,7 @@ export default function SectionTestimonials() {
                 aria-label={`View testimonial by ${testimonials[3].author}`}
               >
                 <img 
-                  src={testimonials[3].avatar} 
+                  src={testimonials[3].avatar} loading="lazy" decoding="async" 
                   alt={testimonials[3].author} 
                   className="w-full h-full object-cover" 
                 />
@@ -290,7 +299,7 @@ export default function SectionTestimonials() {
                 aria-label={`View testimonial by ${testimonials[4].author}`}
               >
                 <img 
-                  src={testimonials[4].avatar} 
+                  src={testimonials[4].avatar} loading="lazy" decoding="async" 
                   alt={testimonials[4].author} 
                   className="w-full h-full object-cover" 
                 />
@@ -309,7 +318,7 @@ export default function SectionTestimonials() {
                 aria-label={`View testimonial by ${testimonials[7].author}`}
               >
                 <img 
-                  src={testimonials[7].avatar} 
+                  src={testimonials[7].avatar} loading="lazy" decoding="async" 
                   alt={testimonials[7].author} 
                   className="w-full h-full object-cover" 
                 />
@@ -333,7 +342,7 @@ export default function SectionTestimonials() {
                   }`}
                   aria-label={`View testimonial by ${t.author}`}
                 >
-                  <img src={t.avatar} alt={t.author} className="w-full h-full object-cover" />
+                  <img src={t.avatar} loading="lazy" decoding="async" alt={t.author} className="w-full h-full object-cover" />
                 </button>
               );
             })}

@@ -1,26 +1,9 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useParams, Link } from 'react-router-dom';
+import { motion, useScroll } from 'framer-motion';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import { 
-  Clock, 
-  Calendar, 
-  Share2, 
-  CheckCircle2, 
-  ArrowLeft, 
-  Copy, 
-  Check, 
-  Sparkles, 
-  ChevronRight, 
-  ArrowUpRight, 
-  BookOpen, 
-  TrendingUp,
-  MessageCircle,
-  Building2,
-  HelpCircle,
-  ArrowRight,
-  Zap
-} from 'lucide-react';
+import { Clock, Calendar, CheckCircle2, ArrowLeft, Copy, Check, ChevronRight, ArrowUpRight, BookOpen, MessageCircle, Building2, HelpCircle, ArrowRight } from 'lucide-react';
 
 function LinkedInIcon({ size = 15 }) {
   return (
@@ -107,22 +90,11 @@ export default function BlogPost() {
 
   const nextStepPosts = useMemo(() => (post ? getNextStepPosts(post, 2) : []), [post]);
 
-  const [scrollProgress, setScrollProgress] = useState(0);
   const [copied, setCopied] = useState(false);
   const [activeHeadingId, setActiveHeadingId] = useState('');
 
-  // Scroll Progress Tracker
-  useEffect(() => {
-    const handleScroll = () => {
-      const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
-      if (totalHeight > 0) {
-        const progress = Math.min(100, Math.max(0, (window.scrollY / totalHeight) * 100));
-        setScrollProgress(progress);
-      }
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  // Moves the reading bar directly, without redrawing the article on every scroll
+  const { scrollYProgress } = useScroll();
 
   // Parse Headings for Dynamic Table of Contents
   const headings = useMemo(() => {
@@ -331,9 +303,9 @@ export default function BlogPost() {
     <div className="min-h-screen bg-[var(--color-warm-white)] text-[var(--color-charcoal)] pt-20 flex flex-col selection:bg-emerald-100 selection:text-[var(--color-primary)]">
       {/* Dynamic Reading Progress Bar Fixed to Top */}
       <div className="fixed top-0 left-0 right-0 h-1 z-50 bg-black/5">
-        <div 
-          className="h-full bg-gradient-to-r from-[var(--color-primary)] to-emerald-500 transition-all duration-150 ease-out"
-          style={{ width: `${scrollProgress}%` }}
+        <motion.div
+          className="h-full origin-left bg-gradient-to-r from-[var(--color-primary)] to-emerald-500"
+          style={{ scaleX: scrollYProgress }}
         />
       </div>
 
@@ -350,14 +322,14 @@ export default function BlogPost() {
         {/* ============================================================== */}
         {/* EDITORIAL HERO SECTION                                         */}
         {/* ============================================================== */}
-        <header className="relative pt-8 sm:pt-14 pb-8 sm:pb-12 bg-gradient-to-b from-white/60 to-transparent border-b border-black/5">
+        <header className="relative pt-8 sm:pt-10 pb-8 sm:pb-12 bg-gradient-to-b from-white/60 to-transparent border-b border-black/5">
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
             
             {/* Breadcrumb Navigation */}
             <nav className="flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-gray-500 mb-6 flex-wrap">
-              <Link to="/" className="hover:text-[var(--color-primary)] transition-colors">Home</Link>
+              <Link to="/" className="py-1.5 hover:text-[var(--color-primary)] transition-colors">Home</Link>
               <ChevronRight size={13} className="text-gray-400" />
-              <Link to="/blogs" className="hover:text-[var(--color-primary)] transition-colors">Insights</Link>
+              <Link to="/blogs" className="py-1.5 hover:text-[var(--color-primary)] transition-colors">Insights</Link>
               <ChevronRight size={13} className="text-gray-400" />
               <span className="text-[var(--color-primary)] truncate max-w-[200px] sm:max-w-none">{post.category}</span>
             </nav>
@@ -365,7 +337,6 @@ export default function BlogPost() {
             {/* Badges & Meta Row */}
             <div className="flex flex-wrap items-center gap-3 sm:gap-4 mb-5 text-xs sm:text-sm">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200/60 font-semibold text-[var(--color-primary)] uppercase tracking-wider text-xs">
-                <Sparkles size={12} className="text-emerald-600" />
                 {post.category}
               </span>
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-black/8 font-semibold text-gray-600 uppercase tracking-wider text-xs" title="Where this article sits in your decision">
@@ -403,7 +374,7 @@ export default function BlogPost() {
                 <div>
                   <div className="flex items-center gap-2">
                     <span className="font-bold text-sm text-[var(--color-charcoal)]">Scaleezy Retail Intelligence Desk</span>
-                    <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+                    <span className="text-[11px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
                       Verified
                     </span>
                   </div>
@@ -457,7 +428,7 @@ export default function BlogPost() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
           
           {/* Featured Hero Banner Image */}
-          <div className="w-full aspect-[16/9] sm:aspect-[21/9] overflow-hidden bg-gray-100 mb-10 sm:mb-14 rounded-2xl sm:rounded-3xl shadow-xl border border-black/8 relative">
+          <div className="w-full aspect-[16/9] sm:aspect-[21/9] overflow-hidden bg-gray-100 mb-10 sm:mb-10 rounded-2xl sm:rounded-3xl shadow-xl border border-black/8 relative">
             <img 
               src={post.img} 
               alt={post.title} 
@@ -481,9 +452,6 @@ export default function BlogPost() {
                   className="mb-8 p-6 sm:p-7 rounded-2xl bg-white border border-black/8 shadow-sm"
                 >
                   <div className="flex items-center gap-2 mb-3">
-                    <span className="w-6 h-6 rounded-full bg-[var(--color-accent)] text-[var(--color-primary)] flex items-center justify-center">
-                      <Zap size={13} />
-                    </span>
                     <h2 className="font-bold text-xs sm:text-sm tracking-wider uppercase text-[var(--color-primary)] m-0">
                       Quick answer
                     </h2>
@@ -498,9 +466,6 @@ export default function BlogPost() {
               {takeaways.length > 0 && (
                 <div className="mb-10 sm:mb-12 p-6 sm:p-7 rounded-2xl bg-gradient-to-br from-emerald-50/70 via-white to-emerald-50/30 border border-emerald-200/80 shadow-sm relative overflow-hidden">
                   <div className="flex items-center gap-2 mb-3">
-                    <span className="w-6 h-6 rounded-full bg-[var(--color-primary)] text-white flex items-center justify-center">
-                      <Sparkles size={13} />
-                    </span>
                     <h3 className="font-bold text-xs sm:text-sm tracking-wider uppercase text-[var(--color-primary)]">
                       Key takeaways • {readingTime}-minute read
                     </h3>
@@ -645,7 +610,7 @@ export default function BlogPost() {
 
               {/* FAQ: answers people ask search engines and AI assistants, marked up as FAQPage */}
               {post.faqs?.length > 0 && (
-                <section id="faq" aria-labelledby="faq-heading" className="mt-14">
+                <section id="faq" aria-labelledby="faq-heading" className="mt-10">
                   <h2 id="faq-heading" className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--color-primary)] mb-6 flex items-center gap-2">
                     <HelpCircle size={24} className="shrink-0" />
                     <span>Frequently asked questions</span>
@@ -687,7 +652,7 @@ export default function BlogPost() {
                       >
                         <img src={np.img} alt="" loading="lazy" className="w-20 h-20 rounded-xl object-cover shrink-0 bg-gray-100" />
                         <div className="min-w-0">
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-gray-500">{FUNNEL_STAGES[np.funnelStage].label} • {np.category}</span>
+                          <span className="text-[11px] font-bold uppercase tracking-wider text-gray-500">{FUNNEL_STAGES[np.funnelStage].label} • {np.category}</span>
                           <p className="font-bold text-sm sm:text-base text-[var(--color-charcoal)] group-hover:text-[var(--color-primary)] leading-snug line-clamp-2 mt-1">{np.title}</p>
                           <span className="inline-flex items-center gap-1 text-xs font-bold text-[var(--color-primary)] mt-2">
                             Read next <ArrowRight size={12} className="group-hover:translate-x-1 transition-transform" />
@@ -700,7 +665,7 @@ export default function BlogPost() {
               )}
 
               {/* Post-Article Conversion Banner */}
-              <div className="mt-14 p-8 rounded-3xl bg-[var(--color-primary)] text-white shadow-xl relative overflow-hidden">
+              <div className="mt-10 p-8 rounded-3xl bg-[var(--color-primary)] text-white shadow-xl relative overflow-hidden">
                 <div className="relative z-10 max-w-xl">
                   <span className="text-xs font-bold uppercase tracking-widest text-emerald-300 mb-2 inline-block">
                     {cta.eyebrow}
@@ -744,7 +709,7 @@ export default function BlogPost() {
                     Our retail intelligence team publishes deep-dive playbooks, inventory optimization benchmarks, and multi-store management guides tailored specifically for Indian fashion designers, boutique owners, and apparel brand founders.
                   </p>
                   <div className="flex items-center justify-center sm:justify-start gap-4 text-xs font-semibold text-[var(--color-primary)]">
-                    <Link to="/blogs" className="hover:underline flex items-center gap-1">
+                    <Link to="/blogs" className="hover:underline flex items-center gap-1 py-1.5">
                       More Articles by Desk <ChevronRight size={12} />
                     </Link>
                   </div>
@@ -874,7 +839,7 @@ export default function BlogPost() {
         {/* ============================================================== */}
         {/* RECOMMENDED INSIGHTS / RELATED POSTS GRID                      */}
         {/* ============================================================== */}
-        <section className="bg-white/70 border-t border-black/8 py-16 sm:py-20">
+        <section className="bg-white/70 border-t border-black/8 py-12 sm:py-14">
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
             <div className="flex items-center justify-between mb-8 sm:mb-12">
               <div>
@@ -887,7 +852,7 @@ export default function BlogPost() {
               </div>
               <Link 
                 to="/blogs" 
-                className="hidden sm:inline-flex items-center gap-1 text-sm font-bold text-[var(--color-primary)] hover:underline"
+                className="hidden sm:inline-flex items-center gap-1 py-1.5 text-sm font-bold text-[var(--color-primary)] hover:underline"
               >
                 <span>View All Articles</span>
                 <ChevronRight size={16} />
@@ -907,7 +872,7 @@ export default function BlogPost() {
                       alt={rp.title}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
-                    <span className="absolute top-3 left-3 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/95 text-[var(--color-primary)] shadow-xs">
+                    <span className="absolute top-3 left-3 text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/95 text-[var(--color-primary)] shadow-xs">
                       {rp.category}
                     </span>
                   </div>
@@ -933,7 +898,7 @@ export default function BlogPost() {
             <div className="mt-8 text-center sm:hidden">
               <Link 
                 to="/blogs" 
-                className="inline-flex items-center gap-1 text-sm font-bold text-[var(--color-primary)]"
+                className="inline-flex items-center gap-1 py-1.5 text-sm font-bold text-[var(--color-primary)]"
               >
                 <span>View All Articles</span>
                 <ChevronRight size={16} />

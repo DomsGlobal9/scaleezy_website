@@ -10,73 +10,31 @@ const defaultHeaders = {
 };
 
 /**
- * Submits a demo booking request or access request to tenants_demorequest table
- * Differentiates module in source and notes so dedicated superadmins can filter by module
- * @param {Object} formData - Form field data
- * @param {string} source - 'book_a_demo' | 'request_access' | 'website'
+ * Sends an access request through our own server (api/request-access.js), which saves it
+ * in the Boutique console and emails the team. A thrown error may carry `fields`:
+ * messages to show next to the matching boxes.
  */
 export async function submitDemoRequest(formData, source = 'request_access') {
-  const selectedModule = formData.interestedModule || 'Complete Scaleezy Platform';
-  // Source column in tenants_demorequest is VARCHAR(20); records where the lead came from
-  // (book_a_demo | request_access | website). The module lives in problem/notes.
-  const sourceTag = (source || 'request_access').slice(0, 20);
-  const userNotes = (formData.notes || formData.specificRequirements || '').trim();
-
-  const payload = {
-    name: formData.fullName || '',
-    boutique: formData.brandName || '',
-    email: formData.email || '',
-    phone: `${formData.countryCode || '+91'} ${formData.phone || ''}`.trim(),
-    makes: 'Fashion Boutique',
-    orders_per_month: 'Access Request',
-    people: 'English',
-    problem: `Module: ${selectedModule}`,
-    notes: userNotes
-      ? `[Module: ${selectedModule}] ${userNotes}`.trim()
-      : `[Module: ${selectedModule}]`,
-    address: (formData.address || '').trim(),
-    status: 'pending',
-    source: sourceTag,
-    approved_by: '',
-    terms_version: 'v1.0',
-    created_at: new Date().toISOString()
-  };
-
-  const res = await fetch(`${SUPABASE_URL}/rest/v1/tenants_demorequest`, {
+  const res = await fetch('/api/request-access', {
     method: 'POST',
-    headers: defaultHeaders,
-    body: JSON.stringify(payload)
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      fullName: formData.fullName,
+      brandName: formData.brandName,
+      email: formData.email,
+      phone: `${formData.countryCode} ${formData.phone}`,
+      address: formData.address,
+      interestedModule: formData.interestedModule,
+      notes: formData.notes,
+      source
+    })
   });
+  const reply = await res.json().catch(() => ({}));
+  if (res.ok && reply.success) return;
 
-  if (!res.ok) {
-    const errorText = await res.text();
-    console.error('Supabase demo request error:', errorText);
-    throw new Error(`Submission failed with status ${res.status}`);
-  }
-
-  // Trigger email notification to domsgloballlp@gmail.com via Resend (non-blocking)
-  try {
-    fetch('/api/send-lead-email', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        fullName: formData.fullName,
-        brandName: formData.brandName,
-        email: formData.email,
-        phone: `${formData.countryCode || '+91'} ${formData.phone || ''}`.trim(),
-        interestedModule: selectedModule,
-        notes: userNotes,
-        specificRequirements: userNotes,
-        source: sourceTag
-      })
-    }).catch(err => {
-      console.warn('Resend notification non-blocking warning:', err);
-    });
-  } catch (emailErr) {
-    console.warn('Failed to dispatch lead email:', emailErr);
-  }
-
-  return true;
+  const error = new Error(`Access request failed with status ${res.status}`);
+  error.fields = reply.errors;
+  throw error;
 }
 
 /**

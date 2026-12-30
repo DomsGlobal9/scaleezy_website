@@ -53,17 +53,17 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-[#1C421D] text-white relative overflow-hidden pt-12 sm:pt-16 md:pt-20 pb-0">
+    <footer className="bg-[#1C421D] text-white relative overflow-hidden pt-12 sm:pt-12 md:pt-14 pb-0">
       {/* Landing Page Tailoring Background Pattern at 10% Opacity */}
       <BrandPatternAtelier mode="dark" opacity={0.10} size={420} />
 
       <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 relative z-10">
         
         {/* Top Section - 4 Distinct Columns: Brand, Modules, Company & Access, and Newsletter */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 md:gap-8 mb-12 sm:mb-16">
+        <div className="grid grid-cols-2 lg:grid-cols-12 gap-x-6 gap-y-8 md:gap-8 mb-12 sm:mb-12">
           
           {/* Column 1: Brand & Identity */}
-          <div className="lg:col-span-3 sm:col-span-2 space-y-4">
+          <div className="lg:col-span-3 col-span-2 space-y-4">
             <Link to="/" className="inline-block group">
               <img 
                 src="/assets/logo.png" 
@@ -121,7 +121,7 @@ export default function Footer() {
           {/* Column 2: Modules (Separate Column with Live & Upcoming Status) */}
           <div className="lg:col-span-3 col-span-1 space-y-4">
             <h4 className="font-bold text-[var(--color-accent)] uppercase tracking-wider text-xs">Modules</h4>
-            <nav className="flex flex-col space-y-3">
+            <nav className="flex flex-col [&_a]:py-1.5 [&_a]:min-h-8">
               <a href="https://inventory.scaleezy.com/" target="_blank" rel="noopener noreferrer" className="text-white/85 hover:text-white transition-colors text-sm font-medium flex items-center justify-between group max-w-[200px]">
                 <span>Inventory</span>
                 <span className="text-xs text-white/50 group-hover:text-white">↗</span>
@@ -144,7 +144,7 @@ export default function Footer() {
               </a>
               <Link to="/modules/crm" className="text-white/75 hover:text-white transition-colors text-sm font-medium flex items-center justify-between group max-w-[200px]">
                 <span>CRM</span>
-                <span className="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-amber-400 text-black leading-none">Soon</span>
+                <span className="text-[11px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-amber-400 text-black leading-none">Soon</span>
               </Link>
               <Link to="/modules" className="text-[var(--color-accent)] hover:underline transition-colors text-sm font-semibold pt-1">All 9 Modules →</Link>
             </nav>
@@ -153,15 +153,15 @@ export default function Footer() {
           {/* Column 3: Company & Request Access (Separate Column) */}
           <div className="lg:col-span-3 col-span-1 space-y-4">
             <h4 className="font-bold text-[var(--color-accent)] uppercase tracking-wider text-xs">Company & Access</h4>
-            <nav className="flex flex-col space-y-3">
+            <nav className="flex flex-col [&_a]:py-1.5 [&_a]:min-h-8">
               <Link to="/about-scaleezy" className="text-white/85 hover:text-white transition-colors text-sm font-medium">About Us</Link>
               <Link to="/how-it-works" className="text-white/85 hover:text-white transition-colors text-sm font-medium">How it Works</Link>
               <Link to="/solutions" className="text-white/85 hover:text-white transition-colors text-sm font-medium">Solutions</Link>
               <Link to="/blogs" className="text-white/85 hover:text-white transition-colors text-sm font-medium">Blog</Link>
-              <div className="pt-2 space-y-2 border-t border-white/10">
-                <Link to="/request-access" className="text-[var(--color-accent)] hover:underline transition-colors text-sm font-semibold flex items-center gap-1.5">
+              <div>
+                <Link to="/request-access" className="text-[var(--color-accent)] hover:underline transition-colors text-sm font-semibold flex flex-wrap items-center gap-x-1.5">
                   <span>Request Access</span>
-                  <span className="text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-[var(--color-accent)]/20 text-[var(--color-accent)]">Onboarding</span>
+                  <span className="text-[11px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-[var(--color-accent)]/20 text-[var(--color-accent)]">Onboarding</span>
                 </Link>
                 <Link to="/login" className="text-white/85 hover:text-white transition-colors text-sm font-medium block">Log in</Link>
               </div>
@@ -169,7 +169,7 @@ export default function Footer() {
           </div>
 
           {/* Column 4: Dedicated Newsletter Column */}
-          <div className="lg:col-span-3 sm:col-span-2 space-y-4">
+          <div className="lg:col-span-3 col-span-2 space-y-4">
             <div>
               <span className="inline-block text-xs font-bold tracking-widest text-[var(--color-accent)] uppercase mb-1">Stay Updated</span>
               <h4 className="font-bold text-white text-base">Newsletter</h4>
@@ -180,7 +180,7 @@ export default function Footer() {
             
             <form
               onSubmit={handleNewsletterSubmit}
-              className="flex items-center bg-white/10 backdrop-blur-sm border border-white/20 rounded-full pl-4 pr-1.5 py-1.5 w-full group focus-within:border-[var(--color-accent)] transition-colors"
+              className="flex items-center bg-white/10 border border-white/20 rounded-full pl-4 pr-1.5 py-1.5 w-full group focus-within:border-[var(--color-accent)] transition-colors"
             >
               <input
                 id="footer-newsletter-email"
@@ -205,14 +205,13 @@ export default function Footer() {
                 )}
               </button>
             </form>
-            <p role="status" className="text-xs text-white/90 min-h-4">{newsletterNotice}</p>
-            <p className="text-[11px] text-white/50">Strictly no spam. Unsubscribe anytime.</p>
+            <p role="status" className="text-xs text-white/75 min-h-4">{newsletterNotice || 'No spam. Unsubscribe anytime.'}</p>
           </div>
         </div>
 
         {/* Middle Section: Socials & Copyright */}
-        <div className="flex flex-col sm:flex-row justify-between items-center pt-5 pb-2 border-t border-white/15 text-xs sm:text-sm text-white/80 gap-4 text-center sm:text-left">
-          <div className="flex items-center gap-5 sm:gap-6">
+        <div className="flex flex-col sm:flex-row justify-between items-center pt-3 pb-2 text-xs sm:text-sm text-white/80 gap-2 text-center sm:text-left">
+          <div className="flex items-center gap-5 sm:gap-6 [&_a]:py-1.5">
             <a 
               href="https://www.instagram.com/scaleeasy_official/" 
               target="_blank" 
@@ -241,7 +240,7 @@ export default function Footer() {
               <span>X (Twitter)</span>
             </a>
           </div>
-          <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-white/75">
+          <div className="flex flex-wrap items-center justify-center gap-x-4 sm:gap-x-6 text-white/75 [&_a]:py-1.5">
             <Link to="/privacy-policy" className="hover:text-white transition-colors">Privacy Policy</Link>
             <Link to="/terms-and-conditions" className="hover:text-white transition-colors">Terms of Service</Link>
             <span>&copy; {new Date().getFullYear()} Scaleezy.</span>
@@ -252,10 +251,10 @@ export default function Footer() {
       {/* Footer Panoramic Apparel Commerce Illustration (4K Ultra-HD) */}
       <div className="relative w-full overflow-hidden select-none pointer-events-none mt-2 sm:mt-4">
         <img
-          src="/assets/footer-banner-4k.png"
+          src="/assets/footer-banner.webp"
           alt="Scaleezy Connected Apparel Ecosystem Illustration"
-          width={3320}
-          height={1215}
+          width={1920}
+          height={703}
           loading="lazy"
           decoding="async"
           className="w-full h-16 sm:h-24 lg:h-28 object-cover object-bottom block opacity-10 [mask-image:linear-gradient(to_bottom,transparent,black_70%)]"

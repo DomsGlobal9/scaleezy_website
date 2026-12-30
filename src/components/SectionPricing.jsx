@@ -1,15 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { 
-  CheckCircle2, 
-  Sparkles, 
-  ArrowRight, 
-  ShieldCheck, 
-  Zap, 
-  Clock, 
-  Check
-} from 'lucide-react';
+import { CheckCircle2, ArrowRight, ShieldCheck, Clock, Check } from 'lucide-react';
 import { BrandPatternAtelier, BrandWatermark } from './BrandPattern';
 
 const tiers = [
@@ -79,7 +71,7 @@ export default function SectionPricing() {
   const [isAnnual, setIsAnnual] = useState(true);
 
   return (
-    <section id="pricing" className="relative py-20 sm:py-28 md:py-36 bg-[var(--color-warm-white)] text-[var(--color-charcoal)] overflow-hidden">
+    <section id="pricing" className="relative py-14 sm:py-18 md:py-20 bg-[var(--color-warm-white)] text-[var(--color-charcoal)] overflow-hidden">
       {/* Background Decorative Pattern */}
       <BrandPatternAtelier opacity={0.06} size={360} />
       <BrandWatermark className="-left-40 top-1/3 text-[var(--color-primary)]" opacity={0.015} size={750} />
@@ -87,7 +79,7 @@ export default function SectionPricing() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
         
         {/* Header Block */}
-        <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-20">
+        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -95,7 +87,6 @@ export default function SectionPricing() {
             transition={{ duration: 0.6 }}
             className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[var(--color-primary)]/5 border border-[var(--color-primary)]/10 text-xs sm:text-sm font-semibold tracking-wide text-[var(--color-primary)] mb-5 shadow-xs"
           >
-            <Sparkles className="w-3.5 h-3.5 text-emerald-700" />
             <span>Transparent, Scalable Pricing</span>
           </motion.div>
 
@@ -155,7 +146,7 @@ export default function SectionPricing() {
         </div>
 
         {/* 3 Pricing Cards Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-8 items-stretch mb-16 sm:mb-20">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-8 items-stretch mb-12 sm:mb-14">
           {tiers.map((tier, i) => (
             <motion.div
               key={tier.id}
@@ -171,7 +162,7 @@ export default function SectionPricing() {
             >
               {/* Popular Glow Backdrop */}
               {tier.popular && (
-                <div className="absolute top-0 right-0 w-64 h-64 bg-[var(--color-accent)]/15 rounded-full blur-3xl pointer-events-none" />
+                <div className="absolute top-0 right-0 w-80 h-80 bg-radial from-[var(--color-accent)]/18 to-transparent to-65% pointer-events-none" />
               )}
 
               {/* Card Header & Price */}
@@ -189,7 +180,6 @@ export default function SectionPricing() {
                   
                   {tier.popular && (
                     <span className="flex items-center gap-1 text-xs text-[var(--color-accent)] font-semibold whitespace-nowrap shrink-0">
-                      <Sparkles className="w-3.5 h-3.5 shrink-0" />
                       Recommended
                     </span>
                   )}
@@ -273,7 +263,7 @@ export default function SectionPricing() {
             <span>14-day free trial on all plans</span>
           </div>
           <div className="flex items-center gap-2">
-            <Zap className="w-4 h-4 text-emerald-700" />
+            <Check className="w-4 h-4 text-emerald-700" />
             <span>Zero setup fees or hidden charges</span>
           </div>
           <div className="flex items-center gap-2">

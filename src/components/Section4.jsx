@@ -131,14 +131,14 @@ function CardLink({ externalUrl, slug, label, className, children }) {
 
 export default function Section4() {
   return (
-    <section className="relative py-20 sm:py-28 md:py-36 bg-[var(--color-charcoal)] text-white border-t border-white/10 overflow-hidden">
+    <section className="relative py-14 sm:py-18 md:py-20 bg-[var(--color-charcoal)] text-white border-t border-white/10 overflow-hidden">
       {/* Scaleezy Brand Pattern Background */}
       <BrandPatternWeave opacity={0.035} color="var(--color-accent)" size={50} />
       <BrandWatermark className="-right-32 top-10 text-white" opacity={0.015} size={700} />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
         
-        <div className="mb-14 sm:mb-20 max-w-3xl text-center mx-auto">
+        <div className="mb-10 sm:mb-14 max-w-3xl text-center mx-auto">
           <h2 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl leading-[1.08] tracking-tight text-white mb-5 sm:mb-6 text-balance">
             <span className="font-serif italic font-normal text-3xl sm:text-5xl md:text-6xl lg:text-7xl block mb-1 text-white">
               One platform,
@@ -148,17 +148,17 @@ export default function Section4() {
             </span>
           </h2>
           <p className="text-base sm:text-lg md:text-xl text-gray-200 max-w-2xl mx-auto leading-relaxed">
-            Everything you need to run your apparel business. Click any module below to explore it.
+            Everything you need to run your apparel business. Choose any module below to explore it.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4 auto-rows-auto lg:auto-rows-[220px]">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 sm:gap-4 auto-rows-auto sm:max-lg:[&>*:last-child]:col-span-2 lg:auto-rows-[220px]">
           {modules.map((mod, i) => (
             <motion.div 
               key={mod.id}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
+              viewport={{ once: true, margin: "0px 0px 120% 0px" }}
               transition={{ duration: 0.5, delay: i * 0.08 }}
               className={`relative rounded-3xl overflow-hidden group bg-white/5 border border-white/15 hover:border-[var(--color-accent)]/80 hover:shadow-[0_20px_40px_rgba(0,0,0,0.5)] transition-all duration-500 transform-gpu will-change-transform ${mod.colSpan} ${mod.rowSpan}`}
             >
@@ -166,7 +166,7 @@ export default function Section4() {
                 externalUrl={mod.externalUrl}
                 slug={mod.slug}
                 label={mod.label}
-                className="absolute inset-0 z-20 flex flex-col justify-end p-6 sm:p-8 cursor-pointer"
+                className="relative z-20 h-full min-h-44 sm:min-h-56 lg:min-h-0 flex flex-col justify-end p-5 sm:p-6 lg:p-8 cursor-pointer"
               >
                 {mod.img && (
                   <>
@@ -189,7 +189,7 @@ export default function Section4() {
                     <div className="w-10 h-10 rounded-full bg-[var(--color-accent)] text-[var(--color-primary)] flex items-center justify-center font-bold text-sm shadow-md group-hover:scale-110 transition-transform duration-300">
                       0{i + 1}
                     </div>
-                    <span className="text-xs uppercase tracking-widest font-semibold text-[var(--color-accent)] opacity-85 group-hover:opacity-100 transition-opacity flex items-center gap-1 bg-black/40 px-3 py-1 rounded-full backdrop-blur-xs">
+                    <span className="text-xs uppercase tracking-widest font-semibold text-[var(--color-accent)] opacity-85 group-hover:opacity-100 transition-opacity flex items-center gap-1 bg-black/40 px-3 py-1 rounded-full">
                       <span>{mod.externalUrl ? 'Open App' : 'Explore'}</span>
                       {mod.externalUrl ? <ArrowUpRight size={14} /> : <ArrowRight size={14} />}
                     </span>

@@ -1,23 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { BrandPatternAtelier, BrandWatermark } from './BrandPattern';
-
-// Minimal Starburst Icon matching the Framer reference in Image 1
-function FramerStarburstIcon({ className = "w-8 h-8" }) {
-  return (
-    <svg viewBox="0 0 32 32" className={className} fill="none" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="16" cy="16" r="3.5" stroke="currentColor" strokeWidth="2.2" fill="white" />
-      <path 
-        d="M16 3v5 M16 24v5 M3 16h5 M24 16h5 M6.8 6.8l3.6 3.6 M21.6 21.6l3.6 3.6 M6.8 25.2l3.6-3.6 M21.6 10.4l3.6-3.6" 
-        stroke="currentColor" 
-        strokeWidth="2.2" 
-        strokeLinecap="round" 
-      />
-    </svg>
-  );
-}
 
 const solutions = [
   {
@@ -146,7 +130,7 @@ export default function SectionSolutions() {
   const xSpread = isMobile ? 140 : isTablet ? 200 : 270;
 
   return (
-    <section id="solutions" className="relative py-20 sm:py-28 md:py-36 bg-[#FDFDFC] overflow-hidden select-none">
+    <section id="solutions" className="relative py-14 sm:py-18 md:py-20 bg-[var(--color-warm-white)] overflow-hidden select-none">
       {/* Background atelier tailoring texture */}
       <BrandPatternAtelier opacity={0.06} size={380} vignette={true} />
       <BrandWatermark className="-left-32 top-10 text-[var(--color-primary)]" opacity={0.015} size={700} />
@@ -154,7 +138,7 @@ export default function SectionSolutions() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16 md:mb-20">
+        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-12 md:mb-14">
           <span className="text-xs sm:text-sm font-semibold tracking-widest text-[var(--color-primary)] uppercase bg-black/5 px-4 py-1.5 rounded-full border border-black/5 inline-block mb-4">
             Specialized Apparel Workflows
           </span>
@@ -198,35 +182,22 @@ export default function SectionSolutions() {
             const cardOpacity = isVisible ? (isCenter ? 1 : 1 - Math.abs(diff) * 0.22) : 0;
 
             return (
-              <motion.div
+              <div
                 key={item.id}
-                initial={false}
-                animate={{
-                  x: cardX,
-                  y: cardY,
-                  rotateZ: cardRot,
-                  scale: cardScale,
-                  opacity: cardOpacity,
-                  zIndex: cardZIndex
-                }}
-                transition={{
-                  type: "spring",
-                  stiffness: 240,
-                  damping: 26,
-                  mass: 0.8
-                }}
                 onClick={() => setActiveIdx(idx)}
-                className={`absolute w-[250px] sm:w-[290px] md:w-[330px] h-[390px] sm:h-[440px] md:h-[480px] rounded-[28px] sm:rounded-[32px] p-5 sm:p-7 md:p-8 flex flex-col justify-between items-center text-center cursor-pointer shadow-[0_22px_60px_-15px_rgba(0,0,0,0.12)] border ${item.borderTint} bg-gradient-to-b ${item.gradient} backdrop-blur-md transition-shadow hover:shadow-[0_28px_70px_-15px_rgba(0,0,0,0.2)]`}
+                className={`absolute w-[250px] sm:w-[290px] md:w-[330px] h-[390px] sm:h-[440px] md:h-[480px] rounded-[28px] sm:rounded-[32px] p-5 sm:p-7 md:p-8 flex flex-col justify-between items-center text-center cursor-pointer shadow-[0_14px_30px_-12px_rgba(0,0,0,0.16)] border ${item.borderTint} bg-gradient-to-b ${item.gradient} transition-[transform,opacity] duration-500 ease-[cubic-bezier(.22,1,.36,1)]`}
+                aria-hidden={!isVisible}
                 style={{
+                  transform: `translate(${cardX}px, ${cardY}px) rotate(${cardRot}deg) scale(${cardScale})`,
+                  opacity: cardOpacity,
+                  zIndex: cardZIndex,
+                  visibility: isVisible ? 'visible' : 'hidden',
                   pointerEvents: isVisible ? 'auto' : 'none',
                   transformOrigin: "bottom center"
                 }}
               >
-                {/* Top Section: Minimalist Starburst Icon (Image 1 Style) */}
+                {/* Top Section: who it is for */}
                 <div className="flex flex-col items-center pt-2">
-                  <div className="w-12 h-12 rounded-full bg-white/60 backdrop-blur-sm border border-white/80 flex items-center justify-center shadow-sm text-[var(--color-charcoal)] mb-3 group-hover:scale-110 transition-transform">
-                    <FramerStarburstIcon className="w-7 h-7" />
-                  </div>
                   <span className="text-[11px] font-bold tracking-widest uppercase text-gray-700">
                     {item.tag}
                   </span>
@@ -248,7 +219,7 @@ export default function SectionSolutions() {
                     <Link 
                       to="/solutions"
                       onClick={(e) => e.stopPropagation()}
-                      className={`inline-flex items-center justify-center gap-1.5 whitespace-nowrap bg-white text-[var(--color-charcoal)] px-5 sm:px-8 py-3 rounded-full font-bold text-[11px] sm:text-xs tracking-wider uppercase shadow-[0_4px_16px_rgba(0,0,0,0.06)] border border-white/80 transition-all duration-300 hover:scale-105 active:scale-95 ${item.pillColor}`}
+                      className={`inline-flex items-center justify-center gap-1.5 whitespace-nowrap bg-white text-[var(--color-charcoal)] px-5 sm:px-8 py-3 rounded-full font-bold text-[11px] sm:text-xs tracking-wider uppercase border border-white/80 transition-all duration-300 hover:scale-105 active:scale-95 ${item.pillColor}`}
                     >
                       <span>EXPLORE SOLUTION</span>
                       <span>→</span>
@@ -259,13 +230,13 @@ export default function SectionSolutions() {
                         e.stopPropagation();
                         setActiveIdx(idx);
                       }}
-                      className={`inline-flex items-center justify-center whitespace-nowrap bg-white text-[var(--color-charcoal)] px-5 sm:px-8 py-3 rounded-full font-bold text-[11px] sm:text-xs tracking-wider uppercase shadow-[0_4px_16px_rgba(0,0,0,0.06)] border border-white/80 transition-all duration-300 hover:scale-105 active:scale-95 ${item.pillColor}`}
+                      className={`inline-flex items-center justify-center whitespace-nowrap bg-white text-[var(--color-charcoal)] px-5 sm:px-8 py-3 rounded-full font-bold text-[11px] sm:text-xs tracking-wider uppercase border border-white/80 transition-all duration-300 hover:scale-105 active:scale-95 ${item.pillColor}`}
                     >
                       READ MORE
                     </button>
                   )}
                 </div>
-              </motion.div>
+              </div>
             );
           })}
         </div>

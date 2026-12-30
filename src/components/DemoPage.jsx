@@ -1,14 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { 
-  Sparkles, 
-  ArrowRight, 
-  CheckCircle2, 
-  Calendar,
-  Tv,
-  Rocket
-} from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { MotifCommerceThread } from './BackgroundMotifs';
 import { BrandPatternAtelier } from './BrandPattern';
 import TypingHeading from './TypingHeading';
@@ -22,39 +15,22 @@ export default function DemoPage() {
     "Request exclusive workspace access tailored to your boutique, ethnic wear store, D2C label or retail chain."
   );
   return (
-    <div className="min-h-screen bg-[var(--color-warm-white)] text-[var(--color-charcoal)] overflow-x-hidden selection:bg-[var(--color-accent)] selection:text-[var(--color-primary)]">
+    <div className="min-h-screen bg-[var(--color-warm-white)] text-[var(--color-charcoal)] overflow-x-clip selection:bg-[var(--color-accent)] selection:text-[var(--color-primary)]">
       
       {/* ============================================================== */}
       {/* 01 - HERO SECTION: form on the left, headline on the right      */}
       {/* ============================================================== */}
-      <section id="request-access" className="relative pt-28 sm:pt-32 md:pt-36 lg:pt-24 pb-16 sm:pb-20 md:pb-24 lg:pb-12 px-4 sm:px-6 bg-gradient-to-b from-[#06180E] via-[#1C421D] to-[#0A2619] text-white overflow-hidden">
+      <section id="request-access" className="relative pt-24 sm:pt-28 lg:pt-24 pb-12 sm:pb-14 md:pb-16 lg:pb-12 px-4 sm:px-6 bg-[var(--color-primary)] text-white overflow-hidden">
         
         {/* Background Visual Effects */}
         <BrandPatternAtelier mode="dark" opacity={0.08} size={360} />
         <MotifCommerceThread className="absolute top-1/4 -left-20 w-[140%] text-[var(--color-accent)] opacity-10 pointer-events-none" />
         
-        {/* Ambient Radial Spotlight */}
-        <div 
-          className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[850px] h-[500px] rounded-full pointer-events-none opacity-30 blur-3xl -z-0"
-          style={{ background: 'radial-gradient(circle, rgba(184,212,50,0.3) 0%, rgba(10,47,29,0.2) 50%, transparent 75%)' }}
-        />
-
         <div className="max-w-7xl mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center lg:items-start">
 
           {/* Left column: headline and context */}
           <div className="lg:col-span-6 text-left">
           
-          {/* Eyebrow Pill */}
-          <motion.div 
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs sm:text-sm font-semibold tracking-wide text-[var(--color-accent)] mb-6 shadow-xs"
-          >
-            <span className="w-2 h-2 rounded-full bg-[var(--color-accent)] animate-pulse" />
-            <span>⚡ Request Exclusive Platform Access</span>
-          </motion.div>
-
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -72,12 +48,13 @@ export default function DemoPage() {
                 'Your D2C Fashion Brand.',
                 'Your Retail Chain.'
               ]}
-              line2Class="font-sans font-bold tracking-tight bg-gradient-to-r from-[var(--color-accent)] via-[#D4EE52] to-emerald-300 bg-clip-text text-transparent block text-left mt-1 sm:mt-2"
+              line2Class="font-sans font-bold tracking-tight text-[var(--color-accent)] block text-left mt-1 sm:mt-2"
               className="text-4xl sm:text-5xl lg:text-5xl xl:text-6xl font-bold tracking-tight text-left leading-[1.06]"
               align="left"
               typingSpeed={60}
               deletingSpeed={30}
               pauseDuration={2800}
+              cursorClassName="bg-[var(--color-accent)]"
               seoText="Request access to Scaleezy tailored for your store."
             />
           </motion.div>
@@ -89,34 +66,15 @@ export default function DemoPage() {
             transition={{ duration: 0.7, delay: 0.2 }}
             className="text-base sm:text-lg md:text-xl text-white/90 max-w-xl leading-relaxed font-normal mb-8"
           >
-            Tell us about your brand. We will review your store requirements, pre-configure your requested modules, and grant exclusive platform access.
+            Tell us about your store. We will call you, set up the modules you choose and help your team get started. It is free to ask.
           </motion.p>
 
-          {/* 3 Trust Badges */}
-          <motion.div 
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="flex flex-wrap items-center justify-start gap-3 sm:gap-6 text-xs sm:text-sm font-medium"
-          >
-            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-white">
-              <CheckCircle2 className="w-4 h-4 text-[var(--color-accent)]" /> 100% Free
-            </span>
-            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-white">
-              <CheckCircle2 className="w-4 h-4 text-[var(--color-accent)]" /> No Obligation
-            </span>
-            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-white">
-              <CheckCircle2 className="w-4 h-4 text-[var(--color-accent)]" /> Dedicated Onboarding
-            </span>
-          </motion.div>
 
           </div>
 
           {/* Right column: the form itself, so every Request Access click lands on it */}
           <div className="lg:col-span-6">
             <BookingFormCard
-              title="Request Access"
-              subtitle="Fill in your boutique details to request platform access"
               source="request_access"
             />
           </div>
@@ -126,11 +84,10 @@ export default function DemoPage() {
       {/* ============================================================== */}
       {/* 03 - WHAT HAPPENS AFTER YOU REQUEST ACCESS SECTION             */}
       {/* ============================================================== */}
-      <section className="py-20 sm:py-28 bg-[var(--color-soft-cream)] border-t border-[var(--color-primary)]/10 px-4 sm:px-6 relative">
+      <section className="py-14 sm:py-18 bg-[var(--color-soft-cream)] border-t border-[var(--color-primary)]/10 px-4 sm:px-6 relative">
         <div className="max-w-6xl mx-auto text-center">
           
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-[var(--color-primary)]/15 text-[var(--color-primary)] text-xs font-semibold tracking-wider uppercase mb-5 shadow-2xs">
-            <Sparkles size={14} className="text-[var(--color-primary)]" />
             <span>3-Step Onboarding Process</span>
           </div>
 
@@ -138,7 +95,7 @@ export default function DemoPage() {
             What happens <span className="font-serif italic font-normal text-4xl sm:text-5xl md:text-6xl text-[var(--color-primary)] ml-2">after you request access</span>
           </h2>
 
-          <p className="text-base sm:text-lg text-gray-700 max-w-xl mx-auto leading-relaxed font-normal mb-14 sm:mb-18">
+          <p className="text-base sm:text-lg text-gray-700 max-w-xl mx-auto leading-relaxed font-normal mb-10 sm:mb-12">
             From your request submission to full workspace activation, here is our simple zero-hassle onboarding journey.
           </p>
 
@@ -148,13 +105,10 @@ export default function DemoPage() {
             {/* Step 1 */}
             <motion.div 
               whileHover={{ y: -6 }}
-              className="bg-white rounded-3xl p-8 sm:p-9 shadow-md hover:shadow-xl border border-black/5 flex flex-col justify-between transition-all duration-300"
+              className="bg-white rounded-3xl p-6 md:p-5 lg:p-9 shadow-md hover:shadow-xl border border-black/5 flex flex-col justify-between transition-all duration-300"
             >
               <div>
                 <div className="flex items-center justify-between mb-6">
-                  <div className="w-12 h-12 rounded-2xl bg-indigo-50 border border-indigo-100/80 flex items-center justify-center text-indigo-600 shadow-2xs">
-                    <Calendar size={22} />
-                  </div>
                   <span className="text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-gray-100 text-gray-700">
                     STEP 01
                   </span>
@@ -166,22 +120,19 @@ export default function DemoPage() {
                   Our retail specialist reviews your store requirements and confirms your access details via WhatsApp and email.
                 </p>
               </div>
-              <div className="pt-6 mt-6 border-t border-gray-100 flex items-center justify-between text-xs text-gray-600 font-medium">
+              <div className="pt-6 mt-6 flex flex-wrap items-center justify-between gap-1 text-xs text-gray-600 font-medium">
                 <span>Confirmation: Within 24h</span>
-                <span className="text-emerald-700 font-semibold">✓ Direct Review</span>
+                <span className="text-emerald-700 font-semibold">Direct Review</span>
               </div>
             </motion.div>
 
             {/* Step 2 */}
             <motion.div 
               whileHover={{ y: -6 }}
-              className="bg-white rounded-3xl p-8 sm:p-9 shadow-md hover:shadow-xl border border-black/5 flex flex-col justify-between transition-all duration-300"
+              className="bg-white rounded-3xl p-6 md:p-5 lg:p-9 shadow-md hover:shadow-xl border border-black/5 flex flex-col justify-between transition-all duration-300"
             >
               <div>
                 <div className="flex items-center justify-between mb-6">
-                  <div className="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-100/80 flex items-center justify-center text-emerald-700 shadow-2xs">
-                    <Tv size={22} />
-                  </div>
                   <span className="text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-gray-100 text-gray-700">
                     STEP 02
                   </span>
@@ -193,22 +144,19 @@ export default function DemoPage() {
                   A tailored session pre-loaded with your chosen modules — boutique billing, inventory matrix, CRM, or virtual try-on.
                 </p>
               </div>
-              <div className="pt-6 mt-6 border-t border-gray-100 flex items-center justify-between text-xs text-gray-600 font-medium">
+              <div className="pt-6 mt-6 flex flex-wrap items-center justify-between gap-1 text-xs text-gray-600 font-medium">
                 <span>Format: 1-on-1 Session</span>
-                <span className="text-emerald-700 font-semibold">✓ Pre-Configured</span>
+                <span className="text-emerald-700 font-semibold">Pre-Configured</span>
               </div>
             </motion.div>
 
             {/* Step 3 */}
             <motion.div 
               whileHover={{ y: -6 }}
-              className="bg-white rounded-3xl p-8 sm:p-9 shadow-md hover:shadow-xl border border-black/5 flex flex-col justify-between transition-all duration-300"
+              className="bg-white rounded-3xl p-6 md:p-5 lg:p-9 shadow-md hover:shadow-xl border border-black/5 flex flex-col justify-between transition-all duration-300"
             >
               <div>
                 <div className="flex items-center justify-between mb-6">
-                  <div className="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-100/80 flex items-center justify-center text-amber-700 shadow-2xs">
-                    <Rocket size={22} />
-                  </div>
                   <span className="text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-gray-100 text-gray-700">
                     STEP 03
                   </span>
@@ -220,9 +168,9 @@ export default function DemoPage() {
                   We assist you with importing your SKUs, customer records, and barcode templates so you can launch with zero downtime.
                 </p>
               </div>
-              <div className="pt-6 mt-6 border-t border-gray-100 flex items-center justify-between text-xs text-gray-600 font-medium">
+              <div className="pt-6 mt-6 flex flex-wrap items-center justify-between gap-1 text-xs text-gray-600 font-medium">
                 <span>Setup: Complimentary</span>
-                <span className="text-emerald-700 font-semibold">✓ White-Glove</span>
+                <span className="text-emerald-700 font-semibold">White-Glove</span>
               </div>
             </motion.div>
 
@@ -234,7 +182,7 @@ export default function DemoPage() {
       {/* ============================================================== */}
       {/* 05 - PREFER TO START RIGHT AWAY CTA STRIP                      */}
       {/* ============================================================== */}
-      <section className="py-20 sm:py-28 bg-[#071F13] text-white px-4 sm:px-6 relative overflow-hidden text-center">
+      <section className="py-14 sm:py-18 bg-[#071F13] text-white px-4 sm:px-6 relative overflow-hidden text-center">
         <BrandPatternAtelier mode="dark" opacity={0.06} size={320} />
         
         <div className="max-w-4xl mx-auto relative z-10">

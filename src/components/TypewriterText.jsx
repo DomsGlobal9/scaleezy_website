@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
+import useTypedWord from './useTypedWord';
 
 export default function TypewriterText({
   words = [],
@@ -12,77 +13,27 @@ export default function TypewriterText({
   showCursor = true,
   loop = true
 }) {
-  const reduceMotion = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-  const [wordIndex, setWordIndex] = useState(0);
-  // Pre-fill with the first word so initial render has zero layout shift
-  const [currentText, setCurrentText] = useState(() => (words && words.length > 0 ? words[0] : ''));
-  const [phase, setPhase] = useState('pausing_full');
+  const { ref, text, rest } = useTypedWord({ words, typingSpeed, deletingSpeed, pauseDuration, pauseEmptyDuration, loop });
 
-  useEffect(() => {
-    if (!words || words.length === 0 || reduceMotion) return;
+  const cursor = showCursor && (
+    <span className="relative" aria-hidden="true">
+      <span className={`absolute left-0 top-1/2 -translate-y-1/2 ml-0.5 leading-none select-none ${cursorClassName}`}>
+        {cursorChar}
+      </span>
+    </span>
+  );
 
-    const currentWord = words[wordIndex % words.length] || '';
-
-    if (phase === 'pausing_full') {
-      if (!loop && wordIndex === words.length - 1) return;
-      const timer = setTimeout(() => {
-        setPhase('deleting');
-      }, pauseDuration);
-      return () => clearTimeout(timer);
-    }
-
-    if (phase === 'deleting') {
-      if (currentText.length > 0) {
-        const timer = setTimeout(() => {
-          setCurrentText(prev => prev.slice(0, -1));
-        }, deletingSpeed);
-        return () => clearTimeout(timer);
-      } else {
-        const timer = setTimeout(() => {
-          setPhase('pausing_empty');
-        }, 40);
-        return () => clearTimeout(timer);
-      }
-    }
-
-    if (phase === 'pausing_empty') {
-      const timer = setTimeout(() => {
-        setWordIndex(prev => (prev + 1) % words.length);
-        setPhase('typing');
-      }, pauseEmptyDuration);
-      return () => clearTimeout(timer);
-    }
-
-    if (phase === 'typing') {
-      if (currentText.length < currentWord.length) {
-        const timer = setTimeout(() => {
-          setCurrentText(currentWord.slice(0, currentText.length + 1));
-        }, typingSpeed);
-        return () => clearTimeout(timer);
-      } else {
-        const timer = setTimeout(() => {
-          setPhase('pausing_full');
-        }, 40);
-        return () => clearTimeout(timer);
-      }
-    }
-  }, [currentText, phase, wordIndex, words, typingSpeed, deletingSpeed, pauseDuration, pauseEmptyDuration, loop, reduceMotion]);
-
-  const isBlinking = phase === 'pausing_full' || phase === 'pausing_empty';
-
+  // All phrases share one grid cell, so the box keeps the size of the longest and nothing around it moves
   return (
-    <span className={`inline-flex items-baseline ${className}`}>
-      <span>{currentText || '\u00A0'}</span>
-      {showCursor && (
-        <span
-          className={`inline-block ml-0.5 select-none transition-opacity ${cursorClassName} ${
-            isBlinking ? 'animate-pulse' : 'opacity-100'
-          }`}
-          aria-hidden="true"
-        >
-          {cursorChar}
+    <span ref={ref} className={`inline-grid max-w-full ${className}`}>
+      {words.map(word => (
+        <span key={word} className="col-start-1 row-start-1 min-w-0 invisible" aria-hidden="true">
+          {word}
         </span>
-      )}
+      ))}
+      <span className="col-start-1 row-start-1 min-w-0">
+        {text}{cursor}<span className="invisible" aria-hidden="true">{rest}</span>
+      </span>
     </span>
   );
 }

@@ -1,23 +1,41 @@
-import React, { Suspense, lazy } from 'react';
+import React, { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import Header from './components/Header';
 import Home from './components/Home';
 import ScrollToTop from './components/ScrollToTop';
 
-const About = lazy(() => import('./components/About'));
-const HowItWorks = lazy(() => import('./components/HowItWorks'));
-const ModulesPage = lazy(() => import('./components/ModulesPage'));
-const ModuleDetailPage = lazy(() => import('./components/ModuleDetailPage'));
-const LoginPage = lazy(() => import('./components/LoginPage'));
-const SolutionsPage = lazy(() => import('./components/SolutionsPage'));
-const DemoPage = lazy(() => import('./components/DemoPage'));
-const BlogsPage = lazy(() => import('./components/BlogsPage'));
-const BlogPost = lazy(() => import('./components/BlogPost'));
-const PrivacyPolicy = lazy(() => import('./components/PrivacyPolicy'));
-const TermsAndConditions = lazy(() => import('./components/TermsAndConditions'));
+// Kept by name so the other pages can be fetched quietly once the first one is ready
+const pages = {};
+const About = lazy(pages.About = () => import('./components/About'));
+const HowItWorks = lazy(pages.HowItWorks = () => import('./components/HowItWorks'));
+const ModulesPage = lazy(pages.ModulesPage = () => import('./components/ModulesPage'));
+const ModuleDetailPage = lazy(pages.ModuleDetailPage = () => import('./components/ModuleDetailPage'));
+const LoginPage = lazy(pages.LoginPage = () => import('./components/LoginPage'));
+const SolutionsPage = lazy(pages.SolutionsPage = () => import('./components/SolutionsPage'));
+const DemoPage = lazy(pages.DemoPage = () => import('./components/DemoPage'));
+const BlogsPage = lazy(pages.BlogsPage = () => import('./components/BlogsPage'));
+const BlogPost = lazy(pages.BlogPost = () => import('./components/BlogPost'));
+const PrivacyPolicy = lazy(pages.PrivacyPolicy = () => import('./components/PrivacyPolicy'));
+const TermsAndConditions = lazy(pages.TermsAndConditions = () => import('./components/TermsAndConditions'));
 
 function App() {
+  // Opening the next page is instant when its code is already here. Fetched one at a time,
+  // only while the browser has nothing better to do, and never on data saver.
+  useEffect(() => {
+    if (navigator.connection?.saveData) return;
+    let stopped = false;
+    const whenIdle = window.requestIdleCallback || (fn => setTimeout(fn, 300));
+    const timer = setTimeout(async () => {
+      for (const load of Object.values(pages)) {
+        await new Promise(resolve => whenIdle(resolve));
+        if (stopped) return;
+        await load().catch(() => {});
+      }
+    }, 4000);
+    return () => { stopped = true; clearTimeout(timer); };
+  }, []);
+
   return (
     <Router>
       <ScrollToTop />

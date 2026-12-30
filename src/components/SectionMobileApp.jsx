@@ -1,7 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Package, ShoppingCart, Users, BarChart2 } from 'lucide-react';
 import { BrandPatternAtelier } from './BrandPattern';
 
 function AppleLogo({ className = "w-7 h-7" }) {
@@ -38,25 +37,21 @@ function GooglePlayColorLogo({ className = "w-6 h-6" }) {
 const featureHighlights = [
   {
     id: 'inventory',
-    icon: Package,
     line1: 'Manage',
     line2: 'Inventory'
   },
   {
     id: 'orders',
-    icon: ShoppingCart,
     line1: 'Track',
     line2: 'Orders'
   },
   {
     id: 'customers',
-    icon: Users,
     line1: 'Connect',
     line2: 'with Customers'
   },
   {
     id: 'insights',
-    icon: BarChart2,
     line1: 'View',
     line2: 'Business Insights'
   }
@@ -64,7 +59,7 @@ const featureHighlights = [
 
 export default function SectionMobileApp() {
   return (
-    <section className="relative bg-[#FAF7EF] text-[#141F18] overflow-hidden border-b border-black/8 pt-14 sm:pt-20 lg:pt-24">
+    <section className="relative bg-[#FAF7EF] text-[#141F18] overflow-hidden border-b border-black/8 pt-10 sm:pt-14 lg:pt-16">
       {/* Subtle Tailoring Pattern in Background */}
       <BrandPatternAtelier opacity={0.10} size={400} vignette={true} />
 
@@ -74,13 +69,13 @@ export default function SectionMobileApp() {
           {/* ============================================================== */}
           {/* LEFT COLUMN: HEADLINE, COPY, STORE CTAS & 4 PILLARS            */}
           {/* ============================================================== */}
-          <div className="lg:col-span-6 pb-8 sm:pb-12 lg:pb-20 pt-2 relative z-20">
+          <div className="lg:col-span-6 pb-8 sm:pb-12 lg:pb-14 pt-2 relative z-20">
             
             {/* Main Two-Line Headline */}
             <motion.h2
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              viewport={{ once: true, margin: "0px 0px 120% 0px" }}
               transition={{ duration: 0.6, delay: 0.08 }}
               className="text-4xl sm:text-5xl md:text-[54px] xl:text-[60px] leading-[1.08] tracking-[-0.025em] mb-6"
             >
@@ -96,7 +91,7 @@ export default function SectionMobileApp() {
             <motion.p
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              viewport={{ once: true, margin: "0px 0px 120% 0px" }}
               transition={{ duration: 0.6, delay: 0.16 }}
               className="text-base sm:text-lg md:text-[19px] text-[#525652] leading-[1.6] font-normal max-w-[510px] mb-8 sm:mb-10"
             >
@@ -107,9 +102,9 @@ export default function SectionMobileApp() {
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              viewport={{ once: true, margin: "0px 0px 120% 0px" }}
               transition={{ duration: 0.6, delay: 0.24 }}
-              className="flex flex-wrap items-center gap-4 sm:gap-5 mb-12 sm:mb-14"
+              className="flex flex-wrap items-center gap-4 sm:gap-5 mb-12 sm:mb-10"
             >
               {/* Primary CTA: Download on the App Store */}
               <Link
@@ -134,7 +129,7 @@ export default function SectionMobileApp() {
               >
                 <GooglePlayColorLogo className="w-6 h-6 shrink-0" />
                 <div className="text-left leading-tight">
-                  <span className="block text-[10px] uppercase tracking-wider font-normal text-white/85">
+                  <span className="block text-[11px] uppercase tracking-wider font-normal text-white/85">
                     GET IT ON
                   </span>
                   <span className="block text-lg sm:text-[20px] font-semibold tracking-tight text-white">
@@ -144,25 +139,21 @@ export default function SectionMobileApp() {
               </Link>
             </motion.div>
 
-            {/* 4 Circular Feature Icon Pillars */}
+            {/* What the phone app does */}
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              viewport={{ once: true, margin: "0px 0px 120% 0px" }}
               transition={{ duration: 0.6, delay: 0.32 }}
-              className="grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-8 max-w-[540px] sm:-ml-4"
+              className="grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-8 max-w-[540px]"
             >
               {featureHighlights.map((item) => {
-                const Icon = item.icon;
                 return (
                   <div
                     key={item.id}
-                    className="flex flex-col items-center text-center group"
+                    className="text-left"
                   >
-                    <div className="w-14 h-14 sm:w-[60px] sm:h-[60px] rounded-full bg-[#EFECE3] border border-[#E2DFD5] flex items-center justify-center text-[#1F2D24] mb-3 transition-all duration-300 group-hover:bg-[#182D21] group-hover:text-white group-hover:scale-105 shadow-2xs">
-                      <Icon className="w-5 h-5 sm:w-[22px] sm:h-[22px] stroke-[1.75]" />
-                    </div>
-                    <span className="text-xs sm:text-[13.5px] font-normal text-[#3B423E] leading-[1.35] whitespace-nowrap">
+                    <span className="text-sm sm:text-base font-semibold text-[#1F2D24] leading-[1.35] whitespace-nowrap">
                       {item.line1}
                       <br />
                       {item.line2}
@@ -185,7 +176,7 @@ export default function SectionMobileApp() {
       <motion.div
         initial={{ opacity: 0, x: 24 }}
         whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: true }}
+        viewport={{ once: true, margin: "0px 0px 120% 0px" }}
         transition={{ duration: 0.7, delay: 0.15 }}
         className="relative lg:absolute lg:bottom-0 lg:right-0 w-full lg:w-[54%] xl:w-[52%] max-w-[820px] ml-auto z-10"
       >

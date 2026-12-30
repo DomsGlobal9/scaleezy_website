@@ -1,5 +1,4 @@
 import React from 'react';
-import { Sparkles } from 'lucide-react';
 import { BrandPatternAtelier } from './BrandPattern';
 
 // Exactly 3 Core Modules with Scaleezy Content & Images Preserved
@@ -38,14 +37,13 @@ const modularCards = [
 
 export default function SectionStickyScroll() {
   return (
-    <section className="relative w-full pt-16 sm:pt-24 md:pt-32 bg-[var(--color-warm-white)] overflow-hidden">
+    <section className="relative w-full pt-12 sm:pt-16 md:pt-18 bg-[var(--color-warm-white)] overflow-hidden">
       {/* Landing Page Tailoring Background Pattern at 20% Opacity */}
       <BrandPatternAtelier opacity={0.20} size={420} />
       
       {/* Header Content */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 mb-12 sm:mb-16 text-center relative z-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 mb-12 sm:mb-12 text-center relative z-10">
         <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold tracking-widest uppercase text-[var(--color-primary)] mb-4 px-3.5 sm:px-4 py-1.5 rounded-full bg-black/5 border border-black/10">
-          <Sparkles className="w-3.5 h-3.5 text-[var(--color-primary)]" />
           The Modular Core
         </div>
         
@@ -69,7 +67,7 @@ export default function SectionStickyScroll() {
           {modularCards.map((card) => (
             <div
               key={card.id}
-              className="group relative h-[460px] sm:h-[540px] lg:h-[620px] overflow-hidden select-none flex flex-col justify-between p-7 sm:p-10 lg:p-12"
+              className="group relative h-[340px] sm:h-[400px] md:h-[460px] lg:h-[560px] overflow-hidden select-none flex flex-col justify-between p-6 lg:p-12"
             >
               {/* Full-Bleed Background Photography with Lighter Overlay */}
               <img
@@ -77,19 +75,19 @@ export default function SectionStickyScroll() {
                 alt={card.imageAlt}
                 loading="lazy"
                 decoding="async"
-                className="absolute inset-0 w-full h-full object-cover brightness-[0.82] group-hover:brightness-[0.95] group-hover:scale-105 transition-all duration-700 ease-out"
+                className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
               />
 
               {/* Lighter Bottom Gradient for Crisp Text Readability */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-black/10 group-hover:from-black/80 group-hover:via-black/20 transition-colors duration-500 pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/20 group-hover:from-black/80 group-hover:via-black/20 transition-colors duration-500 pointer-events-none" />
 
               {/* Bottom-Left Editorial Content Block (Aligned Across All 3 Columns) */}
               <div className="relative z-10 mt-auto min-h-[120px] sm:min-h-[130px] flex flex-col justify-start">
-                <h3 className="font-serif font-normal text-2xl sm:text-3xl lg:text-[34px] text-white tracking-tight leading-snug mb-3 group-hover:text-[var(--color-accent)] transition-colors duration-300">
+                <h3 className="font-serif font-normal text-2xl sm:text-3xl md:text-2xl lg:text-[34px] text-white tracking-tight leading-snug mb-3 group-hover:text-[var(--color-accent)] transition-colors duration-300">
                   {card.title}
                 </h3>
 
-                <p className="text-sm sm:text-base text-gray-200 leading-relaxed font-normal max-w-md opacity-90 group-hover:opacity-100 transition-opacity duration-300">
+                <p className="text-sm lg:text-base text-gray-200 leading-relaxed font-normal max-w-md opacity-90 group-hover:opacity-100 transition-opacity duration-300">
                   {card.description}
                 </p>
               </div>

@@ -6,7 +6,7 @@ import TypewriterText from './TypewriterText';
 
 export default function Section2() {
   return (
-    <section className="relative py-16 sm:py-24 md:py-32 px-4 sm:px-6 md:px-8 max-w-7xl mx-auto overflow-hidden">
+    <section className="relative py-12 sm:py-16 md:py-18 px-4 sm:px-6 md:px-8 max-w-7xl mx-auto overflow-hidden">
       {/* Scaleezy Atelier Sewing & Tailoring Pattern */}
       <BrandPatternAtelier opacity={0.13} size={360} vignette={true} />
       <MotifDataAnnotation className="top-6 right-6 md:top-10 md:right-10 text-[var(--color-primary)] hidden sm:block" label="PROFILE_MATCH" value="98.4%" />
@@ -16,7 +16,7 @@ export default function Section2() {
           <motion.h2 
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
+            viewport={{ once: true, margin: "0px 0px 120% 0px" }}
             transition={{ duration: 0.8 }}
             className="text-3xl sm:text-4xl md:text-5xl lg:text-[46px] xl:text-[54px] leading-[1.12] tracking-tight text-[var(--color-primary)]"
           >
@@ -32,7 +32,7 @@ export default function Section2() {
             <motion.p
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
+              viewport={{ once: true, margin: "0px 0px 120% 0px" }}
               transition={{ duration: 0.6, delay: 0.2 }}
               className="text-gray-700"
             >
@@ -42,12 +42,12 @@ export default function Section2() {
             <motion.p
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
+              viewport={{ once: true, margin: "0px 0px 120% 0px" }}
               transition={{ duration: 0.6, delay: 0.3 }}
               className="flex flex-wrap items-center gap-2"
             >
               <span className="font-bold text-[var(--color-primary)]">The result:</span>
-              <span className="font-medium text-red-700 bg-red-50 border border-red-200/80 px-3 py-0.5 rounded-full text-sm sm:text-base inline-block">
+              <span className="font-medium text-red-700">
                 <TypewriterText
                   words={[
                     'Dead stock locked in backrooms.',
@@ -67,7 +67,7 @@ export default function Section2() {
             <motion.p
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
+              viewport={{ once: true, margin: "0px 0px 120% 0px" }}
               transition={{ duration: 0.6, delay: 0.4 }}
               className="font-medium text-[var(--color-primary)] pt-1"
             >
@@ -81,13 +81,15 @@ export default function Section2() {
           <motion.div 
             initial={{ opacity: 0, scale: 0.94, x: 20 }}
             whileInView={{ opacity: 1, scale: 1, x: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: true, margin: "0px 0px 120% 0px" }}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
             className="w-full flex items-center justify-center lg:justify-end"
           >
             <img 
-              src="/scaleezy-ecosystem-cycle.png" 
+              src="/scaleezy-ecosystem-cycle.webp" 
               alt="Scaleezy - The Operating System for Apparel Commerce (Source, Manage, Sell, Fulfill, Analyze, Grow)" 
+              width={1024}
+              height={682}
               loading="lazy" 
               decoding="async" 
               className="w-full max-w-[560px] lg:max-w-[620px] xl:max-w-[660px] h-auto object-contain select-none pointer-events-none drop-shadow-sm lg:translate-x-4 xl:translate-x-8" 

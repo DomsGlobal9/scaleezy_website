@@ -1,14 +1,7 @@
 import React, { useMemo } from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { 
-  ArrowRight, 
-  CheckCircle2, 
-  Sparkles, 
-  ChevronRight, 
-  HelpCircle, 
-  ArrowUpRight
-} from 'lucide-react';
+import { ArrowRight, CheckCircle2, ChevronRight, HelpCircle, ArrowUpRight } from 'lucide-react';
 import { MODULES_DATA } from '../data/modulesData';
 import BookingFormCard from './BookingFormCard';
 import Footer from './Footer';
@@ -56,9 +49,9 @@ export default function ModuleDetailPage() {
       <nav aria-label="Module navigation" className="bg-white border-b border-black/10 sticky top-18 sm:top-20 z-40 shadow-xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-4 overflow-x-auto scrollbar-none">
           <div className="flex items-center gap-2 text-xs sm:text-sm font-medium shrink-0 text-black/60">
-            <Link to="/" className="hover:text-[var(--color-primary)] transition-colors">Home</Link>
+            <Link to="/" className="py-1.5 hover:text-[var(--color-primary)] transition-colors">Home</Link>
             <ChevronRight size={14} />
-            <Link to="/modules" className="hover:text-[var(--color-primary)] transition-colors">Modules</Link>
+            <Link to="/modules" className="py-1.5 hover:text-[var(--color-primary)] transition-colors">Modules</Link>
             <ChevronRight size={14} />
             <span className="text-[var(--color-primary)] font-semibold">{moduleData.name}</span>
           </div>
@@ -80,7 +73,7 @@ export default function ModuleDetailPage() {
                 >
                   <span>{m.name}</span>
                   {!m.isLive ? (
-                    <span className="text-[9px] uppercase font-bold tracking-wider px-1 py-0.5 rounded bg-amber-400 text-black leading-none">
+                    <span className="text-[11px] uppercase font-bold tracking-wider px-1 py-0.5 rounded bg-amber-400 text-black leading-none">
                       Soon
                     </span>
                   ) : (
@@ -97,7 +90,7 @@ export default function ModuleDetailPage() {
       <section 
         data-chapter-bg="var(--color-primary)" 
         data-chapter-ink="light"
-        className="relative bg-[var(--color-primary)] text-[var(--color-paper)] py-16 sm:py-24 md:py-32 px-4 sm:px-6 overflow-hidden"
+        className="relative bg-[var(--color-primary)] text-[var(--color-paper)] py-12 sm:py-16 md:py-18 px-4 sm:px-6 overflow-hidden"
       >
         <MotifCommerceThread className="absolute -top-20 -right-20 w-[120%] opacity-10 pointer-events-none" />
         
@@ -112,10 +105,9 @@ export default function ModuleDetailPage() {
                 transition={{ duration: 0.5 }}
                 className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 text-[var(--color-accent)] text-xs font-semibold tracking-wider uppercase mb-5 border border-white/15"
               >
-                <Sparkles size={13} />
                 <span>{moduleData.badge} • Scaleezy Module</span>
                 {!moduleData.isLive && (
-                  <span className="ml-1.5 px-2 py-0.5 rounded-full bg-amber-400 text-black text-[10px] font-bold tracking-wider uppercase leading-none">
+                  <span className="ml-1.5 px-2 py-0.5 rounded-full bg-amber-400 text-black text-[11px] font-bold tracking-wider uppercase leading-none">
                     Coming Soon
                   </span>
                 )}
@@ -171,7 +163,7 @@ export default function ModuleDetailPage() {
                     className="inline-flex items-center gap-2 bg-amber-400 text-black font-bold px-7 sm:px-8 py-3.5 sm:py-4 rounded-full hover:bg-amber-300 hover:scale-105 transition-all duration-300 uppercase tracking-widest text-xs sm:text-sm shadow-xl active:scale-95"
                   >
                     <span>Join Waitlist</span>
-                    <span className="text-[10px] font-bold bg-black text-amber-300 px-2 py-0.5 rounded-full uppercase">Coming Soon</span>
+                    <span className="text-[11px] font-bold bg-black text-amber-300 px-2 py-0.5 rounded-full uppercase">Coming Soon</span>
                   </a>
                 )}
 
@@ -198,7 +190,7 @@ export default function ModuleDetailPage() {
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.7, delay: 0.2 }}
-                className="bg-white/5 border border-white/15 rounded-3xl p-6 sm:p-8 backdrop-blur-md shadow-2xl space-y-6"
+                className="bg-white/5 border border-white/15 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6"
               >
                 <div className="relative aspect-[4/3] rounded-2xl overflow-hidden shadow-inner">
                   <img
@@ -230,8 +222,8 @@ export default function ModuleDetailPage() {
       </section>
 
       {/* 03 - SIMPLE CAPABILITIES & FEATURES */}
-      <section className="py-16 sm:py-24 px-4 sm:px-6 max-w-7xl mx-auto">
-        <div className="text-center max-w-3xl mx-auto mb-14">
+      <section className="py-12 sm:py-16 px-4 sm:px-6 max-w-7xl mx-auto">
+        <div className="text-center max-w-3xl mx-auto mb-10">
           <span className="text-xs font-semibold tracking-widest uppercase text-emerald-800 bg-emerald-50 px-3.5 py-1.5 rounded-full border border-emerald-100 inline-block mb-3">
             Core Features
           </span>
@@ -272,9 +264,9 @@ export default function ModuleDetailPage() {
 
       {/* 04 - STORE WORKFLOW STEP-BY-STEP */}
       {moduleData.workflow && (
-        <section className="py-16 sm:py-24 bg-[var(--color-soft-cream)] border-y border-black/10 px-4 sm:px-6">
+        <section className="py-12 sm:py-16 bg-[var(--color-soft-cream)] border-y border-black/10 px-4 sm:px-6">
           <div className="max-w-6xl mx-auto">
-            <div className="text-center max-w-2xl mx-auto mb-14">
+            <div className="text-center max-w-2xl mx-auto mb-10">
               <span className="text-xs font-semibold tracking-widest uppercase text-[var(--color-primary)] font-mono mb-2 block">
                 Store Workflow
               </span>
@@ -303,7 +295,7 @@ export default function ModuleDetailPage() {
       )}
 
       {/* 05 - HOW IT CONNECTS WITH OTHER SCALEZY MODULES */}
-      <section className="py-16 sm:py-24 px-4 sm:px-6 max-w-6xl mx-auto">
+      <section className="py-12 sm:py-16 px-4 sm:px-6 max-w-6xl mx-auto">
         <div className="bg-[var(--color-primary)] text-white rounded-3xl p-8 sm:p-12 md:p-16">
           <div className="max-w-3xl mb-10">
             <span className="text-xs font-mono font-semibold uppercase tracking-widest text-[var(--color-accent)] mb-2 block">
@@ -319,7 +311,7 @@ export default function ModuleDetailPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
             {moduleData.synergy.map((syn, idx) => (
-              <div key={idx} className="bg-white/10 border border-white/15 p-6 rounded-2xl backdrop-blur-md">
+              <div key={idx} className="bg-white/10 border border-white/15 p-6 rounded-2xl">
                 <div className="text-xs font-mono font-bold text-[var(--color-accent)] uppercase tracking-wider mb-2">
                   Connected to {syn.module}
                 </div>
@@ -336,7 +328,7 @@ export default function ModuleDetailPage() {
             </span>
             <Link
               to="/modules"
-              className="text-xs sm:text-sm font-semibold text-[var(--color-accent)] hover:underline inline-flex items-center gap-1.5"
+              className="text-xs sm:text-sm font-semibold text-[var(--color-accent)] hover:underline inline-flex items-center gap-1.5 py-1.5"
             >
               <span>View Full Modules Overview</span>
               <ArrowRight size={14} />
@@ -347,7 +339,7 @@ export default function ModuleDetailPage() {
 
       {/* 06 - FREQUENTLY ASKED QUESTIONS */}
       {moduleData.faqs && moduleData.faqs.length > 0 && (
-        <section className="py-14 sm:py-20 px-4 sm:px-6 max-w-4xl mx-auto">
+        <section className="py-10 sm:py-14 px-4 sm:px-6 max-w-4xl mx-auto">
           <div className="text-center mb-10">
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-[var(--color-primary)]">
               Frequently Asked Questions
@@ -371,7 +363,7 @@ export default function ModuleDetailPage() {
       )}
 
       {/* 07 - DEDICATED REQUEST ACCESS SECTION (PRE-CONFIGURED FOR THIS MODULE) */}
-      <section id="request-access" className="py-16 sm:py-24 bg-[var(--color-warm-white)] border-t border-black/10 px-4 sm:px-6">
+      <section id="request-access" className="py-12 sm:py-16 bg-[var(--color-warm-white)] border-t border-black/10 px-4 sm:px-6">
         <div className="max-w-3xl mx-auto">
           <div className="text-center mb-8 sm:mb-12">
             <span className="text-xs font-semibold tracking-widest uppercase text-emerald-800 bg-emerald-50 px-3.5 py-1.5 rounded-full border border-emerald-100 inline-block mb-3">
@@ -385,12 +377,9 @@ export default function ModuleDetailPage() {
             </p>
           </div>
 
-          <BookingFormCard 
-            title={`Request Access for ${moduleData.name}`}
-            subtitle={`Dedicated onboarding focused on ${moduleData.name}`}
+          <BookingFormCard
             defaultModule={moduleData.name}
             source="request_access"
-            className="shadow-xl rounded-3xl overflow-hidden border border-black/10"
           />
         </div>
       </section>

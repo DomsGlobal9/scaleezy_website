@@ -111,7 +111,7 @@ const modules = [
     desc: 'Combine data from every Scaleezy module into clear, actionable numbers you can review every Monday morning.',
     capabilities: ['Sell-through rates', 'Top category velocity', 'Staff billing performance', 'Dead-stock aging', 'WhatsApp daily closing report'],
     img: '/analytics-hub.jpg',
-    bg: 'bg-white',
+    bg: 'bg-[#E3EBD8]',
     text: 'text-[var(--color-charcoal)]'
   },
   {
@@ -154,7 +154,7 @@ export default function ModulesPage() {
     <div className="min-h-screen bg-[var(--color-warm-white)] text-[var(--color-charcoal)] pt-20">
       
       {/* HERO */}
-      <section className="relative py-16 sm:py-24 md:py-32 px-4 sm:px-6 flex flex-col justify-center text-center">
+      <section className="relative py-12 sm:py-16 md:py-18 px-4 sm:px-6 flex flex-col justify-center text-center">
         <div className="max-w-5xl mx-auto relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -183,7 +183,7 @@ export default function ModulesPage() {
             />
           </motion.div>
           <p className="text-base sm:text-lg md:text-xl text-gray-700 leading-relaxed max-w-3xl mx-auto mb-10">
-            Every Scaleezy module is designed in simple words and feeds a shared intelligence layer. Click any module below to open it in a separate tab.
+            Every Scaleezy module is designed in simple words and feeds a shared intelligence layer. Choose any module below to open it.
           </p>
 
           {/* Dedicated Module Quick Launch Strip */}
@@ -207,7 +207,7 @@ export default function ModulesPage() {
                   className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-black/5 text-gray-700 border border-black/10 text-xs sm:text-sm font-semibold hover:bg-black/10 transition-all shadow-2xs"
                 >
                   <span>{m.name}</span>
-                  <span className="text-[9px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded bg-amber-400 text-black">Soon</span>
+                  <span className="text-[11px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded bg-amber-400 text-black">Soon</span>
                 </Link>
               )
             ))}
@@ -223,18 +223,18 @@ export default function ModulesPage() {
             <section 
               id={mod.id} 
               key={mod.id} 
-              className={`py-14 sm:py-20 md:py-28 px-4 sm:px-6 ${mod.bg} ${mod.text} border-t border-black/5 relative overflow-hidden`}
+              className={`py-10 sm:py-14 md:py-18 px-4 sm:px-6 ${mod.bg} ${mod.text} border-t border-black/5 relative overflow-hidden`}
             >
               {index % 3 === 0 && <MotifCommerceThread className="absolute inset-0 w-full h-full opacity-5" path="M 0,50 C 50,0 100,100 150,50" />}
-              <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 sm:gap-14 md:gap-16 relative z-10 items-center">
-                <div className={`${index % 2 !== 0 ? 'lg:order-2' : ''}`}>
+              <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-16 relative z-10 items-center">
+                <div className={`${index % 2 !== 0 ? 'md:order-2' : ''}`}>
                   <div className="mb-4 sm:mb-6">
                     <div className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest opacity-80 mb-2">
                       <span>Module {mod.num}</span>
                       <span>•</span>
                       <span>{mod.name}</span>
                       {!mod.isLive && (
-                        <span className="ml-1.5 px-2.5 py-0.5 rounded-full bg-amber-400 text-black text-[10px] font-bold tracking-wider uppercase">
+                        <span className="ml-1.5 px-2.5 py-0.5 rounded-full bg-amber-400 text-black text-[11px] font-bold tracking-wider uppercase">
                           Coming Soon
                         </span>
                       )}
@@ -244,16 +244,16 @@ export default function ModulesPage() {
                         {mod.subtitle}
                       </span>
                     )}
-                    <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-sans font-bold tracking-tight leading-tight text-balance">
+                    <h2 className="text-2xl sm:text-3xl lg:text-5xl font-sans font-bold tracking-tight leading-tight text-balance">
                       {mod.title}
                     </h2>
                   </div>
                   {mod.desc && <p className="text-sm sm:text-base md:text-lg opacity-90 mb-6 sm:mb-8 font-normal leading-relaxed">{mod.desc}</p>}
 
                   {mod.capabilities.length > 0 && (
-                    <div className="mb-8 sm:mb-12">
+                    <div className="mb-6">
                       <h3 className="text-xs sm:text-sm font-bold mb-4 sm:mb-6 uppercase tracking-wider opacity-80">Capabilities</h3>
-                      <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                      <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2 gap-2.5 lg:gap-4">
                         {mod.capabilities.map(cap => (
                           <li key={cap} className="flex items-center gap-2.5 sm:gap-3 text-sm sm:text-base font-medium">
                             <span className={`${isDark ? 'text-[var(--color-accent)]' : 'text-emerald-700'} font-bold`}>✓</span> {cap}
@@ -264,9 +264,9 @@ export default function ModulesPage() {
                   )}
 
                   {mod.comingSoon && mod.comingSoon.length > 0 && (
-                    <div className={`p-4 sm:p-6 ${isDark ? 'bg-white/10 border-white/20' : 'bg-black/5 border-black/10'} border backdrop-blur-sm rounded-2xl mt-6 sm:mt-8`}>
+                    <div className={`p-4 sm:p-6 ${isDark ? 'bg-white/10 border-white/20' : 'bg-black/5 border-black/10'} border rounded-2xl mt-6 sm:mt-8`}>
                       <h3 className={`text-xs sm:text-sm font-bold mb-3 sm:mb-4 uppercase tracking-widest ${isDark ? 'text-[var(--color-accent)]' : 'text-amber-700'}`}>Coming Soon</h3>
-                      <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3 opacity-90">
+                      <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2 gap-2 sm:gap-3 opacity-90">
                         {mod.comingSoon.map(cap => (
                           <li key={cap} className="flex items-center gap-2 sm:gap-3 text-xs sm:text-sm font-medium">
                             <span className={`w-1.5 h-1.5 rounded-full ${isDark ? 'bg-[var(--color-accent)]' : 'bg-amber-600'}`}></span> {cap}
@@ -277,7 +277,7 @@ export default function ModulesPage() {
                   )}
                   
                   {/* Action Buttons: Open App, Dedicated Page & Request Access */}
-                  <div className="flex flex-wrap items-center gap-3 sm:gap-4 mt-8 sm:mt-10">
+                  <div className="flex flex-wrap items-center gap-3 sm:gap-4 mt-6">
                     {mod.isLive ? (
                       <a 
                         href={mod.externalUrl} 
@@ -294,7 +294,7 @@ export default function ModulesPage() {
                         className="inline-flex items-center justify-center bg-amber-400 text-black font-bold px-7 sm:px-8 py-3.5 sm:py-4 rounded-full hover:bg-amber-300 hover:scale-105 transition-all duration-300 uppercase tracking-widest text-xs sm:text-sm shadow-xl hover:shadow-2xl active:scale-95 gap-2"
                       >
                         <span>Join Waitlist</span>
-                        <span className="text-[10px] font-bold bg-black text-amber-300 px-2 py-0.5 rounded-full uppercase">Coming Soon</span>
+                        <span className="text-[11px] font-bold bg-black text-amber-300 px-2 py-0.5 rounded-full uppercase">Coming Soon</span>
                       </Link>
                     )}
 
@@ -319,7 +319,7 @@ export default function ModulesPage() {
                   </div>
                 </div>
                 
-                <div className={`flex items-center justify-center ${index % 2 !== 0 ? 'lg:order-1' : ''}`}>
+                <div className={`flex items-center justify-center ${index % 2 !== 0 ? 'md:order-1' : ''}`}>
                   {mod.img ? (
                     <div className="w-full aspect-[4/3] bg-black/10 overflow-hidden rounded-2xl sm:rounded-3xl relative shadow-2xl group">
                       <img src={mod.img} alt={mod.title} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover group-hover:scale-103 transition-transform duration-500" />
@@ -329,13 +329,12 @@ export default function ModulesPage() {
                             href={mod.externalUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 bg-black/50 backdrop-blur-md px-3.5 py-1.5 rounded-full hover:bg-black/75 transition-colors"
+                            className="text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 bg-black/50 px-3.5 py-1.5 rounded-full hover:bg-black/75 transition-colors"
                           >
                             <span>Open {mod.name} ↗</span>
                           </a>
                         ) : (
-                          <div className="text-white text-xs sm:text-sm font-semibold flex items-center gap-2 bg-black/60 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-amber-400/30">
-                            <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
+                          <div className="text-white text-xs sm:text-sm font-semibold flex items-center gap-2 bg-black/60 px-3.5 py-1.5 rounded-full border border-amber-400/30">
                             <span className="text-amber-300 font-bold uppercase text-[11px] tracking-wider">Coming Soon</span>
                           </div>
                         )}
@@ -354,9 +353,9 @@ export default function ModulesPage() {
       </div>
 
       {/* FINAL MODULE SECTION */}
-      <section className="py-16 sm:py-24 md:py-36 bg-[var(--color-primary)] text-white text-center px-4 sm:px-6">
+      <section className="py-12 sm:py-16 md:py-20 bg-[var(--color-primary)] text-white text-center px-4 sm:px-6">
         <div className="max-w-7xl mx-auto">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl mb-8 sm:mb-12 md:mb-16 leading-[1.08] tracking-tight text-balance">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl mb-8 sm:mb-12 md:mb-12 leading-[1.08] tracking-tight text-balance">
             <span className="font-serif italic font-normal text-3xl sm:text-4xl md:text-5xl lg:text-6xl block mb-1 text-[var(--color-accent)]">
               Cross-system synergy,
             </span>
@@ -365,28 +364,28 @@ export default function ModulesPage() {
             </span>
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-            <Link to="/modules/crm" className="px-4 py-6 sm:px-5 sm:py-8 rounded-3xl bg-white/5 backdrop-blur-md border border-white/15 shadow-xl hover:border-white/30 hover:bg-white/10 transition-all flex flex-col items-center justify-center group">
+            <Link to="/modules/crm" className="px-4 py-6 sm:px-5 sm:py-8 rounded-3xl bg-white/5 border border-white/15 shadow-xl hover:border-white/30 hover:bg-white/10 transition-all flex flex-col items-center justify-center group">
               <div className="text-[var(--color-accent)] font-mono font-bold mb-2 uppercase text-xs tracking-widest flex items-center gap-1">
                 <span>CRM informs</span>
                 <span className="opacity-60 group-hover:opacity-100">→</span>
               </div>
               <div className="text-lg sm:text-xl font-bold tracking-tight">Marketing</div>
             </Link>
-            <Link to="/modules/inventory" className="px-4 py-6 sm:px-5 sm:py-8 rounded-3xl bg-white/5 backdrop-blur-md border border-white/15 shadow-xl hover:border-white/30 hover:bg-white/10 transition-all flex flex-col items-center justify-center group">
+            <Link to="/modules/inventory" className="px-4 py-6 sm:px-5 sm:py-8 rounded-3xl bg-white/5 border border-white/15 shadow-xl hover:border-white/30 hover:bg-white/10 transition-all flex flex-col items-center justify-center group">
               <div className="text-[var(--color-accent)] font-mono font-bold mb-2 uppercase text-xs tracking-widest flex items-center gap-1">
                 <span>Inventory informs</span>
                 <span className="opacity-60 group-hover:opacity-100">→</span>
               </div>
               <div className="text-lg sm:text-xl font-bold tracking-tight">POS</div>
             </Link>
-            <Link to="/modules/tryon2buy" className="px-4 py-6 sm:px-5 sm:py-8 rounded-3xl bg-white/5 backdrop-blur-md border border-white/15 shadow-xl hover:border-white/30 hover:bg-white/10 transition-all flex flex-col items-center justify-center group">
+            <Link to="/modules/tryon2buy" className="px-4 py-6 sm:px-5 sm:py-8 rounded-3xl bg-white/5 border border-white/15 shadow-xl hover:border-white/30 hover:bg-white/10 transition-all flex flex-col items-center justify-center group">
               <div className="text-[var(--color-accent)] font-mono font-bold mb-2 uppercase text-xs tracking-widest flex items-center gap-1">
                 <span>Tryon2buy informs</span>
                 <span className="opacity-60 group-hover:opacity-100">→</span>
               </div>
               <div className="text-lg sm:text-xl font-bold tracking-tight">Recommendations</div>
             </Link>
-            <Link to="/modules/billing-desk" className="px-4 py-6 sm:px-5 sm:py-8 rounded-3xl bg-white/5 backdrop-blur-md border border-white/15 shadow-xl hover:border-white/30 hover:bg-white/10 transition-all flex flex-col items-center justify-center group">
+            <Link to="/modules/billing-desk" className="px-4 py-6 sm:px-5 sm:py-8 rounded-3xl bg-white/5 border border-white/15 shadow-xl hover:border-white/30 hover:bg-white/10 transition-all flex flex-col items-center justify-center group">
               <div className="text-[var(--color-accent)] font-mono font-bold mb-2 uppercase text-xs tracking-widest flex items-center gap-1">
                 <span>Billing Desk informs</span>
                 <span className="opacity-60 group-hover:opacity-100">→</span>

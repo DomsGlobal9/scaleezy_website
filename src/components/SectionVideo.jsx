@@ -26,7 +26,7 @@ export default function SectionVideo() {
   }, []);
 
   return (
-    <section className="py-16 sm:py-24 md:py-32 bg-[var(--color-warm-white)] relative overflow-hidden flex flex-col items-center justify-center">
+    <section className="py-12 sm:py-16 md:py-18 bg-[var(--color-warm-white)] relative overflow-hidden flex flex-col items-center justify-center">
       {/* Scaleezy Atelier Sewing & Tailoring Background Pattern */}
       <BrandPatternAtelier opacity={0.14} size={360} vignette={true} />
 
@@ -38,7 +38,7 @@ export default function SectionVideo() {
       <div className="absolute inset-0 bg-radial from-white/60 via-transparent to-transparent pointer-events-none" />
 
       {/* Section Header */}
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 relative z-10 text-center mb-8 sm:mb-12 md:mb-16">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 relative z-10 text-center mb-8 sm:mb-12 md:mb-12">
         <span className="text-xs sm:text-sm font-semibold tracking-widest text-[var(--color-primary)] uppercase bg-white/80 px-4 py-1.5 rounded-full border border-black/10 shadow-sm inline-block mb-4">
           Experience The Platform
         </span>

@@ -228,12 +228,11 @@ export function BrandPatternAtelier({
 
   return (
     <div 
-      className={`absolute inset-0 w-full h-full pointer-events-none select-none z-0 ${
-        isDark ? 'invert mix-blend-screen' : 'mix-blend-multiply'
-      } ${className}`}
+      className={`absolute inset-0 w-full h-full pointer-events-none select-none z-0 ${className}`}
       style={{
         opacity,
-        backgroundImage: "url('/assets/tailoring-pattern.png')",
+        // Drawn as see-through ink, so it needs no blending while the page scrolls
+        backgroundImage: `url('/assets/tailoring-ink${isDark ? '-light' : ''}.webp')`,
         backgroundRepeat: 'repeat',
         backgroundSize: bgSize,
         ...(vignette ? {

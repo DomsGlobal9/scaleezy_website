@@ -1,15 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { 
-  Search, 
-  Clock, 
-  ArrowRight, 
-  Sparkles, 
-  BookOpen, 
-  TrendingUp, 
-  CheckCircle2, 
-  X 
-} from 'lucide-react';
+import { Search, Clock, ArrowRight, TrendingUp, CheckCircle2, X } from 'lucide-react';
 import TypingHeading from './TypingHeading';
 import Footer from './Footer';
 import usePageMeta from './usePageMeta';
@@ -133,11 +124,10 @@ export default function BlogsPage() {
     <div className="min-h-screen bg-[var(--color-warm-white)] text-[var(--color-charcoal)] pt-20 flex flex-col">
       <main className="flex-grow">
         {/* HERO SECTION */}
-        <section className="relative py-12 sm:py-16 md:py-24 px-4 sm:px-6 max-w-7xl mx-auto">
+        <section className="relative py-12 sm:py-12 md:py-16 px-4 sm:px-6 max-w-7xl mx-auto">
           <div className="mb-8 sm:mb-12">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[var(--color-primary)]/10 text-[var(--color-primary)] text-xs font-bold uppercase tracking-widest mb-4 sm:mb-6">
-              <Sparkles size={14} className="text-emerald-700" />
-              <span>06 — SCALEEZY JOURNAL & RESEARCH</span>
+              <span>SCALEEZY JOURNAL & RESEARCH</span>
             </div>
 
             <TypingHeading
@@ -243,7 +233,7 @@ export default function BlogsPage() {
 
           {/* SPOTLIGHT FEATURED STORY (When in Default View) */}
           {featuredPost && (
-            <div className="mb-14 sm:mb-16">
+            <div className="mb-10 sm:mb-12">
               <Link
                 to={`/blog/${featuredPost.slug.replace(/^\/?blog\/?/, '')}`}
                 className="group block"
@@ -259,13 +249,12 @@ export default function BlogsPage() {
                       className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700 ease-out"
                     />
                     <div className="absolute top-4 left-4">
-                      <span className="backdrop-blur-md bg-black/60 text-white border border-white/25 text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider flex items-center gap-1.5 shadow-md">
-                        <Sparkles size={13} className="text-[var(--color-accent)]" />
-                        Featured Analysis
+                      <span className="bg-black/60 text-white border border-white/25 text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider flex items-center gap-1.5 shadow-md">
+                        Featured<span className="max-sm:hidden">Analysis</span>
                       </span>
                     </div>
                     <div className="absolute top-4 right-4">
-                      <span className="backdrop-blur-md bg-white/90 text-[var(--color-charcoal)] text-xs font-bold px-3 py-1.5 rounded-full shadow-md flex items-center gap-1">
+                      <span className="bg-white/90 text-[var(--color-charcoal)] text-xs font-bold px-3 py-1.5 rounded-full shadow-md flex items-center gap-1">
                         <Clock size={13} />
                         {calculateReadingTime(featuredPost.content, featuredPost.excerpt)}
                       </span>
@@ -322,30 +311,30 @@ export default function BlogsPage() {
 
           {/* MAIN ARTICLES GRID */}
           {gridPosts.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 lg:gap-8">
               {gridPosts.map((post) => (
                 <Link
                   to={`/blog/${post.slug.replace(/^\/?blog\/?/, '')}`}
                   key={post.id}
                   className="group cursor-pointer flex flex-col h-full"
                 >
-                  <article className="flex flex-col h-full bg-white rounded-2xl overflow-hidden border border-black/8 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300">
-                    {/* Card Thumbnail */}
-                    <div className="aspect-[16/10] overflow-hidden relative bg-gray-100">
+                  <article className="flex max-sm:items-center sm:flex-col h-full bg-white rounded-2xl overflow-hidden border border-black/8 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300">
+                    {/* Card Thumbnail: a small picture beside the title on phones */}
+                    <div className="max-sm:w-28 max-sm:h-28 max-sm:shrink-0 max-sm:m-2.5 max-sm:rounded-xl sm:aspect-[16/10] overflow-hidden relative bg-gray-100">
                       <img
                         src={post.img}
                         alt={post.title}
                         loading="lazy"
                         decoding="async"
-                        className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                        className="w-full h-full object-cover object-left-top sm:object-top transition-transform duration-700 group-hover:scale-105"
                       />
-                      <div className="absolute top-3 left-3">
-                        <span className="backdrop-blur-md bg-black/60 text-white border border-white/20 text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-sm">
+                      <div className="max-sm:hidden absolute top-3 left-3">
+                        <span className="bg-black/60 text-white border border-white/20 text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-sm">
                           {post.category}
                         </span>
                       </div>
-                      <div className="absolute top-3 right-3">
-                        <span className="backdrop-blur-md bg-white/90 text-[var(--color-charcoal)] text-[11px] font-bold px-2.5 py-1 rounded-full shadow-sm flex items-center gap-1">
+                      <div className="max-sm:hidden absolute top-3 right-3">
+                        <span className="bg-white/90 text-[var(--color-charcoal)] text-[11px] font-bold px-2.5 py-1 rounded-full shadow-sm flex items-center gap-1">
                           <Clock size={12} />
                           {calculateReadingTime(post.content, post.excerpt)}
                         </span>
@@ -353,25 +342,25 @@ export default function BlogsPage() {
                     </div>
 
                     {/* Card Body */}
-                    <div className="p-5 sm:p-6 flex flex-col flex-grow justify-between">
+                    <div className="py-3 pr-3 pl-1 sm:p-6 flex flex-col flex-grow justify-between min-w-0">
                       <div>
-                        <div className="flex items-center gap-2 text-xs text-gray-500 font-medium mb-2.5">
+                        <div className="flex items-center gap-2 text-xs text-gray-500 font-medium mb-1.5 sm:mb-2.5">
                           <span>{post.date}</span>
                           <span className="w-1 h-1 rounded-full bg-gray-300"></span>
                           <span className="text-emerald-700 font-semibold">{FUNNEL_STAGES[post.funnelStage]?.label || 'Guide'}</span>
                         </div>
 
-                        <h3 className="text-lg sm:text-xl font-bold text-[var(--color-primary)] group-hover:text-emerald-700 transition-colors leading-snug line-clamp-2 mb-3">
+                        <h3 className="text-base sm:text-xl font-bold text-[var(--color-primary)] group-hover:text-emerald-700 transition-colors leading-snug line-clamp-3 sm:line-clamp-2 sm:mb-3">
                           {post.title}
                         </h3>
 
-                        <p className="text-sm text-gray-600 line-clamp-3 leading-relaxed mb-6 font-normal">
+                        <p className="max-sm:hidden text-sm text-gray-600 line-clamp-3 leading-relaxed mb-6 font-normal">
                           {post.excerpt}
                         </p>
                       </div>
 
                       {/* Card Footer */}
-                      <div className="pt-4 border-t border-black/6 flex items-center justify-between mt-auto">
+                      <div className="max-sm:hidden pt-4 border-t border-black/6 flex items-center justify-between mt-auto">
                         <span className="text-xs text-gray-500 font-medium">Scaleezy Research</span>
                         <div className="text-xs sm:text-sm font-semibold tracking-wider uppercase text-[var(--color-primary)] group-hover:text-emerald-700 transition-colors inline-flex items-center gap-1.5">
                           <span>Read Article</span>
@@ -385,7 +374,7 @@ export default function BlogsPage() {
             </div>
           ) : (
             /* EMPTY SEARCH / FILTER STATE */
-            <div className="py-16 sm:py-20 text-center max-w-md mx-auto">
+            <div className="py-12 sm:py-14 text-center max-w-md mx-auto">
               <div className="w-16 h-16 rounded-full bg-gray-100 text-gray-400 flex items-center justify-center mx-auto mb-4">
                 <Search size={28} />
               </div>
@@ -407,7 +396,7 @@ export default function BlogsPage() {
           )}
 
           {/* NEWSLETTER / PLAYBOOK STRIP */}
-          <div className="relative overflow-hidden rounded-3xl bg-[var(--color-primary)] text-white p-8 sm:p-12 md:p-16 my-16 sm:my-20 shadow-2xl">
+          <div className="relative overflow-hidden rounded-3xl bg-[var(--color-primary)] text-white p-8 sm:p-12 md:p-16 my-12 sm:my-14 shadow-2xl">
             <MotifCommerceThread
               className="absolute inset-0 w-full h-full opacity-10 text-[var(--color-accent)] z-0 pointer-events-none"
               path="M 0,40 C 60,0 120,80 180,40"
@@ -428,7 +417,7 @@ export default function BlogsPage() {
 
               <div className="lg:col-span-5">
                 {emailSubscribed ? (
-                  <div className="p-5 rounded-2xl bg-white/10 border border-white/20 backdrop-blur-md flex items-center gap-3 text-sm text-white">
+                  <div className="p-5 rounded-2xl bg-white/10 border border-white/20 flex items-center gap-3 text-sm text-white">
                     <CheckCircle2 size={24} className="text-[var(--color-accent)] shrink-0" />
                     <div>
                       <span className="font-bold block">You're subscribed!</span>

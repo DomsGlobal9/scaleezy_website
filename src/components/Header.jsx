@@ -31,10 +31,10 @@ export default function Header() {
     if (isMobileMenuOpen) {
       document.body.style.overflow = 'hidden';
     } else {
-      document.body.style.overflow = 'unset';
+      document.body.style.overflow = '';
     }
     return () => {
-      document.body.style.overflow = 'unset';
+      document.body.style.overflow = '';
     };
   }, [isMobileMenuOpen]);
 
@@ -122,10 +122,10 @@ export default function Header() {
           <motion.div
             id="mobile-menu"
             initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'calc(100vh - 4.5rem)' }}
+            animate={{ opacity: 1, height: 'calc(100dvh - 100%)' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3, ease: 'easeInOut' }}
-            className="lg:hidden fixed top-18 sm:top-20 left-0 right-0 w-full bg-[var(--color-warm-white)] border-b border-black/10 shadow-2xl flex flex-col justify-between py-6 px-6 overflow-y-auto"
+            className="lg:hidden absolute top-full left-0 right-0 w-full bg-[var(--color-warm-white)] border-b border-black/10 shadow-2xl flex flex-col justify-between py-6 px-6 overflow-y-auto"
           >
             <nav aria-label="Mobile" className="flex flex-col space-y-1">
               {[

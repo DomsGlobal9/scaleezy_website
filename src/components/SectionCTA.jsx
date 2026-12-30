@@ -24,9 +24,7 @@ export default function SectionCTA() {
         </p>
         
         <div className="max-w-2xl mx-auto">
-          <BookingFormCard 
-            title="Request Access"
-            subtitle="Fill in your boutique details below to request platform access"
+          <BookingFormCard
             source="request_access"
           />
         </div>

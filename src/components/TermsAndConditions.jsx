@@ -1,15 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { 
-  FileText, 
-  CheckCircle2, 
-  AlertCircle, 
-  CreditCard, 
-  HelpCircle, 
-  Scale, 
-  ArrowLeft 
-} from 'lucide-react';
+import { CheckCircle2, ArrowLeft } from 'lucide-react';
 import { BrandPatternAtelier } from './BrandPattern';
 import Footer from './Footer';
 import usePageMeta from './usePageMeta';
@@ -26,7 +18,6 @@ export default function TermsAndConditions() {
     {
       id: "agreement",
       title: "1. Agreement to Terms",
-      icon: <FileText className="w-5 h-5 text-[var(--color-accent)]" />,
       content: `These Terms and Conditions ("Terms") constitute a legally binding agreement between DOMS Global / Scaleezy ("Scaleezy," "Company," "we," or "us") and the business entity, boutique owner, or individual ("Customer," "you," or "Tenant") accessing or using our software-as-a-service (SaaS) platform, APIs, and websites.
 
 By accessing scaleezy.com, creating a workspace, or using any Scaleezy module (Inventory, Boutique, POS, CRM, Tryon2buy, Marketing, Analytics, Billing Desk, Logistics), you agree to be bound by these Terms.`
@@ -34,7 +25,6 @@ By accessing scaleezy.com, creating a workspace, or using any Scaleezy module (I
     {
       id: "platform-license",
       title: "2. Platform License & Multi-Tenant Workspaces",
-      icon: <CheckCircle2 className="w-5 h-5 text-[var(--color-accent)]" />,
       content: `Subject to compliance with these Terms and payment of applicable fees:
 
 • License Grant: Scaleezy grants you a non-exclusive, non-transferable, revocable license to access and operate your dedicated tenant workspace during your active subscription term.
@@ -44,14 +34,12 @@ By accessing scaleezy.com, creating a workspace, or using any Scaleezy module (I
     {
       id: "data-ownership",
       title: "3. Proprietary Rights & Customer Data Ownership",
-      icon: <Scale className="w-5 h-5 text-[var(--color-accent)]" />,
       content: `• Your Customer Data: You retain 100% full legal ownership, title, and intellectual property rights in all product catalogs, SKU lists, customer directories, invoices, design photos, and transactional data you upload into Scaleezy.
 • Scaleezy Platform IP: All source code, algorithmic workflows, UI designs, AI neural try-on models, trademarks, logos, and system documentation remain the sole and exclusive intellectual property of Scaleezy and its licensors.`
     },
     {
       id: "acceptable-use",
       title: "4. Acceptable Use Policy",
-      icon: <AlertCircle className="w-5 h-5 text-[var(--color-accent)]" />,
       content: `You agree NOT to:
 • Reverse engineer, decompile, or copy Scaleezy's architecture, APIs, or source algorithms.
 • Use the platform to sell counterfeit garments, stolen goods, or prohibited contraband.
@@ -61,7 +49,6 @@ By accessing scaleezy.com, creating a workspace, or using any Scaleezy module (I
     {
       id: "billing",
       title: "5. Subscriptions, Invoicing & Cancellations",
-      icon: <CreditCard className="w-5 h-5 text-[var(--color-accent)]" />,
       content: `• Billing Cycle: Scaleezy services are billed on a monthly or annual subscription basis according to the tier selected (e.g., Starter, Growth, Enterprise).
 • Module Activation: Modules marked as active are billed upon workspace activation. Modules marked as "Coming Soon" do not incur subscription fees until commercially launched.
 • Automatic Renewals: Subscriptions renew automatically unless cancelled prior to the renewal date.
@@ -70,7 +57,6 @@ By accessing scaleezy.com, creating a workspace, or using any Scaleezy module (I
     {
       id: "uptime",
       title: "6. Service Availability & Maintenance",
-      icon: <HelpCircle className="w-5 h-5 text-[var(--color-accent)]" />,
       content: `• Service Availability: Scaleezy strives to maintain a 99.9% uptime target across our core billing, POS, and inventory endpoints.
 • Scheduled Maintenance: Routine platform upgrades are performed during low-traffic overnight windows with advance in-app notification.
 • Offline Resilience: The Scaleezy Boutique POS module incorporates local caching to permit continuous counter billing during intermittent internet outages.`
@@ -78,7 +64,6 @@ By accessing scaleezy.com, creating a workspace, or using any Scaleezy module (I
     {
       id: "liability",
       title: "7. Limitation of Liability",
-      icon: <Scale className="w-5 h-5 text-[var(--color-accent)]" />,
       content: `To the maximum extent permitted by applicable law, Scaleezy shall not be liable for any indirect, incidental, special, punitive, or consequential damages, including loss of profits, retail sales, or inventory shrinkage resulting from software downtime or carrier delivery delays.
 
 Scaleezy's cumulative liability under any claim arising out of these Terms shall not exceed the total fees paid by you to Scaleezy during the three (3) months preceding the event giving rise to liability.`
@@ -86,13 +71,11 @@ Scaleezy's cumulative liability under any claim arising out of these Terms shall
     {
       id: "governing-law",
       title: "8. Governing Law & Dispute Resolution",
-      icon: <Scale className="w-5 h-5 text-[var(--color-accent)]" />,
       content: `These Terms shall be governed by and construed in accordance with the laws of India. Any disputes arising under these Terms shall be subject to the exclusive jurisdiction of the competent courts in India.`
     },
     {
       id: "contact",
       title: "9. Inquiries & Legal Notices",
-      icon: <FileText className="w-5 h-5 text-[var(--color-accent)]" />,
       content: `For legal notices or questions regarding these Terms and Conditions:
 • Email: support@scaleezy.com / domsgloballlp@gmail.com
 • Attention: Legal & Compliance Department, DOMS Global / Scaleezy`
@@ -103,7 +86,7 @@ Scaleezy's cumulative liability under any claim arising out of these Terms shall
     <div className="min-h-screen bg-[var(--color-warm-white)] text-[var(--color-charcoal)] selection:bg-[var(--color-accent)] selection:text-[var(--color-primary)]">
       
       {/* Hero Header */}
-      <section className="relative pt-28 sm:pt-36 pb-16 sm:pb-20 px-4 sm:px-6 bg-gradient-to-b from-[#06180E] via-[#1C421D] to-[#0A2619] text-white overflow-hidden text-center">
+      <section className="relative pt-26 sm:pt-30 pb-12 sm:pb-14 px-4 sm:px-6 bg-gradient-to-b from-[#06180E] via-[#1C421D] to-[#0A2619] text-white overflow-hidden text-center">
         <BrandPatternAtelier mode="dark" opacity={0.08} size={360} />
         
         <div className="max-w-4xl mx-auto relative z-10">
@@ -131,7 +114,7 @@ Scaleezy's cumulative liability under any claim arising out of these Terms shall
       </section>
 
       {/* Main Terms Content */}
-      <section className="max-w-4xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
+      <section className="max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
         <div className="bg-white rounded-3xl p-6 sm:p-10 md:p-12 shadow-sm border border-black/8 space-y-10">
           
           {terms.map((term) => (
@@ -139,14 +122,11 @@ Scaleezy's cumulative liability under any claim arising out of these Terms shall
               key={term.id}
               initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              viewport={{ once: true, margin: "0px 0px 120% 0px" }}
               transition={{ duration: 0.4 }}
               className="space-y-3 pt-6 first:pt-0 border-t first:border-t-0 border-gray-100"
             >
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-[var(--color-primary)] shrink-0">
-                  {term.icon}
-                </div>
                 <h2 className="text-lg sm:text-xl font-bold text-[#14263D] tracking-tight">
                   {term.title}
                 </h2>

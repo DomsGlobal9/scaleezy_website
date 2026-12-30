@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import { useNavigationType } from 'react-router-dom';
 import HeroSection from './HeroSection';
 import Marquee from './Marquee';
 import SectionStickyScroll from './SectionStickyScroll';
@@ -18,11 +19,19 @@ import SectionComparison from './SectionComparison';
 import Footer from './Footer';
 import usePageMeta from './usePageMeta';
 
+let visitedBefore = false;
+
 export default function Home() {
+  // Sections far below the screen are laid out only when they come near, which keeps phones smooth.
+  // Not on Back: returning to the same place needs the real height of everything above it.
+  const navigationType = useNavigationType();
+  const [returning] = useState(navigationType === 'POP' && visitedBefore);
+  useEffect(() => { visitedBefore = true; }, []);
+
   usePageMeta("Scaleezy — The Intelligent Operating System for Apparel Commerce", "Scaleezy is the connected operating system built specifically for boutiques, fashion retailers, and apparel brands.");
   return (
     <div>
-      <main className="pt-20">
+      <main className={`pt-20 ${returning ? '' : 'skip-far-sections'}`}>
         {/* Modern 3D Panoramic Curved Hero Section */}
         <HeroSection />
 

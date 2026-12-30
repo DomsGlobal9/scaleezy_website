@@ -3,13 +3,13 @@ import { BrandPatternWeave, BrandWatermark } from './BrandPattern';
 
 export default function SectionComparison() {
   return (
-    <section className="relative py-16 sm:py-24 md:py-32 bg-[var(--color-charcoal)] text-white overflow-hidden">
+    <section className="relative py-12 sm:py-16 md:py-18 bg-[var(--color-charcoal)] text-white overflow-hidden">
       {/* Scaleezy Brand Pattern Background */}
       <BrandPatternWeave opacity={0.035} color="var(--color-accent)" size={52} />
       <BrandWatermark className="-right-36 -bottom-36 text-white" opacity={0.015} size={700} />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
-        <div className="text-center mb-10 sm:mb-14 md:mb-16">
+        <div className="text-center mb-10 sm:mb-10 md:mb-12">
           <span className="text-xs sm:text-sm font-semibold tracking-widest text-[var(--color-accent)] uppercase bg-white/10 px-4 py-1.5 rounded-full border border-white/10 inline-block mb-4">
             Ecosystem Comparison
           </span>
@@ -28,7 +28,7 @@ export default function SectionComparison() {
           <span>← Swipe table horizontally to compare →</span>
         </div>
 
-        <div className="overflow-x-auto bg-black/30 backdrop-blur-md rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 md:p-8 border border-white/15 shadow-2xl">
+        <div className="overflow-x-auto bg-black/30 rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 md:p-8 border border-white/15 shadow-2xl">
           <table className="w-full min-w-[680px] text-left">
             <thead>
               <tr className="border-b border-white/20">

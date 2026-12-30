@@ -1,17 +1,8 @@
 import { useRef } from 'react';
-import { motion, useScroll, useSpring } from 'framer-motion';
+import { motion, useScroll } from 'framer-motion';
 import { MotifFashionSketch } from './BackgroundMotifs';
 import { BrandPatternMonogram } from './BrandPattern';
-import { 
-  Store, 
-  CheckCircle2, 
-  RefreshCw, 
-  Zap, 
-  Package, 
-  ShoppingBag,
-  UserCheck,
-  ArrowRight
-} from 'lucide-react';
+import { CheckCircle2, ArrowRight } from 'lucide-react';
 
 function InstagramIcon({ className = "w-5 h-5" }) {
   return (
@@ -30,17 +21,11 @@ export default function SectionJourney() {
     offset: ["start center", "end center"]
   });
 
-  const scaleY = useSpring(scrollYProgress, {
-    stiffness: 100,
-    damping: 30,
-    restDelta: 0.001
-  });
-
   return (
     <section 
       ref={containerRef} 
       id="journey"
-      className="relative py-16 sm:py-24 md:py-40 bg-[var(--color-charcoal)] text-white overflow-hidden"
+      className="relative py-12 sm:py-16 md:py-20 bg-[var(--color-charcoal)] text-white overflow-hidden"
     >
       {/* Background Motifs & Ambient Glow */}
       <BrandPatternMonogram opacity={0.025} color="var(--color-accent)" size={80} />
@@ -53,22 +38,21 @@ export default function SectionJourney() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-20 md:mb-36">
+        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14 md:mb-20">
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: true, margin: "0px 0px 120% 0px" }}
             transition={{ duration: 0.6 }}
             className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs sm:text-sm font-semibold tracking-widest uppercase text-[var(--color-accent)] mb-4"
           >
-            <span className="w-2 h-2 rounded-full bg-[var(--color-accent)] animate-pulse"></span>
             The Scaleezy Operational Journey
           </motion.div>
           
           <motion.h2 
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: true, margin: "0px 0px 120% 0px" }}
             transition={{ duration: 0.6, delay: 0.1 }}
             className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl leading-[1.08] tracking-tight text-white text-balance mb-4 sm:mb-6"
           >
@@ -83,7 +67,7 @@ export default function SectionJourney() {
           <motion.p 
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: true, margin: "0px 0px 120% 0px" }}
             transition={{ duration: 0.6, delay: 0.2 }}
             className="text-base sm:text-lg md:text-xl text-gray-300 font-normal leading-relaxed max-w-2xl mx-auto"
           >
@@ -95,23 +79,23 @@ export default function SectionJourney() {
         <div className="relative">
           
           {/* Continuous Vertical Timeline Track */}
-          <div className="absolute top-0 bottom-0 left-4 sm:left-6 md:left-1/2 md:-translate-x-1/2 w-0.5 bg-white/10 z-0">
+          <div className="absolute top-0 bottom-0 left-4 sm:left-6 lg:left-1/2 lg:-translate-x-1/2 w-0.5 bg-white/10 z-0">
             {/* Glowing Active Beam */}
             <motion.div 
-              style={{ scaleY, transformOrigin: 'top' }}
-              className="w-full h-full bg-gradient-to-b from-[var(--color-accent)] via-emerald-400 to-[var(--color-accent)] shadow-[0_0_12px_rgba(184,212,50,0.8)]"
+              style={{ scaleY: scrollYProgress, transformOrigin: 'top' }}
+              className="w-full h-full bg-gradient-to-b from-[var(--color-accent)] via-emerald-400 to-[var(--color-accent)] "
             />
           </div>
 
-          <div className="space-y-16 sm:space-y-24 md:space-y-36">
+          <div className="space-y-12 sm:space-y-16 md:space-y-20">
             
             {/* ============================================================== */}
             {/* MILESTONE 01: Intelligent Procurement (Text Left, Card Right) */}
             {/* ============================================================== */}
-            <div className="relative grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-24 items-center pl-10 sm:pl-16 md:pl-0">
+            <div className="relative grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-24 items-center pl-10 sm:pl-16 lg:pl-0">
               
               {/* Timeline Center Node */}
-              <div className="absolute left-4 sm:left-6 md:left-1/2 top-7 sm:top-8 md:top-1/2 -translate-x-1/2 -translate-y-1/2 z-20">
+              <div className="absolute left-4 sm:left-6 lg:left-1/2 top-7 sm:top-8 lg:top-1/2 -translate-x-1/2 -translate-y-1/2 z-20">
                 <div className="w-8 h-8 sm:w-12 sm:h-12 rounded-full bg-[var(--color-charcoal)] border-2 border-[var(--color-accent)] flex items-center justify-center font-bold text-xs sm:text-sm text-[var(--color-accent)] shadow-[0_0_20px_rgba(184,212,50,0.35)]">
                   01
                 </div>
@@ -121,12 +105,11 @@ export default function SectionJourney() {
               <motion.div 
                 initial={{ opacity: 0, x: -30 }}
                 whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, margin: "-100px" }}
+                viewport={{ once: true, margin: "0px 0px 120% 0px" }}
                 transition={{ duration: 0.8 }}
-                className="space-y-4 sm:space-y-6 md:text-right md:pr-12"
+                className="space-y-4 sm:space-y-6 lg:text-right lg:pr-12"
               >
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-[var(--color-accent)] font-semibold tracking-wider uppercase">
-                  <Package className="w-3.5 h-3.5" />
                   Sourcing
                 </div>
 
@@ -135,11 +118,11 @@ export default function SectionJourney() {
                   <span className="text-[var(--color-accent)]">Procurement</span>
                 </h3>
 
-                <p className="text-sm sm:text-base md:text-lg text-gray-200 font-normal leading-relaxed max-w-lg md:ml-auto">
+                <p className="text-sm sm:text-base md:text-lg text-gray-200 font-normal leading-relaxed max-w-lg lg:ml-auto">
                   Before a customer ever sees a piece, Scaleezy tracks inbound thread, fabric roll, or wholesale lots. Know exactly what you hold across all warehouses and sub-hubs with real-time BOM intelligence.
                 </p>
 
-                <div className="flex flex-wrap gap-2 pt-2 md:justify-end">
+                <div className="flex flex-wrap gap-2 pt-2 lg:justify-end">
                   <span className="px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-white/5 border border-white/10 text-xs text-gray-200 flex items-center gap-1.5">
                     <CheckCircle2 className="w-3.5 h-3.5 text-[var(--color-accent)]" />
                     Automated Lot Tracking
@@ -155,13 +138,13 @@ export default function SectionJourney() {
               <motion.div 
                 initial={{ opacity: 0, x: 30 }}
                 whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, margin: "-100px" }}
+                viewport={{ once: true, margin: "0px 0px 120% 0px" }}
                 transition={{ duration: 0.8 }}
-                className="md:pl-12"
+                className="lg:pl-12"
               >
-                <div className="min-h-[380px] sm:min-h-[440px] rounded-2xl sm:rounded-3xl overflow-hidden relative shadow-2xl border border-white/15 group bg-gradient-to-br from-[#1e2e22] to-[#141b16] transform-gpu">
+                <div className="min-h-[320px] sm:min-h-[380px] lg:min-h-[440px] rounded-2xl sm:rounded-3xl overflow-hidden relative shadow-2xl border border-white/15 group bg-gradient-to-br from-[#1e2e22] to-[#141b16] transform-gpu">
                   <img 
-                    src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=800&q=80" 
+                    src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=800&q=80&auto=format" 
                     alt="Luxury fabric rolls and materials" 
                     loading="lazy"
                     decoding="async"
@@ -172,37 +155,36 @@ export default function SectionJourney() {
                   {/* Glassmorphic HUD overlay */}
                   <div className="absolute inset-0 p-4 sm:p-6 flex flex-col justify-between">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-[11px] sm:text-xs font-semibold text-[var(--color-accent)]">
-                        <span className="w-2 h-2 rounded-full bg-[var(--color-accent)] animate-pulse"></span>
+                      <span className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 rounded-full bg-black/60 border border-white/20 text-[11px] sm:text-xs font-semibold text-[var(--color-accent)]">
                         CENTRAL WAREHOUSE SYNC
                       </span>
-                      <span className="text-[10px] sm:text-[11px] font-mono text-white/85 bg-white/10 px-2 sm:px-2.5 py-0.5 rounded-full backdrop-blur-md">
+                      <span className="text-[11px] font-mono text-white/85 bg-white/10 px-2 sm:px-2.5 py-0.5 rounded-full">
                         WH-NORTH-04
                       </span>
                     </div>
 
-                    <div className="p-3.5 sm:p-5 rounded-xl sm:rounded-2xl bg-black/75 backdrop-blur-xl border border-white/20 shadow-2xl space-y-2 sm:space-y-3">
+                    <div className="p-3.5 sm:p-5 rounded-xl sm:rounded-2xl bg-black/85 border border-white/20 shadow-2xl space-y-2 sm:space-y-3">
                       <div className="flex items-center justify-between gap-2">
                         <div className="font-semibold text-white text-sm sm:text-base">
                           Lot #7728 Logged to Inventory
                         </div>
-                        <span className="text-[10px] sm:text-xs font-bold text-emerald-400 bg-emerald-950/80 px-2 sm:px-2.5 py-1 rounded-md border border-emerald-500/30 shrink-0">
+                        <span className="text-[11px] sm:text-xs font-bold text-emerald-400 bg-emerald-950/80 px-2 sm:px-2.5 py-1 rounded-md border border-emerald-500/30 shrink-0">
                           VERIFIED
                         </span>
                       </div>
                       
                       <div className="grid grid-cols-2 gap-2 sm:gap-3 pt-2 border-t border-white/10 text-xs text-gray-200">
                         <div>
-                          <span className="text-gray-300 block text-[10px] sm:text-[11px]">Material</span>
+                          <span className="text-gray-300 block text-[11px]">Material</span>
                           <strong className="text-white font-medium text-xs sm:text-sm">100% Raw Silk Twill</strong>
                         </div>
                         <div>
-                          <span className="text-gray-300 block text-[10px] sm:text-[11px]">Quantity In Stock</span>
+                          <span className="text-gray-300 block text-[11px]">Quantity In Stock</span>
                           <strong className="text-white font-medium text-xs sm:text-sm">1,450 meters</strong>
                         </div>
                       </div>
 
-                      <div className="text-[10px] sm:text-[11px] text-gray-300 flex flex-wrap items-center justify-between gap-1 pt-1">
+                      <div className="text-[11px] text-gray-300 flex flex-wrap items-center justify-between gap-1 pt-1">
                         <span>Quality: <strong className="text-white">A+ Mill Certified</strong></span>
                         <span className="text-[var(--color-accent)] flex items-center gap-1">
                           Automated Allocation Active <ArrowRight className="w-3 h-3" />
@@ -218,10 +200,10 @@ export default function SectionJourney() {
             {/* ============================================================== */}
             {/* MILESTONE 02: Omnichannel Visibility (Card Left, Text Right)   */}
             {/* ============================================================== */}
-            <div className="relative grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-24 items-center pl-10 sm:pl-16 md:pl-0">
+            <div className="relative grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-24 items-center pl-10 sm:pl-16 lg:pl-0">
               
               {/* Timeline Center Node */}
-              <div className="absolute left-4 sm:left-6 md:left-1/2 top-7 sm:top-8 md:top-1/2 -translate-x-1/2 -translate-y-1/2 z-20">
+              <div className="absolute left-4 sm:left-6 lg:left-1/2 top-7 sm:top-8 lg:top-1/2 -translate-x-1/2 -translate-y-1/2 z-20">
                 <div className="w-8 h-8 sm:w-12 sm:h-12 rounded-full bg-[var(--color-charcoal)] border-2 border-emerald-400 flex items-center justify-center font-bold text-xs sm:text-sm text-emerald-400 shadow-[0_0_20px_rgba(52,211,153,0.35)]">
                   02
                 </div>
@@ -231,12 +213,12 @@ export default function SectionJourney() {
               <motion.div 
                 initial={{ opacity: 0, x: -30 }}
                 whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, margin: "-100px" }}
+                viewport={{ once: true, margin: "0px 0px 120% 0px" }}
                 transition={{ duration: 0.8 }}
-                className="order-2 md:order-1 md:pr-12"
+                className="order-2 lg:order-1 lg:pr-12"
               >
-                <div className="min-h-[380px] sm:min-h-[440px] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#242424] to-[#181818] text-white shadow-2xl p-4 sm:p-7 relative border border-white/10 flex flex-col justify-between overflow-hidden">
-                  <div className="absolute -top-24 -right-24 w-60 h-60 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                <div className="min-h-[320px] sm:min-h-[380px] lg:min-h-[440px] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#242424] to-[#181818] text-white shadow-2xl p-4 sm:p-7 relative border border-white/10 flex flex-col justify-between overflow-hidden">
+                  <div className="absolute -top-24 -right-24 w-80 h-80 bg-radial from-emerald-500/15 to-transparent to-65% pointer-events-none"></div>
 
                   <div>
                     {/* Header */}
@@ -248,15 +230,11 @@ export default function SectionJourney() {
                         <div>
                           <div className="font-bold text-sm sm:text-base text-white flex items-center gap-1.5 sm:gap-2">
                             Instagram Commerce Sync
-                            <span className="relative flex h-2 w-2">
-                              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-                            </span>
                           </div>
                           <div className="text-[11px] sm:text-xs text-gray-300">Live Multi-Channel Catalog API</div>
                         </div>
                       </div>
-                      <span className="text-[10px] sm:text-xs font-semibold px-2 sm:px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 shrink-0">
+                      <span className="text-[11px] sm:text-xs font-semibold px-2 sm:px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 shrink-0">
                         SYNC ACTIVE
                       </span>
                     </div>
@@ -265,30 +243,24 @@ export default function SectionJourney() {
                     <div className="space-y-2.5 sm:space-y-3 mt-4 sm:mt-5">
                       <div className="bg-white/5 hover:bg-white/10 transition-colors rounded-xl p-3 sm:p-3.5 border border-white/10 flex items-center justify-between gap-2">
                         <div className="flex items-center gap-2.5 sm:gap-3">
-                          <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-white/10 flex items-center justify-center text-white/80 shrink-0">
-                            <ShoppingBag className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[var(--color-accent)]" />
-                          </div>
                           <div>
                             <div className="font-medium text-xs sm:text-sm text-white">Product Published: Silk Saree</div>
-                            <div className="text-[10px] sm:text-[11px] text-gray-300">Meta Commerce Catalog #9081</div>
+                            <div className="text-[11px] text-gray-300">Meta Commerce Catalog #9081</div>
                           </div>
                         </div>
-                        <span className="text-emerald-400 text-[10px] sm:text-xs font-bold bg-emerald-950/60 border border-emerald-500/30 px-2 sm:px-2.5 py-1 rounded-md flex items-center gap-1 shrink-0">
+                        <span className="text-emerald-400 text-[11px] sm:text-xs font-bold bg-emerald-950/60 border border-emerald-500/30 px-2 sm:px-2.5 py-1 rounded-md flex items-center gap-1 shrink-0">
                           <CheckCircle2 className="w-3 h-3" /> SUCCESS
                         </span>
                       </div>
 
                       <div className="bg-white/5 hover:bg-white/10 transition-colors rounded-xl p-3 sm:p-3.5 border border-white/10 flex items-center justify-between gap-2">
                         <div className="flex items-center gap-2.5 sm:gap-3">
-                          <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-white/10 flex items-center justify-center text-white/80 shrink-0">
-                            <Store className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[var(--color-accent)]" />
-                          </div>
                           <div>
                             <div className="font-medium text-xs sm:text-sm text-white">Flagship Boutique POS Updated</div>
-                            <div className="text-[10px] sm:text-[11px] text-gray-300">All registers synced in real-time</div>
+                            <div className="text-[11px] text-gray-300">All registers synced in real-time</div>
                           </div>
                         </div>
-                        <span className="text-emerald-400 text-[10px] sm:text-xs font-bold bg-emerald-950/60 border border-emerald-500/30 px-2 sm:px-2.5 py-1 rounded-md flex items-center gap-1 shrink-0">
+                        <span className="text-emerald-400 text-[11px] sm:text-xs font-bold bg-emerald-950/60 border border-emerald-500/30 px-2 sm:px-2.5 py-1 rounded-md flex items-center gap-1 shrink-0">
                           <CheckCircle2 className="w-3 h-3" /> SUCCESS
                         </span>
                       </div>
@@ -298,7 +270,6 @@ export default function SectionJourney() {
                   {/* Card Telemetry Footer */}
                   <div className="pt-3 sm:pt-4 border-t border-white/10 flex items-center justify-between text-xs text-gray-300">
                     <div className="flex items-center gap-2">
-                      <RefreshCw className="w-3.5 h-3.5 text-emerald-400 animate-spin [animation-duration:8s]" />
                       <span>Sync Latency: <strong className="text-white">120ms</strong></span>
                     </div>
                     <span className="text-[11px] text-gray-300">Consistency: <strong className="text-white">100%</strong></span>
@@ -310,12 +281,11 @@ export default function SectionJourney() {
               <motion.div 
                 initial={{ opacity: 0, x: 30 }}
                 whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, margin: "-100px" }}
+                viewport={{ once: true, margin: "0px 0px 120% 0px" }}
                 transition={{ duration: 0.8 }}
-                className="order-1 md:order-2 space-y-4 sm:space-y-6 md:pl-12"
+                className="order-1 lg:order-2 space-y-4 sm:space-y-6 lg:pl-12"
               >
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-emerald-400 font-semibold tracking-wider uppercase">
-                  <Zap className="w-3.5 h-3.5" />
                   Distribution
                 </div>
 
@@ -345,10 +315,10 @@ export default function SectionJourney() {
             {/* ============================================================== */}
             {/* MILESTONE 03: The Perfect Match (Text Left, Card Right)        */}
             {/* ============================================================== */}
-            <div className="relative grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-24 items-center pl-10 sm:pl-16 md:pl-0">
+            <div className="relative grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-24 items-center pl-10 sm:pl-16 lg:pl-0">
               
               {/* Timeline Center Node */}
-              <div className="absolute left-4 sm:left-6 md:left-1/2 top-7 sm:top-8 md:top-1/2 -translate-x-1/2 -translate-y-1/2 z-20">
+              <div className="absolute left-4 sm:left-6 lg:left-1/2 top-7 sm:top-8 lg:top-1/2 -translate-x-1/2 -translate-y-1/2 z-20">
                 <div className="w-8 h-8 sm:w-12 sm:h-12 rounded-full bg-[var(--color-charcoal)] border-2 border-[var(--color-accent)] flex items-center justify-center font-bold text-xs sm:text-sm text-[var(--color-accent)] shadow-[0_0_20px_rgba(184,212,50,0.35)]">
                   03
                 </div>
@@ -358,12 +328,11 @@ export default function SectionJourney() {
               <motion.div 
                 initial={{ opacity: 0, x: -30 }}
                 whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, margin: "-100px" }}
+                viewport={{ once: true, margin: "0px 0px 120% 0px" }}
                 transition={{ duration: 0.8 }}
-                className="space-y-4 sm:space-y-6 md:text-right md:pr-12"
+                className="space-y-4 sm:space-y-6 lg:text-right lg:pr-12"
               >
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-[var(--color-accent)] font-semibold tracking-wider uppercase">
-                  <UserCheck className="w-3.5 h-3.5" />
                   Conversion
                 </div>
 
@@ -372,11 +341,11 @@ export default function SectionJourney() {
                   <span className="text-[var(--color-accent)]">Match</span>
                 </h3>
 
-                <p className="text-sm sm:text-base md:text-lg text-gray-200 font-normal leading-relaxed max-w-lg md:ml-auto">
+                <p className="text-sm sm:text-base md:text-lg text-gray-200 font-normal leading-relaxed max-w-lg lg:ml-auto">
                   When a client walks in, your staff knows their purchase history, size profiles, and wishlist. Combine virtual try-on with physical touch for high-conversion sales and lifetime loyalty.
                 </p>
 
-                <div className="flex flex-wrap gap-2 pt-2 md:justify-end">
+                <div className="flex flex-wrap gap-2 pt-2 lg:justify-end">
                   <span className="px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-white/5 border border-white/10 text-xs text-gray-200 flex items-center gap-1.5">
                     <CheckCircle2 className="w-3.5 h-3.5 text-[var(--color-accent)]" />
                     Boutique Clienteling
@@ -392,28 +361,28 @@ export default function SectionJourney() {
               <motion.div 
                 initial={{ opacity: 0, x: 30 }}
                 whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, margin: "-100px" }}
+                viewport={{ once: true, margin: "0px 0px 120% 0px" }}
                 transition={{ duration: 0.8 }}
-                className="md:pl-12"
+                className="lg:pl-12"
               >
-                <div className="min-h-[380px] sm:min-h-[440px] rounded-2xl sm:rounded-3xl relative overflow-hidden border border-white/15 shadow-2xl group transform-gpu">
+                <div className="min-h-[320px] sm:min-h-[380px] lg:min-h-[440px] rounded-2xl sm:rounded-3xl relative overflow-hidden border border-white/15 shadow-2xl group transform-gpu">
                   <img 
-                    src="https://images.unsplash.com/photo-1594969155368-f19485a9d88c?w=800&q=80" 
+                    src="https://images.unsplash.com/photo-1594969155368-f19485a9d88c?w=800&q=80&auto=format" 
                     alt="Luxury clienteling shopping experience" 
                     loading="lazy"
                     decoding="async"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" 
+                    className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" 
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent"></div>
 
                   {/* Floating Client Card */}
-                  <div className="absolute bottom-3 left-3 right-3 sm:bottom-6 sm:left-6 sm:right-6 bg-[var(--color-warm-white)]/95 backdrop-blur-md p-3.5 sm:p-5 rounded-xl sm:rounded-2xl shadow-2xl border border-white/40 text-[var(--color-charcoal)]">
+                  <div className="absolute bottom-3 left-3 right-3 sm:bottom-6 sm:left-6 sm:right-6 bg-[var(--color-warm-white)]/95 p-3.5 sm:p-5 rounded-xl sm:rounded-2xl shadow-2xl border border-white/40 text-[var(--color-charcoal)]">
                     <div className="flex items-center justify-between gap-2 mb-2.5 sm:mb-3">
                       <div>
                         <span className="font-bold text-base sm:text-lg text-[var(--color-primary)]">Priya Sharma</span>
                         <div className="text-[11px] sm:text-xs text-gray-600">Client since 2023 • 14 Boutique Visits</div>
                       </div>
-                      <span className="bg-[var(--color-primary)] text-[var(--color-accent)] text-[10px] sm:text-xs font-bold px-2.5 sm:px-3 py-1 rounded-full uppercase tracking-wider shrink-0">
+                      <span className="bg-[var(--color-primary)] text-[var(--color-accent)] text-[11px] sm:text-xs font-bold px-2.5 sm:px-3 py-1 rounded-full uppercase tracking-wider shrink-0">
                         VIP Client
                       </span>
                     </div>

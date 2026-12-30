@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Download, CheckCircle2, Lock, ArrowUpRight, Sparkles } from 'lucide-react';
+import { Download, CheckCircle2, Lock, ArrowUpRight } from 'lucide-react';
 import { submitNewsletter } from '../lib/supabase';
 
 // Copy for the small line under the form, by how close the reader is to buying.
@@ -107,7 +107,7 @@ export default function BlogLeadMagnet({ magnet, stage = 'awareness', module = '
             <ul className="space-y-2 mb-5 select-none" aria-hidden="true">
               {magnet.items.slice(0, 3).map((item, i) => (
                 <li key={i} className="flex items-start gap-3 text-sm text-gray-700">
-                  <span className="w-5 h-5 rounded-full bg-white border border-emerald-200 text-[var(--color-primary)] text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+                  <span className="w-5 h-5 rounded-full bg-white border border-emerald-200 text-[var(--color-primary)] text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
                     {i + 1}
                   </span>
                   <span className={i === 0 ? 'flex-1' : 'flex-1 blur-[3px] opacity-70'}>{item}</span>
@@ -136,7 +136,6 @@ export default function BlogLeadMagnet({ magnet, stage = 'awareness', module = '
                 disabled={status === 'submitting'}
                 className="px-6 py-3 rounded-full bg-[var(--color-primary)] text-white text-sm font-bold hover:bg-emerald-900 disabled:opacity-60 transition-colors inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
               >
-                <Sparkles size={14} />
                 <span>{status === 'submitting' ? 'Unlocking…' : 'Unlock the list'}</span>
               </button>
             </form>
