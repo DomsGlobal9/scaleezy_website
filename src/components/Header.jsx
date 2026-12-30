@@ -38,8 +38,8 @@ export default function Header() {
     };
   }, [isMobileMenuOpen]);
 
-  // The log in page is for every Scaleezy app, so it stands on its own
-  if (location.pathname === '/login') return null;
+  // The log in pages are for every Scaleezy app, so they stand on their own
+  if (['/login', '/forgot-password', '/reset-password'].includes(location.pathname)) return null;
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-[var(--color-warm-white)]/92 backdrop-blur-md border-b border-black/8">

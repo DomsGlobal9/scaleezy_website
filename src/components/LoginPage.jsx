@@ -87,7 +87,7 @@ export default function LoginPage() {
         <Submit isBusy={isBusy}>{isBusy ? 'Logging in…' : 'Log in'}</Submit>
       </form>
       <p className="mt-5 flex flex-wrap justify-between gap-x-6 text-sm">
-        <span className="py-2 text-gray-700">New to Scaleezy?</span>
+        <TextLink to="/forgot-password">Forgot password?</TextLink>
         <TextLink to="/request-access">Request access</TextLink>
       </p>
     </div>

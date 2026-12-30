@@ -13,6 +13,8 @@ const ModulesPage = lazy(pages.ModulesPage = () => import('./components/ModulesP
 const ModuleDetailPage = lazy(pages.ModuleDetailPage = () => import('./components/ModuleDetailPage'));
 const LoginFrame = lazy(pages.LoginFrame = () => import('./components/login/LoginFrame'));
 const LoginPage = lazy(pages.LoginPage = () => import('./components/LoginPage'));
+const ForgotPasswordPage = lazy(pages.ForgotPasswordPage = () => import('./components/ForgotPasswordPage'));
+const ResetPasswordPage = lazy(pages.ResetPasswordPage = () => import('./components/ResetPasswordPage'));
 const SolutionsPage = lazy(pages.SolutionsPage = () => import('./components/SolutionsPage'));
 const DemoPage = lazy(pages.DemoPage = () => import('./components/DemoPage'));
 const BlogsPage = lazy(pages.BlogsPage = () => import('./components/BlogsPage'));
@@ -53,6 +55,8 @@ function App() {
             <Route path="/modules/:slug" element={<ModuleDetailPage />} />
             <Route element={<LoginFrame />}>
               <Route path="/login" element={<LoginPage />} />
+              <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+              <Route path="/reset-password" element={<ResetPasswordPage />} />
             </Route>
             <Route path="/solutions" element={<SolutionsPage />} />
             <Route path="/blogs" element={<BlogsPage />} />

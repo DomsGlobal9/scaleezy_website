@@ -53,3 +53,15 @@ export async function signIn({ email, password, clientId }) {
   window.location.assign(`${APP}/apps`);
   return {};
 }
+
+/** Asks for a link by email. The server answers the same whether or not the email has a login. */
+export async function askForReset(email) {
+  const answer = await post('/auth/forgot-password', { email });
+  if (!answer.res.ok) throw refusal(answer, 'We could not send the link just now. Please try again in a minute.');
+}
+
+export async function saveNewPassword(token, password) {
+  const answer = await post('/auth/reset-password', { token, password });
+  if (answer.res.status === 410) throw Object.assign(new Error('This link has ended.'), { linkEnded: true });
+  if (!answer.res.ok) throw refusal(answer, 'We could not save it just now. Please try again in a minute.');
+}
