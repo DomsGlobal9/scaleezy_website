@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { saveNewPassword } from '../lib/signIn';
-import { GoTo, OtherPasswords, PasswordField, Problem, SCENES, Submit, TextLink, Title, useScene } from './login/parts';
+import { GoTo, OtherPasswords, PasswordField, Problem, Submit, TextLink, Title, useScene } from './login/parts';
 import usePageMeta from './usePageMeta';
 
 /** Opened from the email. The secret is after the #, which browsers never send to a server, and leaves the address at once. */
@@ -11,7 +11,7 @@ export default function ResetPasswordPage() {
   const [problem, setProblem] = useState('');
   const [state, setState] = useState(token ? 'choose' : 'ended');
   const form = useRef(null);
-  useScene(state === 'ended' ? SCENES.key : state === 'saved' ? SCENES.shop : SCENES.lock);
+  useScene(state === 'ended' ? 'key' : state === 'saved' ? 'shop' : 'lock');
   useEffect(() => { window.history.replaceState(window.history.state, '', window.location.pathname); }, []);
 
   const handleSubmit = async (e) => {
@@ -37,7 +37,7 @@ export default function ResetPasswordPage() {
     <div key="ended" className="login-in grid">
       <Title more="Each link works once, for 30 minutes. Ask for a new one and use the latest email.">This link has ended</Title>
       <GoTo to="/forgot-password">Send me a new link</GoTo>
-      <p className="mt-5 text-sm"><TextLink to="/login">Back to log in</TextLink></p>
+      <p className="mt-6"><TextLink to="/login">Back to log in</TextLink></p>
     </div>
   );
 

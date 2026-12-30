@@ -59,7 +59,6 @@ const flower = (x, y, r, colour, middle = GOLD) => [
   ...dot(x, y, r * 0.24, middle)
 ];
 const vine = (d) => line(d, GREEN, { size: 7, gap: 3.5, w: 2.8 });
-const heart = (x, y, k, colour) => fill(`M${x} ${y + 12 * k}C${x - 22 * k} ${y - 2 * k} ${x - 13 * k} ${y - 17 * k} ${x} ${y - 6 * k}C${x + 13 * k} ${y - 17 * k} ${x + 22 * k} ${y - 2 * k} ${x} ${y + 12 * k}Z`, colour, { angle: -24, w: 2.8 });
 
 const saree = (y, colour, border) => [
   ...fill(`M116 ${y}H204Q212 ${y} 212 ${y + 9}Q212 ${y + 18} 204 ${y + 18}H116Q108 ${y + 18} 108 ${y + 9}Q108 ${y} 116 ${y}Z`, colour),
@@ -97,7 +96,7 @@ const logistics = () => [
 const crm = () => [
   ...fill('M112 326H182Q194 326 194 338V372Q194 384 182 384H142L124 400L126 384H112Q100 384 100 372V338Q100 326 112 326Z', LIME, { angle: 0 }),
   ...line('M112 326H182Q194 326 194 338V372Q194 384 182 384H142L124 400L126 384H112Q100 384 100 372V338Q100 326 112 326Z', GREEN, { size: 6, w: 2.6 }),
-  ...heart(147, 356, 1.25, ROSE)
+  ...flower(147, 354, 21, ROSE)
 ];
 
 /** Each design is a list of steps: what is said while it is sewn, how long that takes, and its stitches. */
@@ -121,13 +120,13 @@ export const DESIGNS = {
     ['It happens. We will send you a new one', 2600, [
       ...line('M300 178C338 178 362 204 362 236C362 268 338 294 300 294C262 294 238 268 238 236C238 204 262 178 300 178Z', GOLD, { size: 4.2, w: 21 }), ...line('M300 178C338 178 362 204 362 236C362 268 338 294 300 294C262 294 238 268 238 236C238 204 262 178 300 178Z', '#B97A10', { size: 6, gap: 2, w: 2.4 }),
       ...fill('M288 300H312V446H288Z', GOLD, { angle: 0, w: 3.2 }), ...fill('M312 392H350V408H336V418H312Z', GOLD, { angle: 90, w: 3.2 }), ...fill('M312 426H358V446H312Z', GOLD, { angle: 90, w: 3.2 }), ...fill('M280 296H320V308H280Z', '#B97A10', { angle: 90, w: 3 }),
-      ...heart(300, 238, 1.7, ROSE)]],
+      ...flower(300, 238, 27, ROSE)]],
     [null, 1500, [...vine('M276 420C222 410 180 366 172 300'), ...vine('M172 300C168 252 184 214 212 186'), ...vine('M376 210C410 236 430 276 428 322C426 362 408 392 380 412'), ...[[238, 402, 150], [206, 372, 10], [181, 334, 200], [170, 276, -30], [180, 232, 200], [404, 238, -80], [424, 284, 10], [426, 334, 160], [410, 378, 40]].flatMap(([x, y, a]) => leaf(x, y, a, 24)), ...flower(218, 180, 24, ROSE), ...flower(374, 418, 20, TEAL)]]
   ],
   letter: () => [
     ['Look in your inbox for our letter', 2800, [
       ...fill('M184 236H416V392H184Z', CREAM, { angle: 0, w: 3.4, long: 26 }), ...line('M184 236H416V392H184Z', GREEN, { size: 7, w: 3.4 }), ...line('M186 390L272 312', GREEN, { size: 7, w: 2.8 }), ...line('M414 390L328 312', GREEN, { size: 7, w: 2.8 }),
-      ...fill('M184 236H416L300 334Z', '#DCE7C6', { angle: 0, w: 3.4, long: 24 }), ...line('M184 236L300 334L416 236', GREEN, { size: 7, w: 3.4 }), ...dot(300, 326, 27, ROSE), ...heart(300, 327, 1, CREAM)]],
+      ...fill('M184 236H416L300 334Z', '#DCE7C6', { angle: 0, w: 3.4, long: 24 }), ...line('M184 236L300 334L416 236', GREEN, { size: 7, w: 3.4 }), ...dot(300, 326, 27, ROSE), ...flower(300, 326, 16, CREAM, GOLD)]],
     [null, 1400, [...vine('M206 414C250 440 350 440 394 414'), ...vine('M206 214C250 172 350 172 394 214'), ...[[232, 428, 130], [264, 434, -60], [336, 434, -120], [368, 428, 50], [230, 194, -130], [262, 180, 60], [338, 180, 120], [370, 194, -50]].flatMap(([x, y, a]) => leaf(x, y, a, 23)), ...flower(300, 180, 25, ROSE), ...flower(300, 436, 19, GOLD, ROSE)]]
   ],
   lock: () => [
@@ -138,10 +137,3 @@ export const DESIGNS = {
     [null, 1400, [...vine('M196 392C160 350 160 280 196 236'), ...vine('M404 392C440 350 440 280 404 236'), ...[[180, 368, 200], [168, 330, -20], [170, 290, 200], [184, 254, -50], [420, 368, -20], [432, 330, 200], [430, 290, -20], [416, 254, 230]].flatMap(([x, y, a]) => leaf(x, y, a, 23)), ...flower(200, 228, 21, ROSE), ...flower(400, 228, 21, ROSE), ...flower(300, 446, 20, GOLD, ROSE), ...leaf(278, 446, 175, 24), ...leaf(322, 446, 5, 24)]]
   ]
 };
-
-/** Flowers for the corner of the form's card, in a square of 300. */
-export const corner = () => [
-  ...vine('M20 34C70 30 118 40 158 66'), ...vine('M158 66C206 98 240 146 250 200'), ...vine('M250 200C256 228 256 252 250 276'),
-  ...[[46, 32, -70, 24], [78, 34, 62, 24], [112, 43, -48, 26], [214, 113, 128, 26], [234, 148, -8, 26], [247, 186, 168, 25], [254, 218, 12, 25], [254, 246, 165, 23], [251, 272, 82, 22]].flatMap(([x, y, a, n]) => leaf(x, y, a, n)),
-  ...flower(172, 74, 40, ROSE), ...flower(228, 62, 25, GOLD, ROSE), ...flower(124, 78, 19, TEAL), ...dot(22, 34, 6, ROSE), ...dot(262, 104, 6, GOLD), ...dot(188, 26, 6, TEAL)
-];

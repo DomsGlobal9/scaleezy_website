@@ -1,12 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useOutletContext } from 'react-router-dom';
 import { appSignInPage, cookieIsBlocked, signIn } from '../lib/signIn';
-import { EmailField, PasswordField, Problem, SCENES, Submit, TextLink, Title, emailProblem, useScene } from './login/parts';
+import { EmailField, PasswordField, Problem, Submit, TextLink, Title, emailProblem, useScene } from './login/parts';
 import usePageMeta from './usePageMeta';
 
 export default function LoginPage() {
   usePageMeta('Log in to Scaleezy', 'Log in to Scaleezy with your email and password.');
-  useScene(SCENES.shop);
+  useScene('shop');
   const { setIsLeaving } = useOutletContext();
 
   const [email, setEmail] = useState('');
@@ -67,7 +67,7 @@ export default function LoginPage() {
             type="button"
             disabled={isBusy}
             onClick={() => logIn(shop.clientId)}
-            className="min-h-14 px-4 rounded-xl bg-[var(--color-soft-cream)] text-left font-semibold text-[var(--color-primary)] cursor-pointer transition-colors ring-1 ring-inset ring-[#D9D2B8] hover:bg-[#F1F6E4] disabled:opacity-60"
+            className="min-h-14 px-4 rounded-xl bg-[var(--color-soft-cream)] text-left font-semibold text-[var(--color-primary)] cursor-pointer transition-colors ring-1 ring-inset ring-[#BFDF7C] hover:bg-[#DDF0B8] disabled:opacity-60"
           >
             {shop.businessName || 'Your shop'}
           </button>
@@ -86,7 +86,7 @@ export default function LoginPage() {
         <Problem>{problem.message}</Problem>
         <Submit isBusy={isBusy}>{isBusy ? 'Logging in…' : 'Log in'}</Submit>
       </form>
-      <p className="mt-5 flex flex-wrap justify-between gap-x-6 text-sm">
+      <p className="mt-6 flex flex-wrap justify-between gap-2">
         <TextLink to="/forgot-password">Forgot password?</TextLink>
         <TextLink to="/request-access">Request access</TextLink>
       </p>

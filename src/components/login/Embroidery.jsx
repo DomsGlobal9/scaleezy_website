@@ -1,13 +1,16 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { DESIGNS } from './stitches';
 import { fitCloth, sew } from './thread';
-import './embroidery.css';
+
+/** What stands under the finished picture. */
+const REST = { shop: 'One login for your whole shop', key: 'It happens. We will send you a new one', letter: 'Look in your inbox for our letter', lock: 'Choose one you will remember' };
 
 /**
  * A hoop of cloth in which a needle sews a picture, once, and then rests. Stitches are only ever added to the canvas,
  * never drawn again, so it costs next to nothing. With less motion asked for, the picture is simply there.
  */
-export default function Embroidery({ design, rest }) {
+export default function Embroidery({ scene: design }) {
+  const rest = REST[design];
   const cloth = useRef(null);
   const needle = useRef(null);
   const thread = useRef(null);
@@ -75,8 +78,8 @@ export default function Embroidery({ design, rest }) {
   }, [design, rest]);
 
   return (
-    <div className="hoop-scene" aria-hidden="true">
-      <div className="hoop">
+    <>
+      <div className="hoop" aria-hidden="true">
         <canvas key={design} ref={cloth} />
         <svg viewBox="0 0 600 600">
           <g fill="none">
@@ -96,7 +99,7 @@ export default function Embroidery({ design, rest }) {
           <path ref={thread} className="hoop-thread" fill="none" strokeWidth="2.600" strokeLinecap="round" />
         </svg>
       </div>
-      <p key={said}>{said}</p>
-    </div>
+      <p className="scene-words" aria-hidden="true"><span key={said}>{said}</span></p>
+    </>
   );
 }
